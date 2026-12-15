@@ -3447,24 +3447,26 @@ textarea.cmp-in { width: 100%; resize: vertical; box-sizing: border-box; }
 .rs-reg-b { display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; } .rs-reg-b i { display: flex; align-items: center; justify-content: center; min-width: 3px; }
 .rs-reg-b span { font-size: 10.5px; color: #fff; font-style: normal; white-space: nowrap; overflow: hidden; padding: 0 4px; }
 @media (max-width: 1100px) { .rs-g2 { grid-template-columns: 1fr; } .rs-kpis { grid-template-columns: repeat(3, 1fr); } }
-/* ---------- Presentación VP ---------- */
-.vp2-h { display: flex; justify-content: space-between; align-items: flex-end; margin: 4px 0 12px; }
-.vp2-h h2 { margin: 0; font: 600 20px Outfit, sans-serif; color: #14173d; } .vp2-h p { margin: 2px 0 0; font-size: 12px; color: #6b7095; }
-.vp2 { display: flex; flex-direction: column; gap: 12px; font-family: Outfit, sans-serif; }
-.vp2-msgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.vp2-m { background: #fff; border: 1px solid #e6e8f4; border-radius: 14px; padding: 14px 16px; box-shadow: inset 4px 0 0 var(--c); }
-.vp2-m span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; }
-.vp2-m b { display: block; font-size: 26px; color: var(--c); font-weight: 600; margin: 2px 0 4px; }
-.vp2-m p { margin: 0; font-size: 12.5px; color: #4a4f78; line-height: 1.45; } .vp2-m p b { display: inline; font-size: inherit; color: #14173d; margin: 0; }
-.vp2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.vp2-cv { height: 260px; position: relative; }
-.vp2-obras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.vp2-o { border: 1px solid #eceef8; border-radius: 12px; padding: 12px 14px; cursor: pointer; } .vp2-o:hover { border-color: #1414B8; }
-.vp2-o-h { display: flex; justify-content: space-between; align-items: center; } .vp2-o-h b { color: #1414B8; font-size: 13px; }
-.vp2-o h4 { margin: 8px 0 2px; font-size: 14.5px; color: #14173d; } .vp2-o p { margin: 0 0 6px; font-size: 12px; color: #6b7095; }
-.vp2-sh { height: 5px; background: #eef0f8; border-radius: 4px; overflow: hidden; } .vp2-sh i { display: block; height: 100%; background: #1414B8; }
-.vp2-o small { font-size: 11px; color: #8a8fb0; } .vp2-o em { display: block; margin-top: 6px; font-size: 12px; color: #4a4f78; }
-@media (max-width: 1100px) { .vp2-msgs, .vp2-obras { grid-template-columns: 1fr 1fr; } .vp2-g { grid-template-columns: 1fr; } }
+/* ---------- Presentación VP (compacta: todo el resumen en un renglón) ---------- */
+.vp2-h { display: flex; justify-content: space-between; align-items: center; margin: 2px 0 8px; gap: 12px; }
+.vp2-h h2 { margin: 0; font: 600 18px Outfit, sans-serif; color: #14173d; } .vp2-h p { margin: 0; font-size: 11.5px; color: #6b7095; }
+.vp2 { display: flex; flex-direction: column; gap: 10px; font-family: Outfit, sans-serif; }
+.vp2-msgs { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+.vp2-m { background: #fff; border: 1px solid #e6e8f4; border-radius: 10px; padding: 7px 11px 8px; box-shadow: inset 3px 0 0 var(--c); min-width: 0; }
+.vp2-m span { font-size: 10px; letter-spacing: .07em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; white-space: nowrap; }
+.vp2-m b { display: block; font-size: 20px; line-height: 1.15; color: var(--c); font-weight: 600; margin: 1px 0; white-space: nowrap; }
+.vp2-m b small { font-size: 11px; color: #8a8fb0; font-weight: 500; margin-left: 3px; }
+.vp2-m p { margin: 0; font-size: 11.5px; color: #4a4f78; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vp2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.vp2-g .rs-card { padding: 10px 14px; } .vp2-g .rs-ch { margin-bottom: 4px; }
+.vp2-cv { height: 210px; position: relative; }
+.vp2-obras { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.vp2-o { border: 1px solid #eceef8; border-radius: 10px; padding: 8px 11px; cursor: pointer; } .vp2-o:hover { border-color: #1414B8; }
+.vp2-o-h { display: flex; justify-content: space-between; align-items: center; } .vp2-o-h b { color: #1414B8; font-size: 12.5px; }
+.vp2-o h4 { margin: 5px 0 1px; font-size: 13.5px; color: #14173d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .vp2-o p { margin: 0 0 4px; font-size: 11.5px; color: #6b7095; }
+.vp2-sh { height: 4px; background: #eef0f8; border-radius: 4px; overflow: hidden; } .vp2-sh i { display: block; height: 100%; background: #1414B8; }
+.vp2-o small { font-size: 10.5px; color: #8a8fb0; } .vp2-o em { display: block; margin-top: 4px; font-size: 11.5px; color: #4a4f78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 1100px) { .vp2-g { grid-template-columns: 1fr; } }
 /* ---------- PDM Panorama ---------- */
 .pdm-vistas { display: flex; align-items: center; }
 .pdm-lente { margin-left: auto; display: flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #e6e8f4; border-radius: 10px; padding: 3px; }
@@ -3491,6 +3493,29 @@ textarea.cmp-in { width: 100%; resize: vertical; box-sizing: border-box; }
 .pdmp .rs-t td:first-child small { display: block; margin-left: 0; }
 .pdmp-tag { font-size: 11.5px; border-radius: 6px; padding: 2px 8px; background: color-mix(in srgb, var(--c) 18%, #fff); color: #14173d; border-left: 3px solid var(--c); }
 .rs-kpi p strong { color: #14173d; font-weight: 700; }
+/* Completar: modo y alcance */
+.cmp-h { grid-template-columns: 1fr auto auto 220px 34px !important; }
+.cmp-modo, .cmp-alc { display: inline-flex; background: #f0f1f8; border-radius: 9px; padding: 3px; gap: 2px; }
+.cmp-modo button, .cmp-alc button { border: 0; background: none; border-radius: 7px; padding: 6px 12px; font: 600 12.5px Outfit, sans-serif; color: #4a4f78; cursor: pointer; white-space: nowrap; }
+.cmp-modo button.on, .cmp-alc button.on { background: #fff; color: #1414B8; box-shadow: 0 1px 3px rgba(20, 23, 61, .12); }
+.cmp-alc { margin: 8px 10px 0; display: flex; } .cmp-alc button { flex: 1; }
+.cmp-alc-b { margin: 8px 10px 10px; }
+.cmp-b .cmp-card-b { max-width: 860px; }
+.cmp-b-h h3 { margin: 0; font-size: 19px; color: #14173d; } .cmp-b-h p { margin: 2px 0 6px; font-size: 12px; color: #8a8fb0; }
+.cmp-b-val { border-top: 0; padding-top: 4px; }
+.cmp-b-sel { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #4a4f78; padding: 8px 0; border-top: 1px solid #f0f1f8; }
+.cmp-b-sel label { display: flex; gap: 6px; align-items: center; cursor: pointer; font-weight: 600; }
+.cmp-b-grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+.cmp-b-g { border: 1px solid #eceef8; border-radius: 10px; padding: 6px 8px; }
+.cmp-b-gh { display: flex; gap: 6px; align-items: baseline; cursor: pointer; padding: 2px 0 4px; border-bottom: 1px solid #f0f1f8; margin-bottom: 3px; }
+.cmp-b-gh b { font-size: 12.5px; color: #14173d; } .cmp-b-gh small { margin-left: auto; font-size: 11px; color: #8a8fb0; }
+.cmp-b-o { display: grid; grid-template-columns: 16px 1fr; gap: 0 6px; align-items: baseline; font-size: 12.5px; color: #2c3060; padding: 2px 0; cursor: pointer; }
+.cmp-b-o small { grid-column: 2; font-size: 10.5px; color: #8a8fb0; }
+.cmp-b-res { font-size: 12.5px; color: #4a4f78; } .cmp-b-res b { color: #14173d; }
+.btn[disabled] { opacity: .45; cursor: not-allowed; }
+/* Resultados: comentario del mes por holding */
+.rs-com { width: 100%; margin-top: 4px; border: 1px dashed transparent; background: none; font: italic 12px Outfit, sans-serif; color: #2c3060; padding: 3px 6px; border-radius: 6px; }
+.rs-com::placeholder { color: #b0b3c6; } .rs-com:hover { border-color: #d9dcef; } .rs-com:focus { outline: 0; border-style: solid; border-color: #1414B8; background: #fff; font-style: normal; }
 </style>
 <script>if (/[?&]embebido=1/.test(location.search)) document.documentElement.classList.add('embebido');</script>
 <style>
@@ -4983,6 +5008,8 @@ function fusionarRemoto(remoto) {
       if (toco) rem.captura_meta = loc.captura_meta;
       const logA = antes.captura_log || {}, logL = loc.captura_log || {};
       Object.keys(logL).forEach(id => { if (JSON.stringify(logA[id]) !== JSON.stringify(logL[id])) { rem.captura_log = rem.captura_log || {}; rem.captura_log[id] = logL[id]; } });
+      const chA = antes.coment_hold || {}, chL = loc.coment_hold || {};
+      Object.keys(chL).forEach(ym => Object.keys(chL[ym] || {}).forEach(h => { if ((chA[ym] || {})[h] !== chL[ym][h]) { rem.coment_hold = rem.coment_hold || {}; (rem.coment_hold[ym] = rem.coment_hold[ym] || {})[h] = chL[ym][h]; } }));
       // el Ppto mensual que se capturó aquí no se pierde al publicar
       ['ppto_vol', 'ppto_cn'].forEach(k => { if (JSON.stringify(loc[k] || {}) !== JSON.stringify(antes[k] || {})) rem[k] = loc[k]; });
     }
@@ -18064,7 +18091,7 @@ document.addEventListener('input', e => { if (e.target && e.target.id === 'm-pla
 // Solo se piden los campos que aplican a la etapa de la obra; todo se elige
 // con un clic (chips) y Enter guarda y pasa a la siguiente.
 // ==========================================================================
-const CMP = { filtro: null, soloFalta: true, idx: 0, id: null, verTodo: false, cola: [], hechos: 0, pend: false, t: null };
+const CMP = { filtro: null, soloFalta: true, idx: 0, id: null, verTodo: false, cola: [], hechos: 0, pend: false, t: null, alcance: 'urg', modo: 'obra', campoB: 'plaza', valB: null, selB: new Set() };
 const CMP_ET = {
   estatus: 'Etapa', segmento: 'Segmento', plaza: 'Plaza', estado: 'Estado', modalidad: 'Modalidad', volumen: 'Volumen CEMEX',
   arranque: 'Arranque', duracion: 'Duración', competencia: 'Competencia', voltotal: 'Volumen total de la obra',
@@ -18106,6 +18133,15 @@ function cmpPersona(p, rol) {
   if (rol === 'jefatura') return nombrePersona(p.jefatura) || 'Sin jefatura';
   return nombrePersona(asesorACargo(p)) || 'Sin asesor asignado';
 }
+// Lo urgente: lo que se está peleando o ejecutando, prospectos recientes y lo perdido este año
+function cmpUrgente(p) {
+  const e = String(p.estatus || '').slice(0, 2), y = String(new Date().getFullYear());
+  if (['02', '03', '04', '05'].includes(e)) return true;
+  if (e === '01') return String(p.fecha_registro || '') >= new Date(Date.now() - 180 * 864e5).toISOString().slice(0, 10) || String(p.fecha_arranque || '').slice(0, 4) >= y;
+  if (e === '07') { const b = (p.bitacora || []).filter(x => x && x.tipo === 'estatus' && /^07/.test(x.a || '')).pop(); return String((b && b.ts) || p.fecha_update || '').startsWith(y); }
+  return false;
+}
+function cmpDeQuien(p) { const f = CMP.filtro; if (!f) return true; if (f.gerente) return cnGer(p) === f.gerente; return cmpPersona(p, f.rol) === f.persona; }
 function cmpBase() {
   return state.projects.filter(p => deLaDireccion(p) && !p.obra_madre && !/^0[68]/.test(p.estatus || ''));
 }
@@ -18115,6 +18151,7 @@ function cmpArmarCola() {
   const f = CMP.filtro;
   if (f && f.gerente) l = l.filter(p => cnGer(p) === f.gerente);
   if (f && f.persona) l = l.filter(p => cmpPersona(p, f.rol) === f.persona);
+  if (CMP.alcance === 'urg') l = l.filter(cmpUrgente);
   if (CMP.soloFalta) l = l.filter(p => cmpFalta(p).length);
   l.sort((a, b) => (ord[String(a.estatus).slice(0, 2)] ?? 9) - (ord[String(b.estatus).slice(0, 2)] ?? 9) || (Number(b.concreto_total) || 0) - (Number(a.concreto_total) || 0));
   CMP.cola = l.map(p => p.id);
@@ -18136,7 +18173,7 @@ function abrirCompletar(filtro) {
     document.addEventListener('keydown', e => {
       if (!ov.classList.contains('on')) return;
       if (e.key === 'Escape') { e.preventDefault(); cmpCerrar(); }
-      if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); cmpGuardar(true); }
+      if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'TEXTAREA' && CMP.modo !== 'bloque') { e.preventDefault(); cmpGuardar(true); }
     });
   }
   ov.classList.add('on'); cmpPintar();
@@ -18173,11 +18210,13 @@ function cmpPintar() {
         ${CMP.filtro && CMP.filtro.gerente ? `<option value="g|${esc(CMP.filtro.gerente)}" selected>Gerente · ${esc(CMP.filtro.gerente)}</option>` : ''}
         ${['asesor', 'gerente'].map(rol => `<optgroup label="${rol === 'asesor' ? (cnEsCN() ? 'Asesores comerciales' : 'Asesores') : (cnEsCN() ? 'Gerentes comerciales' : 'Gerentes')}">${ops.filter(o => o.rol === rol).map(o => `<option value="${rol}|${esc(o.persona)}" ${fKey === rol + '|' + o.persona ? 'selected' : ''}>${esc(o.persona)} · ${o.f ? o.f + ' por completar' : 'al día'}</option>`).join('')}</optgroup>`).join('')}
       </select></div>
+      <div class="cmp-modo"><button type="button" class="${CMP.modo === 'obra' ? 'on' : ''}" data-cmp-modo="obra">Obra por obra</button><button type="button" class="${CMP.modo === 'bloque' ? 'on' : ''}" data-cmp-modo="bloque">En bloque</button></div>
       <div class="cmp-prog"><div class="cmp-prog-t"><span><b>${completas}</b> de ${base.length} obras completas</span><em>${pc}%</em></div><div class="cmp-bar"><i style="width:${pc}%"></i></div></div>
       <button type="button" class="cmp-x" data-cmp="cerrar" title="Cerrar (Esc)">×</button>
     </header>
     <div class="cmp-cuerpo">
       <aside class="cmp-lista">
+        <div class="cmp-alc"><button type="button" class="${CMP.alcance === 'urg' ? 'on' : ''}" data-cmp-alc="urg" title="Licitación, negociación, contratadas y en ejecución; prospectos recientes y lo perdido este año">Lo urgente</button><button type="button" class="${CMP.alcance === 'todo' ? 'on' : ''}" data-cmp-alc="todo">Todas</button></div>
         <div class="cmp-lista-h"><span>${CMP.cola.length} ${CMP.soloFalta ? 'por completar' : 'obras'}</span>
           <label><input type="checkbox" id="cmp-solo" ${CMP.soloFalta ? 'checked' : ''}> Solo con faltantes</label></div>
         <div class="cmp-items">${CMP.cola.map(id => { const o = state.projects.find(x => x.id === id); if (!o) return ''; const f = cmpFalta(o);
@@ -18188,7 +18227,80 @@ function cmpPintar() {
       <section class="cmp-ed">${p ? cmpEditor(p) : `<div class="cmp-fin"><b>Todo al día</b><p>${base.length ? 'Las obras de esta selección ya tienen lo que su etapa pide.' : 'No hay obras en esta selección.'}</p></div>`}</section>
     </div>
   </div>`;
+  if (CMP.modo === 'bloque') { ov.querySelector('.cmp-cuerpo').outerHTML = cmpBloqueHtml(); cmpLigarBloque(ov); }
+  ov.querySelectorAll('[data-cmp-modo]').forEach(b => b.onclick = () => { CMP.modo = b.dataset.cmpModo; CMP.selB = new Set(); cmpPintar(); });
+  if (CMP.modo === 'bloque') { ov.querySelector('[data-cmp="cerrar"]').onclick = cmpCerrar; ov.querySelector('#cmp-quien').onchange = e => { const v = e.target.value; if (!v) CMP.filtro = null; else { const [rol, ...n] = v.split('|'); CMP.filtro = rol === 'g' ? { gerente: n.join('|') } : { rol, persona: n.join('|') }; } CMP.selB = new Set(); cmpArmarCola(); cmpPintar(); }; return; }
+  ov.querySelectorAll('[data-cmp-alc]').forEach(b => b.onclick = () => { CMP.alcance = b.dataset.cmpAlc; cmpArmarCola(); if (!CMP.cola.includes(CMP.id)) CMP.id = CMP.cola[0] || null; cmpPintar(); });
   cmpLigar(ov, p);
+}
+// ---------- En bloque: un dato, muchas obras (la plaza de todas las obras de un holding, la modalidad, la duración…) ----------
+const CMP_BLOQUE = ['plaza', 'modalidad', 'segmento', 'unidad', 'duracion', 'arranque', 'estado'];
+function cmpFaltaB(p, k) { if (k === 'unidad') return cnEsCN() && !p.unidad; return cmpCampos(p).includes(k) && !cmpOk(p, k); }
+function cmpObrasB(k) { return cmpBase().filter(p => cmpDeQuien(p) && (CMP.alcance !== 'urg' || cmpUrgente(p)) && cmpFaltaB(p, k)); }
+function cmpBloqueHtml() {
+  const esc = escapeHtml, campos = CMP_BLOQUE.filter(k => k !== 'unidad' || cnEsCN()).filter(k => k !== 'estado' || !cnEsCN()).filter(k => k !== 'plaza' || cnEsCN());
+  if (!campos.includes(CMP.campoB)) CMP.campoB = campos[0];
+  const k = CMP.campoB, l = cmpObrasB(k), et = { ...CMP_ET, unidad: 'Unidad de medida' }[k];
+  const G = new Map(); l.forEach(p => { const h = cnHold(p); if (!G.has(h)) G.set(h, []); G.get(h).push(p); });
+  const grupos = [...G.entries()].sort((a, b) => b[1].length - a[1].length);
+  const v = CMP.valB, hoy = new Date();
+  const ch = (ops, txt) => `<div class="cmp-chips">${ops.map(o => { const val = typeof o === 'object' ? o.v : o, t = typeof o === 'object' ? o.t : (txt ? txt(o) : o);
+    return `<button type="button" class="cmp-chip ${String(v) === String(val) ? 'on' : ''}" data-bv="${esc(val)}">${esc(t)}</button>`; }).join('')}</div>`;
+  const meses = Array.from({ length: 15 }, (_, i) => { const d = new Date(hoy.getFullYear(), hoy.getMonth() - 2 + i, 1); return { v: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, t: `${MES_LARGO[d.getMonth()].slice(0, 3)} ${String(d.getFullYear()).slice(2)}` }; });
+  const picker = k === 'plaza' ? `<input class="cmp-in" data-bin list="cmp-plazas-b" value="${esc(v || '')}" placeholder="Escribe la plaza"><datalist id="cmp-plazas-b">${Object.keys(CN_PLAZAS).map(x => `<option value="${esc(x)}">`).join('')}</datalist><span class="cmp-deriv">${v && cnPlazaDe(v) ? esc(CN_PLAZAS[cnPlazaDe(v)] + ' · ' + (cnRegionDe(CN_PLAZAS[cnPlazaDe(v)]) || '')) : 'También llena estado y región'}</span>`
+    : k === 'modalidad' ? ch(modalidadesPara(cnDir()))
+    : k === 'segmento' ? (() => { const sg = v ? String(v).split('|')[0] : null, sub = v ? String(v).split('|')[1] : null;
+        return `<div class="cmp-chips">${SEGMENTOS.map(x => `<button type="button" class="cmp-chip ${sg === x ? 'on' : ''}" data-bv="${esc(x)}">${esc(cnSegNom(x))}</button>`).join('')}</div>`
+          + (sg ? `<div class="cmp-chips">${subsegmentosDe(sg).map(x => `<button type="button" class="cmp-chip ${sub === x ? 'on' : ''}" data-bv="${esc(sg + '|' + x)}">${esc(x)}</button>`).join('')}</div>` : ''); })()
+    : k === 'unidad' ? ch(CN_UNIDADES.map(u => ({ v: u.k, t: u.t })))
+    : k === 'duracion' ? ch([1, 3, 6, 9, 12, 18, 24, 36].map(n => ({ v: n, t: n + (n === 1 ? ' mes' : ' meses') })))
+    : k === 'arranque' ? ch(meses)
+    : `<select class="cmp-in" data-bin><option value="">—</option>${Object.keys(state.catalogs.estados || {}).sort().map(e => `<option ${v === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>`;
+  const sel = [...CMP.selB].filter(id => l.some(p => p.id === id)), listo = v != null && v !== '' && sel.length && (k !== 'segmento' || String(v).includes('|'));
+  return `<div class="cmp-cuerpo cmp-b">
+    <aside class="cmp-lista"><div class="cmp-lista-h"><span>¿Qué dato llenas?</span></div>
+      <div class="cmp-items">${campos.map(c => { const n = cmpObrasB(c).length; return `<button type="button" class="cmp-it ${c === k ? 'on' : ''}" data-bc="${c}"><span class="cmp-dot" style="--c:${n ? '#e0565b' : '#2a9d5c'}"></span><span class="cmp-it-t"><b>${esc({ ...CMP_ET, unidad: 'Unidad de medida' }[c])}</b><small>${n ? n + ' obras sin este dato' : 'completo'}</small></span>${n ? `<em>${n}</em>` : '<em class="ok">✓</em>'}</button>`; }).join('')}</div>
+      <div class="cmp-alc cmp-alc-b"><button type="button" class="${CMP.alcance === 'urg' ? 'on' : ''}" data-cmp-alc="urg">Lo urgente</button><button type="button" class="${CMP.alcance === 'todo' ? 'on' : ''}" data-cmp-alc="todo">Todas</button></div></aside>
+    <section class="cmp-ed"><div class="cmp-card cmp-card-b">
+      <div class="cmp-b-h"><div><h3>${esc(et)}</h3><p>1 · Elige el valor &nbsp; 2 · Marca las obras &nbsp; 3 · Aplica</p></div></div>
+      <div class="cmp-f cmp-b-val">${picker}</div>
+      <div class="cmp-b-sel"><label><input type="checkbox" data-btodas ${l.length && sel.length === l.length ? 'checked' : ''}> Todas (${l.length})</label><span>${sel.length} marcadas</span></div>
+      <div class="cmp-b-grupos">${grupos.map(([h, ps]) => { const todas = ps.every(p => CMP.selB.has(p.id));
+        return `<div class="cmp-b-g"><label class="cmp-b-gh"><input type="checkbox" data-bh="${esc(h)}" ${todas ? 'checked' : ''}><b>${esc(h)}</b><small>${ps.length} obra${ps.length === 1 ? '' : 's'}</small></label>
+          ${ps.map(p => `<label class="cmp-b-o"><input type="checkbox" data-bo="${esc(p.id)}" ${CMP.selB.has(p.id) ? 'checked' : ''}><span>${esc(p.proyecto || '—')}</span><small>${esc(statusShortName(p.estatus))}${volCemex(p) ? ' · ' + cnK(volCemex(p)) + 'k m³' : ''}${p.estado ? ' · ' + esc(p.estado) : ''}</small></label>`).join('')}</div>`; }).join('') || '<div class="cmp-fin"><b>Nada pendiente</b><p>Todas las obras de esta selección ya tienen este dato.</p></div>'}</div>
+      <div class="cmp-pie"><span class="cmp-b-res">${listo ? `Se pondrá <b>${esc(k === 'segmento' ? cnSegNom(String(v).split('|')[0]) + ' · ' + String(v).split('|')[1] : k === 'unidad' ? cnUnidad(v).corto : k === 'duracion' ? v + ' meses' : v)}</b> en ${sel.length} obra${sel.length === 1 ? '' : 's'}` : 'Elige un valor y marca obras'}</span><span style="flex:1"></span>
+        <button type="button" class="btn btn-primary" data-baplica ${listo ? '' : 'disabled'}>Aplicar a ${sel.length} obra${sel.length === 1 ? '' : 's'}</button></div>
+    </div></section></div>`;
+}
+function cmpLigarBloque(ov) {
+  const re = () => cmpPintar();
+  ov.querySelectorAll('[data-bc]').forEach(b => b.onclick = () => { CMP.campoB = b.dataset.bc; CMP.valB = null; CMP.selB = new Set(); re(); });
+  ov.querySelectorAll('[data-cmp-alc]').forEach(b => b.onclick = () => { CMP.alcance = b.dataset.cmpAlc; CMP.selB = new Set(); re(); });
+  ov.querySelectorAll('[data-bv]').forEach(b => b.onclick = () => { const v = b.dataset.bv; CMP.valB = CMP.campoB === 'duracion' ? +v : (CMP.campoB === 'segmento' && !v.includes('|') && String(CMP.valB || '').split('|')[0] !== v ? v : v); re(); });
+  const bin = ov.querySelector('[data-bin]');
+  if (bin) bin.addEventListener('change', () => { CMP.valB = CMP.campoB === 'plaza' ? (cnPlazaDe(bin.value) || bin.value.trim()) : bin.value; re(); });
+  const l = cmpObrasB(CMP.campoB);
+  const t = ov.querySelector('[data-btodas]'); if (t) t.onchange = () => { CMP.selB = t.checked ? new Set(l.map(p => p.id)) : new Set(); re(); };
+  ov.querySelectorAll('[data-bh]').forEach(c => c.onchange = () => { l.filter(p => cnHold(p) === c.dataset.bh).forEach(p => c.checked ? CMP.selB.add(p.id) : CMP.selB.delete(p.id)); re(); });
+  ov.querySelectorAll('[data-bo]').forEach(c => c.onchange = () => { c.checked ? CMP.selB.add(c.dataset.bo) : CMP.selB.delete(c.dataset.bo); re(); });
+  const ap = ov.querySelector('[data-baplica]');
+  if (ap) ap.onclick = () => {
+    const k = CMP.campoB, v = CMP.valB, ids = [...CMP.selB].filter(id => l.some(p => p.id === id)), hoy = new Date().toISOString().slice(0, 10), m = mensualizado();
+    let txt = '';
+    ids.forEach(id => { const p = cnP(id) || state.projects.find(x => x.id === id); if (!p) return;
+      if (k === 'plaza') { const pl = cnPlazaDe(v) || v; p.plaza = pl; if (CN_PLAZAS[pl]) { p.estado = Object.keys(state.catalogs.estados || {}).find(e => normEq(e) === normEq(CN_PLAZAS[pl])) || CN_PLAZAS[pl]; p.region = cnRegionDe(p.estado) || p.region; } txt = 'plaza ' + pl; }
+      if (k === 'modalidad') { p.modalidad = v; txt = 'modalidad ' + v; }
+      if (k === 'segmento') { const [sg, sub] = String(v).split('|'); p.segmento = sg; p.subsegmento = sub; txt = 'segmento ' + cnSegNom(sg) + ' · ' + sub; }
+      if (k === 'unidad') { p.unidad = v; txt = 'unidad ' + cnUnidad(v).corto; }
+      if (k === 'duracion') { p.duracion_meses = +v; txt = 'duración ' + v + ' meses'; m.captura_log = m.captura_log || {}; m.captura_log[p.id] = { fecha: hoy, por: yo() }; }
+      if (k === 'arranque') { p.fecha_arranque = v; txt = 'arranque ' + v; m.captura_log = m.captura_log || {}; m.captura_log[p.id] = { fecha: hoy, por: yo() }; }
+      if (k === 'estado') { p.estado = v; p.region = cnRegionDe(v) || p.region; txt = 'estado ' + v; }
+      p.fecha_update = hoy; (p.history = p.history || []).push({ ts: hoy, text: 'Completó en bloque: ' + txt, author: yo() });
+    });
+    saveState(`Completó en bloque ${txt} en ${ids.length} obras`);
+    toast(`Listo: ${txt} en ${ids.length} obra${ids.length === 1 ? '' : 's'}`);
+    CMP.selB = new Set(); CMP.valB = null; re();
+  };
 }
 const cmpColEst = e => ({ '01': '#8a8fb0', '02': '#e0565b', '03': '#f2a13a', '04': '#2a9d5c', '05': '#1f7a47', '06': '#6c7a89', '07': '#b0b3c6', '08': '#b0b3c6' }[String(e || '').slice(0, 2)] || '#8a8fb0');
 // --------------------------------------------------------------------------
@@ -18379,7 +18491,7 @@ function cmpSiguiente() {
     const root = document.querySelector('#cap2-cont .cap2'); if (!root) return;
     const acc = root.querySelector('.c2-acciones');
     if (acc && !acc.querySelector('.c2-completar')) {
-      const n = cmpBase().filter(p => cmpFalta(p).length).length;
+      const n = cmpBase().filter(p => cmpUrgente(p) && cmpFalta(p).length).length;
       const b = document.createElement('button'); b.type = 'button'; b.className = 'c2-completar'; b.innerHTML = `Completar obras <i>${n}</i>`; b.onclick = () => abrirCompletar();
       acc.prepend(b);
     }
@@ -18397,7 +18509,7 @@ function cmpSiguiente() {
   const b = document.createElement('button'); b.type = 'button'; b.className = 'btn cmp-hbtn'; b.id = 'cmp-hbtn'; b.title = 'Completar lo que les falta a las obras';
   b.innerHTML = '✎ Completar <i></i>'; b.onclick = () => abrirCompletar();
   const ultimo = acc.querySelector('.btn-primary'); (ultimo ? ultimo.parentElement : acc).insertBefore(b, ultimo || null);
-  const pinta = () => { try { const n = cmpBase().filter(p => cmpFalta(p).length).length; b.querySelector('i').textContent = n || ''; b.classList.toggle('cero', !n); } catch (e) { /* sin acción */ } };
+  const pinta = () => { try { const n = cmpBase().filter(p => cmpUrgente(p) && cmpFalta(p).length).length; b.querySelector('i').textContent = n || ''; b.classList.toggle('cero', !n); } catch (e) { /* sin acción */ } };
   setInterval(pinta, 5000); setTimeout(pinta, 1500);
 })();
 
@@ -18494,7 +18606,7 @@ function cnResultados(body) {
       <div class="men-seg rs-ord"><button type="button" class="${RS.hold !== 'vol' ? 'on' : ''}" data-rs-hold="var">Más variación</button><button type="button" class="${RS.hold === 'vol' ? 'on' : ''}" data-rs-hold="vol">Más volumen</button></div></div>
       <div class="rs-tw"><table class="rs-t"><thead><tr><th>Holding</th><th class="n">${corto(MA)}</th><th class="n">${corto(M)}</th><th class="n">Diferencia</th><th>Causa</th><th class="n">Acum ${Y}</th><th class="n">vs ${Y - 1}</th></tr></thead><tbody>
         ${holdOrd.slice(0, RS.todos ? 999 : 8).map(x => `<tr><td><b>${esc(x.h)}</b><small>${x.n} obra${x.n === 1 ? '' : 's'} con consumo</small></td><td class="n">${k(x.ma)}</td><td class="n"><b>${k(x.m)}</b></td>
-          <td class="n"><span class="rs-dd ${x.d > 0 ? 'up' : x.d < 0 ? 'dn' : ''}">${x.d > 0 ? '+' : x.d < 0 ? '−' : ''}${k(Math.abs(x.d))}</span></td><td><div class="rs-causa">${causaTxt(x)}</div></td><td class="n">${k(x.ac)}</td><td class="n">${pill(x.ac, x.acA)}</td></tr>`).join('')}
+          <td class="n"><span class="rs-dd ${x.d > 0 ? 'up' : x.d < 0 ? 'dn' : ''}">${x.d > 0 ? '+' : x.d < 0 ? '−' : ''}${k(Math.abs(x.d))}</span></td><td><div class="rs-causa">${causaTxt(x)}</div><input class="rs-com" data-rs-com="${esc(x.h)}" value="${esc(((mensualizado().coment_hold || {})[M] || {})[x.h] || '')}" placeholder="✎ Comentario del mes (lo que la BO no explica)"></td><td class="n">${k(x.ac)}</td><td class="n">${pill(x.ac, x.acA)}</td></tr>`).join('')}
       </tbody></table>${holdOrd.length > 8 ? `<button type="button" class="rs-mas" data-rs-todos>${RS.todos ? 'Ver menos' : `Ver los ${holdOrd.length} holdings`}</button>` : ''}</div></div>
     <div class="rs-g2">
       <div class="rs-card"><div class="rs-ch"><b>Principales obras de ${esc(MES_LARGO[MM - 1].toLowerCase())}</b><small>Las 10 obras hacen el <b>${Math.round(conc * 100)}%</b> del volumen del mes</small></div>
@@ -18512,6 +18624,12 @@ function cnResultados(body) {
         <div class="rs-reg-b">${[...r.pl.entries()].sort((a, b) => b[1] - a[1]).map(([pl, v], i) => `<i style="flex:${v};background:${colR[Math.min(i, 4)]}" title="${esc(pl)} · ${k(v)}k m³ · ${Math.round(v / r.v * 100)}% de la región"><span>${v / r.v > .12 ? esc(pl) : ''}</span></i>`).join('')}</div></div>`).join('')}</div></div>
   </div>`;
   body.querySelectorAll('[data-rs-mes]').forEach(b => b.onclick = () => { RS.mes = b.dataset.rsMes; renderCN(); });
+  // El comentario del mes por holding: lo que el asesor sabe y la BO no dice (se publica para todos)
+  body.querySelectorAll('[data-rs-com]').forEach(inp => inp.onchange = () => {
+    const m = mensualizado(); m.coment_hold = m.coment_hold || {}; m.coment_hold[M] = m.coment_hold[M] || {};
+    const v = inp.value.trim(); if (v) m.coment_hold[M][inp.dataset.rsCom] = v; else delete m.coment_hold[M][inp.dataset.rsCom];
+    saveState(`Comentó la variación de ${inp.dataset.rsCom} en ${nomM(M)}`); toast('Comentario guardado');
+  });
   const bt = body.querySelector('[data-rs-todos]'); if (bt) bt.onclick = () => { RS.todos = !RS.todos; renderCN(); };
   body.querySelectorAll('[data-rs-hold]').forEach(b => b.onclick = () => { RS.hold = b.dataset.rsHold; renderCN(); });
   body.querySelectorAll('tr[data-id]').forEach(tr => tr.ondblclick = () => openModal(tr.dataset.id));
@@ -18585,20 +18703,24 @@ renderVP = async function () {
   if (F && F.length) { const M = BO.corteMes, AA = `${+M.slice(0, 4) - 1}-${M.slice(5)}`, s = (ym) => F.reduce((a, o) => a + ((o.meses.get(ym) || {}).vol || 0), 0); bo = { M, v: s(M), aa: s(AA) }; }
   const nomMes = ym => MES_LARGO[+ym.slice(5) - 1].toLowerCase();
   const top2 = (l, signo) => l.slice().sort((a, b) => signo * (b.d - a.d)).slice(0, 2).map(o => `<b>${esc(o.n)}</b> (${o.d > 0 ? '+' : '−'}${k(Math.abs(o.d))}k)`).join(' y ');
+  // Mensajes cortos: un número y una línea de contexto; lo que no tiene dato no se escribe
+  const une = (...l) => l.filter(Boolean).join(' · ');
+  const totPu = tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)), sinCambio = Math.abs(totPu) < 500;
+  const mayorBaja = pu.bajan.concat(pu.salen).filter(o => o.d <= -500).sort((a, b) => a.d - b.d)[0];
   const msgs = [
-    { c: '#1414B8', t: `BE ${y}`, v: k(R.be) + 'k m³', s: `${R.previo ? `${sg(pct(R.be, R.previo))} contra ${y - 1}` : ''}${R.pptoT ? `${R.previo ? ' · ' : ''}${sg(pct(R.be, R.pptoT))} contra el presupuesto` : ''}. <b>${R.be ? Math.round(R.porEt.ejec / R.be * 100) : 0}%</b> ya está en ejecución.` },
-    fIni ? { c: tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)) >= 0 ? '#1f8a52' : '#d0393f', t: 'Desde el BE inicial', v: (tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)) >= 0 ? '+' : '−') + k(Math.abs(tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)))) + 'k m³',
-      s: `${pu.nuevas.length} obras nuevas suman ${k(tot(pu.nuevas))}k. ${pu.bajan.length + pu.salen.length ? 'Lo que más bajó: ' + top2(pu.bajan.concat(pu.salen), -1) + '.' : ''}` } : null,
-    { c: tasa == null ? '#8a8fb0' : tasa >= 50 ? '#1f8a52' : '#d0393f', t: 'Tasa de éxito · 90 días', v: tasa == null ? '—' : tasa + '%',
-      s: `${u90.g.length} ganadas (${k(vG * 1000)}k m³) contra ${u90.p.length} perdidas (${k(vP * 1000)}k m³)${motTop ? `. Se pierde sobre todo por <b>${esc(motTop[0].toLowerCase())}</b>` : ''}.` },
-    { c: '#f2a13a', t: 'Por cerrar', v: k(vXc * 1000) + 'k m³', s: `${xc.length} obras en licitación y negociación. ${pronto.length ? `${pronto.length} arrancan en los próximos 3 meses: ${pronto.slice(0, 2).map(p => '<b>' + esc(p.proyecto) + '</b>').join(' y ')}.` : 'Ninguna arranca en los próximos 3 meses.'}` },
-    merc ? { c: '#3d5afe', t: 'Participación de mercado', v: Math.round(cx / merc * 100) + '%', s: `de ${k(merc * 1000)}k m³ mapeados en ${conT.length} obras.${conCem ? ` Medida por cemento, CEMEX llega a <b>${Math.round(cemCx / merc * 100)}%</b> (concreteras que usan cemento CEMEX).` : ' Captura el cemento de la competencia para medirla por marca.'}` } : null,
-    bo ? { c: '#14173d', t: `Vendido en ${nomMes(bo.M)}`, v: k(bo.v) + 'k m³', s: `${sg(pct(bo.v, bo.aa))} contra ${nomMes(bo.M)} de ${+bo.M.slice(0, 4) - 1}, según la BO.` } : null
+    { c: '#1414B8', t: `BE ${y}`, v: k(R.be) + 'k', u: 'm³', s: une(R.previo && `${sg(pct(R.be, R.previo))} vs ${y - 1}`, R.pptoT && `${sg(pct(R.be, R.pptoT))} vs Ppto`, R.be && `${Math.round(R.porEt.ejec / R.be * 100)}% en ejecución`) },
+    fIni ? { c: sinCambio ? '#8a8fb0' : totPu > 0 ? '#1f8a52' : '#d0393f', t: 'Vs BE inicial', v: sinCambio ? 'Sin cambio' : (totPu > 0 ? '+' : '−') + k(Math.abs(totPu)) + 'k', u: sinCambio ? '' : 'm³',
+      s: sinCambio ? `Igual que la foto del ${esc(fIni.semana)}` : une(pu.nuevas.length && `${pu.nuevas.length} ${pu.nuevas.length === 1 ? 'nueva' : 'nuevas'} +${k(tot(pu.nuevas))}k`, mayorBaja && `baja ${esc(mayorBaja.n)}`) } : null,
+    { c: tasa == null ? '#8a8fb0' : tasa >= 50 ? '#1f8a52' : '#d0393f', t: 'Éxito · 90 días', v: tasa == null ? '—' : tasa + '%', u: '',
+      s: une(`${u90.g.length} ganadas · ${u90.p.length} perdidas`, motTop && `por ${esc(motTop[0].toLowerCase())}`) },
+    { c: '#f2a13a', t: 'Por cerrar', v: k(vXc * 1000) + 'k', u: 'm³', s: une(`${xc.length} obras`, pronto.length && `${pronto.length} ${pronto.length === 1 ? 'arranca' : 'arrancan'} en 3 meses`) },
+    merc ? { c: '#3d5afe', t: 'PDM', v: Math.round(cx / merc * 100) + '%', u: '', s: une(`${k(merc * 1000)}k m³ en ${conT.length} obras`, conCem && `${Math.round(cemCx / merc * 100)}% por cemento`) } : null,
+    bo ? { c: '#14173d', t: `Vendido ${nomMes(bo.M).slice(0, 3)}`, v: k(bo.v) + 'k', u: 'm³', s: `${sg(pct(bo.v, bo.aa))} vs ${nomMes(bo.M).slice(0, 3)} ${+bo.M.slice(0, 4) - 1}` } : null
   ].filter(Boolean);
   const dest = set.filter(p => p.highlight).sort((a, b) => (volCemex(b) || 0) - (volCemex(a) || 0));
   document.getElementById('vp-sub').textContent = `${cnNomDir()} · ${new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })} · con los filtros de arriba`;
   cont.innerHTML = `<div class="vp2">
-    <div class="vp2-msgs">${msgs.map(m => `<div class="vp2-m" style="--c:${m.c}"><span>${m.t}</span><b>${m.v}</b><p>${m.s}</p></div>`).join('')}</div>
+    <div class="vp2-msgs">${msgs.map(m => `<div class="vp2-m" style="--c:${m.c}" title="${esc(String(m.s).replace(/<[^>]+>/g, ''))}"><span>${m.t}</span><b>${m.v}${m.u ? `<small>${m.u}</small>` : ''}</b><p>${m.s}</p></div>`).join('')}</div>
     <div class="vp2-g">
       <div class="rs-card"><div class="rs-ch"><b>Del BE inicial al de hoy</b><small>${fIni ? `k m³ ${y} · foto del ${esc(fIni.semana)} contra hoy` : 'Aparece cuando haya fotos semanales'}</small></div><div class="vp2-cv"><canvas id="vp-puente"></canvas></div></div>
       <div class="rs-card"><div class="rs-ch"><b>Ganadas y perdidas por mes</b><small>k m³ de las obras que cambiaron de etapa · tasa de éxito en volumen</small></div><div class="vp2-cv"><canvas id="vp-gp"></canvas></div></div>
