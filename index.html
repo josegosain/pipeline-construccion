@@ -2,6 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
+<script>/* Versión de trabajo en Claude: fuera de github.io se usa el GitHub de prueba (prueba/simulador.js, solo existe en el artefacto) */try{if(!window.NUBE_PRUEBA&&!/\.github\.io$/i.test(location.hostname)&&/^https?:$/.test(location.protocol))document.write('<script src="'+new URL('../prueba/simulador.js',location.href).href+'"><\/script>')}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
@@ -4826,7 +4827,7 @@ async function asegurarLibreria(clave) {
 // token del equipo; los cambios se publican y se leen de ahí.
 // ============================================================================
 // El dueño de los repositorios sale de la dirección de la página (usuario.github.io): si cambian de cuenta, sigue funcionando
-const GH = { owner: (() => { try { const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); return m ? m[1] : 'MajoSulvaran'; } catch (e) { return 'MajoSulvaran'; } })(), repo: 'pipeline-datos', path: 'data.json', branch: 'main' };
+const GH = { owner: (() => { try { const m = /^([a-z0-9-]+)\.github\.io$/i.exec(location.hostname); return m ? m[1] : 'josegosain'; } catch (e) { return 'josegosain'; } })(), repo: 'pipeline-datos', path: 'data.json', branch: 'main' };
 const AUTH_KEY = 'pipeline_construccion_acceso';
 const API_CONTENIDO = `https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;
 const API_COMMITS = `https://api.github.com/repos/${GH.owner}/${GH.repo}/commits?path=${GH.path}&sha=${GH.branch}&per_page=1`;
