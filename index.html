@@ -2931,7 +2931,7 @@ tr.row-highlighted {
 /* Lista de competidores en el modal */
 .comp-row {
   display: grid;
-  grid-template-columns: 22px 1fr 78px 26px;
+  grid-template-columns: 22px 1fr 118px 70px 26px;
   gap: 8px; align-items: center; margin-bottom: 7px;
 }
 .comp-letra {
@@ -3307,6 +3307,190 @@ body.cn-men #filter-bar-shared { display: none !important; }
 .cn-hc b { text-align: right; font-variant-numeric: tabular-nums; }
 .cn-dp { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; text-align: center; white-space: nowrap; }
 @media (max-width: 1200px) { .cn-pdm, .cn-hold { grid-template-columns: 1fr; } .cn-ports { grid-template-columns: 1fr; } }
+
+/* ¿Dónde sube o baja? */
+.cn-movs { margin-bottom: 10px; }
+.cn-mov-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.cn-mov-col h4 { margin: 2px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+.cn-mov-r { display: flex; align-items: center; gap: 8px; padding: 4px 2px; border-bottom: 1px solid #f1f2f8; font-size: 12px; cursor: default; }
+.cn-mov-r span { flex: 1; min-width: 0; } .cn-mov-r span b { font-weight: 600; display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cn-mov-r small { color: #8a8fb0; font-size: 10.5px; } .cn-mov-r em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Por gerente con diagnóstico */
+.cn-gers-l { max-height: 330px; overflow: auto; }
+.cn-g-d { font-size: 10.5px; color: #8a8fb0; margin-top: 2px; } .cn-g-d b { font-weight: 600; color: #565b85; } .cn-g-d b.baja { color: #c8102e; }
+.cn-g-ir { border: 0; background: none; color: #0003aa; font: 600 10.5px Outfit, sans-serif; text-decoration: underline; cursor: pointer; padding: 0 0 0 4px; }
+.cn-g.cdi { opacity: .75; } .cn-g-sep { font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: #8a8fb0; margin: 10px 0 2px; padding-top: 6px; border-top: 1px dashed #d9dcea; }
+.cn-auto { color: #8a8fb0; background: #f7f8fc; }
+
+/* 15-dic: campos por pipeline */
+body:not(.dir-cn) .f-cn { display: none !important; }
+body.dir-cn .f-nocn { display: none !important; }
+body.dir-cn .tab[data-view="eq"] { display: none !important; }
+.cn-auto-ok { box-shadow: 0 0 0 3px rgba(46, 160, 90, .35) !important; transition: box-shadow .3s; }
+body.dir-cn #modal-overlay .field:has(> #m-gerente), body.dir-cn #modal-overlay .field:has(> #m-jefatura), body.dir-cn #modal-overlay .field:has(> #m-asesor) { display: none !important; }
+.map-chips { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 0 0 12px; margin-bottom: 4px; }
+.map-chips .mc-g { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
+.map-chips .mc-g > span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8a8fb0; margin-right: 4px; font-weight: 600; }
+.map-chips .mc { border: 1px solid #dfe2f3; background: #fff; color: #3b3f6b; border-radius: 999px; padding: 4px 11px; font: 500 12px Outfit, sans-serif; cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+.map-chips .mc i { font-style: normal; font-size: 10.5px; color: #8a8fb0; }
+.map-chips .mc.on { background: #1414B8; border-color: #1414B8; color: #fff; }
+.map-chips .mc.on i { color: #c9ccff; }
+.map-chips .mc:hover:not(.on) { border-color: #1414B8; }
+/* ---------- Completar ---------- */
+.cmp-hbtn i { font-style: normal; background: #e0565b; color: #fff; border-radius: 999px; padding: 0 6px; font-size: 10.5px; margin-left: 4px; }
+.cmp-hbtn.cero i { display: none; }
+.c2-completar { background: #1414B8 !important; color: #fff !important; border-color: #1414B8 !important; font-weight: 600 !important; }
+.c2-completar i { font-style: normal; background: rgba(255,255,255,.22); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-size: 11px; }
+.c2-click { cursor: pointer; } .c2-click:hover td { background: #f3f4ff; } .c2-click:hover .c2-persona { color: #1414B8; text-decoration: underline; }
+.cmp-ov { position: fixed; inset: 0; background: rgba(14, 17, 52, .45); z-index: 1200; display: none; align-items: center; justify-content: center; padding: 22px; }
+.cmp-ov.on { display: flex; }
+.cmp { background: #f6f7fc; width: min(1180px, 100%); height: min(820px, 100%); border-radius: 16px; display: flex; flex-direction: column; overflow: hidden; box-shadow: 0 30px 80px rgba(10, 12, 60, .35); font-family: Outfit, sans-serif; }
+.cmp-h { display: grid; grid-template-columns: 1fr auto 260px 34px; gap: 22px; align-items: center; padding: 16px 22px; background: #fff; border-bottom: 1px solid #e6e8f4; }
+.cmp-h h2 { margin: 0; font-size: 19px; color: #14173d; }
+.cmp-h p { margin: 2px 0 0; font-size: 12px; color: #6b7095; }
+.cmp-quien { display: flex; flex-direction: column; gap: 3px; }
+.cmp-quien label { font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; }
+.cmp-quien select { font: 500 13px Outfit, sans-serif; border: 1px solid #d9dcef; border-radius: 8px; padding: 6px 8px; min-width: 300px; color: #14173d; background: #fff; }
+.cmp-prog-t { display: flex; justify-content: space-between; font-size: 12px; color: #4a4f78; margin-bottom: 5px; }
+.cmp-prog-t b { color: #14173d; } .cmp-prog-t em { font-style: normal; font-weight: 700; color: #1414B8; }
+.cmp-bar { height: 7px; border-radius: 9px; background: #e6e8f4; overflow: hidden; } .cmp-bar i { display: block; height: 100%; background: linear-gradient(90deg, #2a9d5c, #3cc27a); border-radius: 9px; transition: width .4s; }
+.cmp-x { border: 0; background: #f0f1f8; width: 34px; height: 34px; border-radius: 50%; font-size: 20px; color: #4a4f78; cursor: pointer; }
+.cmp-cuerpo { flex: 1; display: grid; grid-template-columns: 300px 1fr; min-height: 0; }
+.cmp-lista { border-right: 1px solid #e6e8f4; display: flex; flex-direction: column; min-height: 0; background: #fff; }
+.cmp-lista-h { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; font-size: 12px; color: #4a4f78; border-bottom: 1px solid #eef0f8; }
+.cmp-lista-h span { font-weight: 600; color: #14173d; } .cmp-lista-h label { display: flex; gap: 5px; align-items: center; cursor: pointer; }
+.cmp-items { overflow: auto; flex: 1; padding: 6px; }
+.cmp-it { width: 100%; display: grid; grid-template-columns: 10px 1fr auto; gap: 9px; align-items: center; text-align: left; border: 0; background: none; padding: 8px 9px; border-radius: 9px; cursor: pointer; font-family: inherit; }
+.cmp-it:hover { background: #f3f4fb; } .cmp-it.on { background: #eceeff; box-shadow: inset 3px 0 0 #1414B8; }
+.cmp-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+.cmp-it-t { min-width: 0; } .cmp-it-t b { display: block; font-size: 13px; color: #14173d; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-it-t small { display: block; font-size: 11px; color: #8a8fb0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-it em { font-style: normal; font-size: 11px; font-weight: 700; color: #c23a40; background: #fde8e9; border-radius: 999px; padding: 1px 7px; }
+.cmp-it em.ok { color: #1f7a47; background: #e2f5ea; }
+.cmp-vacio { padding: 20px; color: #6b7095; font-size: 13px; text-align: center; }
+.cmp-ed { overflow: auto; padding: 18px 22px; }
+.cmp-card { background: #fff; border: 1px solid #e6e8f4; border-radius: 14px; padding: 18px 20px 14px; max-width: 760px; margin: 0 auto; }
+.cmp-card-h { display: flex; justify-content: space-between; gap: 14px; align-items: flex-start; margin-bottom: 8px; }
+.cmp-card-h h3 { margin: 0; font-size: 20px; color: #14173d; } .cmp-card-h p { margin: 3px 0 0; font-size: 12.5px; color: #6b7095; }
+.cmp-link { border: 0; background: none; color: #1414B8; font: 600 12px Outfit, sans-serif; cursor: pointer; padding: 3px 0; white-space: nowrap; }
+.cmp-f { padding: 12px 0; border-top: 1px solid #f0f1f8; }
+.cmp-f-h { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; }
+.cmp-f-h b { font-size: 13px; color: #14173d; } .cmp-f-h small { font-size: 11.5px; color: #8a8fb0; margin-left: auto; }
+.cmp-fm { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #c23a40; background: #fde8e9; padding: 1px 6px; border-radius: 4px; }
+.cmp-okm { font-size: 12px; font-weight: 700; color: #1f7a47; }
+.cmp-f.falta { background: linear-gradient(90deg, rgba(224, 86, 91, .06), transparent 60%); margin: 0 -20px; padding-left: 20px; padding-right: 20px; box-shadow: inset 3px 0 0 #e0565b; }
+.cmp-f.ok.cmp-f { box-shadow: none; }
+.cmp-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 6px; }
+.cmp-chip { border: 1px solid #d9dcef; background: #fff; color: #2c3060; border-radius: 999px; padding: 5px 12px; font: 500 12.5px Outfit, sans-serif; cursor: pointer; transition: all .12s; }
+.cmp-chip:hover { border-color: #1414B8; color: #1414B8; }
+.cmp-chip.on { background: #1414B8; color: #fff; border-color: #1414B8; }
+.cmp-in { font: 500 13.5px Outfit, sans-serif; border: 1px solid #d9dcef; border-radius: 8px; padding: 7px 10px; color: #14173d; background: #fff; }
+.cmp-in:focus { outline: 0; border-color: #1414B8; box-shadow: 0 0 0 3px rgba(20, 20, 184, .12); }
+textarea.cmp-in { width: 100%; resize: vertical; box-sizing: border-box; }
+.cmp-num { display: inline-flex; align-items: center; gap: 6px; } .cmp-num input { width: 140px; text-align: right; } .cmp-num span { font-size: 12px; color: #6b7095; }
+.cmp-mes { margin-left: 4px; }
+.cmp-deriv { margin-left: 10px; font-size: 12px; color: #2a9d5c; font-weight: 500; }
+.cmp-nota { font-size: 12px; color: #8a8fb0; margin: 2px 0 0; }
+.cmp-comp { display: grid; grid-template-columns: 1fr 130px 92px 28px; gap: 8px; margin-bottom: 7px; align-items: center; }
+.cmp-comp .cmp-num input { width: 60px; }
+.cmp-comp input, .cmp-comp select { font: 500 13px Outfit, sans-serif; border: 1px solid #d9dcef; border-radius: 8px; padding: 7px 9px; color: #14173d; background: #fff; min-width: 0; }
+.cmp-c-x { border: 1px solid #e3e5f2; background: #fff; border-radius: 7px; height: 30px; cursor: pointer; color: #8a8fb0; font-size: 15px; }
+.cmp-comp-pie { display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: #4a4f78; }
+.cmp-comp-pie label { display: flex; gap: 6px; align-items: center; cursor: pointer; }
+.cmp-pie { display: flex; gap: 8px; align-items: center; border-top: 1px solid #eef0f8; padding: 12px 0 2px; margin-top: 6px; position: sticky; bottom: -18px; background: #fff; z-index: 2; }
+.cmp-ed { padding-bottom: 18px; }
+.cmp-todo { border: 0; background: none; color: #6b7095; font: 500 12px Outfit, sans-serif; cursor: pointer; text-decoration: underline; }
+.cmp-fin { text-align: center; padding: 60px 20px; color: #4a4f78; } .cmp-fin b { display: block; font-size: 18px; color: #1f7a47; margin-bottom: 6px; }
+.cmp-fin.mini { padding: 18px; } .cmp-fin.mini b { font-size: 14px; }
+.cmp-est { border-top: 0; }
+/* ---------- Resultados (BO) ---------- */
+.rs { display: flex; flex-direction: column; gap: 12px; font-family: Outfit, sans-serif; }
+.rs-vacio { background: #fff; border: 1px dashed #cfd3ee; border-radius: 14px; padding: 40px; text-align: center; color: #4a4f78; }
+.rs-vacio b { display: block; font-size: 17px; color: #14173d; margin-bottom: 6px; } .rs-vacio p { max-width: 640px; margin: 0 auto; font-size: 13px; line-height: 1.5; }
+.rs-h { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+.rs-h h3 { margin: 0; font-size: 18px; color: #14173d; } .rs-h p { margin: 2px 0 0; font-size: 12px; color: #6b7095; }
+.rs-mes { display: flex; gap: 4px; } .rs-mes button { border: 1px solid #dfe2f3; background: #fff; border-radius: 8px; padding: 5px 10px; font: 500 12px Outfit, sans-serif; color: #4a4f78; cursor: pointer; }
+.rs-mes button.on { background: #1414B8; border-color: #1414B8; color: #fff; }
+.rs-kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.rs-kpi { background: #fff; border: 1px solid #e6e8f4; border-radius: 12px; padding: 10px 14px; }
+.rs-kpi span { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; }
+.rs-kpi b { display: block; font-size: 24px; color: #14173d; margin: 2px 0; font-weight: 600; } .rs-kpi b small { font-size: 12px; color: #8a8fb0; font-weight: 500; margin-left: 3px; }
+.rs-kpi p { margin: 0; font-size: 11.5px; color: #6b7095; }
+.rs-d { font-weight: 700; font-size: 11.5px; color: #6b7095; } .rs-d.up { color: #1f8a52; } .rs-d.dn { color: #d0393f; }
+.rs-g2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 12px; }
+.rs-card { background: #fff; border: 1px solid #e6e8f4; border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.rs-ch { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; flex-wrap: wrap; } .rs-ch b { font-size: 14px; color: #14173d; } .rs-ch small { font-size: 11.5px; color: #8a8fb0; }
+.rs-ord { margin-left: auto; }
+.rs-cv { height: 330px; position: relative; }
+.rs-segs { display: flex; flex-direction: column; gap: 10px; }
+.rs-seg-t { display: flex; justify-content: space-between; font-size: 12.5px; } .rs-seg-t b { color: #14173d; font-weight: 600; }
+.rs-seg-b { display: flex; align-items: center; gap: 6px; height: 13px; margin-top: 3px; } .rs-seg-b i { display: block; height: 100%; background: #1414B8; border-radius: 3px; min-width: 2px; } .rs-seg-b i.aa { background: #d6dbf5; }
+.rs-seg-b em { font-style: normal; font-size: 11px; color: #6b7095; } .rs-seg small { font-size: 11px; color: #8a8fb0; }
+.rs-ley { display: flex; gap: 6px; align-items: center; font-size: 11px; color: #6b7095; margin: 10px 0 0; } .rs-ley i { width: 10px; height: 10px; border-radius: 2px; background: #1414B8; display: inline-block; margin-left: 8px; } .rs-ley i.aa { background: #d6dbf5; margin-left: 0; }
+.rs-tw { overflow: auto; }
+.rs-t { width: 100%; border-collapse: collapse; font-size: 12.5px; } .rs-t th { text-align: left; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; padding: 6px 8px; border-bottom: 2px solid #1414B8; white-space: nowrap; }
+.rs-t td { padding: 7px 8px; border-bottom: 1px solid #f0f1f8; color: #2c3060; vertical-align: middle; } .rs-t td small { display: block; font-size: 11px; color: #8a8fb0; }
+.rs-t .n { text-align: right; white-space: nowrap; } .rs-t tr[data-id] { cursor: pointer; } .rs-t tr[data-id]:hover td { background: #f6f7ff; }
+.rs-dd { font-weight: 700; } .rs-dd.up { color: #1f8a52; } .rs-dd.dn { color: #d0393f; }
+.rs-causa { display: flex; flex-wrap: wrap; gap: 4px; }
+.rs-mas { margin-top: 8px; border: 0; background: none; color: #1414B8; font: 600 12px Outfit, sans-serif; cursor: pointer; }
+.rs-c { font-size: 11.5px; border-radius: 6px; padding: 2px 7px; background: #eef8f2; color: #1f7a47; } .rs-c.dn { background: #fdeeee; color: #b8343a; } .rs-c i { font-style: normal; opacity: .7; margin-left: 4px; }
+.rs-c0 { font-size: 11.5px; color: #8a8fb0; }
+.rs-conc { height: 6px; background: #eef0f8; border-radius: 6px; overflow: hidden; margin: -4px 0 8px; } .rs-conc i { display: block; height: 100%; background: #1414B8; }
+.rs-pls { display: flex; flex-direction: column; gap: 6px; }
+.rs-pl { display: grid; grid-template-columns: 120px 1fr 64px 52px; gap: 8px; align-items: center; font-size: 12.5px; }
+.rs-pl-n { color: #14173d; font-weight: 500; } .rs-pl-n small { display: block; font-size: 10.5px; color: #8a8fb0; font-weight: 400; }
+.rs-pl-b { position: relative; height: 16px; } .rs-pl-b i { position: absolute; left: 0; height: 7px; border-radius: 3px; background: #1414B8; bottom: 0; } .rs-pl-b i.aa { background: #d6dbf5; top: 0; bottom: auto; }
+.rs-pl > b { text-align: right; color: #14173d; }
+.rs-regs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+.rs-reg-t { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 5px; } .rs-reg-t b { color: #14173d; } .rs-reg-t span { color: #6b7095; }
+.rs-reg-b { display: flex; height: 26px; border-radius: 6px; overflow: hidden; gap: 2px; } .rs-reg-b i { display: flex; align-items: center; justify-content: center; min-width: 3px; }
+.rs-reg-b span { font-size: 10.5px; color: #fff; font-style: normal; white-space: nowrap; overflow: hidden; padding: 0 4px; }
+@media (max-width: 1100px) { .rs-g2 { grid-template-columns: 1fr; } .rs-kpis { grid-template-columns: repeat(3, 1fr); } }
+/* ---------- Presentación VP ---------- */
+.vp2-h { display: flex; justify-content: space-between; align-items: flex-end; margin: 4px 0 12px; }
+.vp2-h h2 { margin: 0; font: 600 20px Outfit, sans-serif; color: #14173d; } .vp2-h p { margin: 2px 0 0; font-size: 12px; color: #6b7095; }
+.vp2 { display: flex; flex-direction: column; gap: 12px; font-family: Outfit, sans-serif; }
+.vp2-msgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vp2-m { background: #fff; border: 1px solid #e6e8f4; border-radius: 14px; padding: 14px 16px; box-shadow: inset 4px 0 0 var(--c); }
+.vp2-m span { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; }
+.vp2-m b { display: block; font-size: 26px; color: var(--c); font-weight: 600; margin: 2px 0 4px; }
+.vp2-m p { margin: 0; font-size: 12.5px; color: #4a4f78; line-height: 1.45; } .vp2-m p b { display: inline; font-size: inherit; color: #14173d; margin: 0; }
+.vp2-g { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vp2-cv { height: 260px; position: relative; }
+.vp2-obras { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.vp2-o { border: 1px solid #eceef8; border-radius: 12px; padding: 12px 14px; cursor: pointer; } .vp2-o:hover { border-color: #1414B8; }
+.vp2-o-h { display: flex; justify-content: space-between; align-items: center; } .vp2-o-h b { color: #1414B8; font-size: 13px; }
+.vp2-o h4 { margin: 8px 0 2px; font-size: 14.5px; color: #14173d; } .vp2-o p { margin: 0 0 6px; font-size: 12px; color: #6b7095; }
+.vp2-sh { height: 5px; background: #eef0f8; border-radius: 4px; overflow: hidden; } .vp2-sh i { display: block; height: 100%; background: #1414B8; }
+.vp2-o small { font-size: 11px; color: #8a8fb0; } .vp2-o em { display: block; margin-top: 6px; font-size: 12px; color: #4a4f78; }
+@media (max-width: 1100px) { .vp2-msgs, .vp2-obras { grid-template-columns: 1fr 1fr; } .vp2-g { grid-template-columns: 1fr; } }
+/* ---------- PDM Panorama ---------- */
+.pdm-vistas { display: flex; align-items: center; }
+.pdm-lente { margin-left: auto; display: flex; align-items: center; gap: 4px; background: #fff; border: 1px solid #e6e8f4; border-radius: 10px; padding: 3px; }
+.pdm-lente span { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; padding: 0 6px; }
+.pdm-lente button { border: 0; background: none; border-radius: 7px; padding: 5px 11px; font: 500 12.5px Outfit, sans-serif; color: #4a4f78; cursor: pointer; }
+.pdm-lente button.on { background: #1414B8; color: #fff; }
+#pdmv-pan { margin-top: 10px; }
+.pdmp-g { grid-template-columns: 1fr 1fr; }
+.pdmp-dona { display: grid; grid-template-columns: 220px 1fr; gap: 18px; align-items: center; }
+.pdmp-dcv { position: relative; height: 220px; } .pdmp-dc { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; }
+.pdmp-dc b { font-size: 28px; color: #1414B8; } .pdmp-dc span { font-size: 11px; color: #8a8fb0; letter-spacing: .08em; text-transform: uppercase; }
+.pdmp-ley { display: flex; flex-direction: column; gap: 6px; } .pdmp-ley div { display: grid; grid-template-columns: 12px 1fr 50px 40px; gap: 8px; align-items: center; font-size: 12.5px; color: #2c3060; }
+.pdmp-ley i { width: 11px; height: 11px; border-radius: 3px; } .pdmp-ley b { text-align: right; } .pdmp-ley em { font-style: normal; color: #8a8fb0; text-align: right; font-size: 11.5px; }
+.pdmp-cv { height: 250px; position: relative; }
+.pdmp-segs { display: flex; flex-direction: column; gap: 10px; }
+.pdmp-seg { display: grid; grid-template-columns: 130px 1fr; gap: 10px; align-items: center; } .pdmp-seg span b { display: block; font-size: 12.5px; color: #14173d; } .pdmp-seg span small { font-size: 11px; color: #8a8fb0; }
+.pdmp-bar { display: flex; height: 24px; border-radius: 6px; overflow: hidden; gap: 1px; } .pdmp-bar i { display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 10.5px; color: #fff; font-weight: 600; min-width: 2px; }
+.pdmp-perd .cn-hb { margin-bottom: 4px; }
+.pdmp-mot { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid #f0f1f8; }
+.pdmp-mot span { font-size: 10.5px; letter-spacing: .07em; text-transform: uppercase; color: #8a8fb0; font-weight: 600; margin-right: 4px; }
+.pdmp-mot em { font-style: normal; font-size: 11.5px; background: #f3f4fb; border-radius: 6px; padding: 2px 8px; color: #4a4f78; } .pdmp-mot em b { color: #14173d; }
+.pdmp-mini { width: 90px; height: 6px; background: #f3d6d7; border-radius: 4px; overflow: hidden; display: inline-block; vertical-align: middle; } .pdmp-mini i { display: block; height: 100%; background: #1414B8; }
+.pdmp .rs-t td small { display: inline; margin-left: 6px; }
+.pdmp .rs-t td:first-child small { display: block; margin-left: 0; }
+.pdmp-tag { font-size: 11.5px; border-radius: 6px; padding: 2px 8px; background: color-mix(in srgb, var(--c) 18%, #fff); color: #14173d; border-left: 3px solid var(--c); }
+.rs-kpi p strong { color: #14173d; font-weight: 700; }
 </style>
 <script>if (/[?&]embebido=1/.test(location.search)) document.documentElement.classList.add('embebido');</script>
 <style>
@@ -3576,22 +3760,12 @@ body.cn-men #filter-bar-shared { display: none !important; }
 
   <!-- ============ VISTA PRESENTACIÓN VP ============ -->
   <section class="view" id="view-vp">
-    <div class="bpr-card">
-      <div class="bpr-head">
-        <div>
-          <h3>Obras para presentar al VP</h3>
-          <p id="vp-sub"></p>
-        </div>
-        <button class="btn btn-ghost btn-sm" id="vp-pptx">Exportar láminas</button>
-      </div>
-      <div class="bpr-scroll">
-        <table class="bpr-table">
-          <thead id="vp-head"></thead>
-          <tbody id="vp-body"></tbody>
-        </table>
-      </div>
-      <div class="bpr-legend" id="vp-legend"></div>
+    <div class="vp2-h">
+      <div><h2>Presentación al VP</h2><p id="vp-sub"></p></div>
+      <button class="btn btn-ghost btn-sm" id="vp-pptx" title="Láminas de las obras marcadas con estrella">Exportar láminas de obras destacadas</button>
     </div>
+    <div id="vp2"></div>
+    <div hidden><table><thead id="vp-head"></thead><tbody id="vp-body"></tbody></table><div id="vp-legend"></div></div>
   </section>
 
   <!-- ============ VISTA BPR ============ -->
@@ -3991,6 +4165,12 @@ const LETRA_COMP = i => String.fromCharCode(66 + i);   // 0 -> B
 const COMPETIDORES_SUGERIDOS = ['Holcim', 'Moctezuma', 'Cruz Azul', 'GCC', 'Fortaleza', 'Elementia',
                                 'Concretera local', 'Prefabricador', 'Otros'];
 
+// Marcas de cemento: con ellas se mide la PDM de cemento (lo que trae CEMEX + las concreteras que usan cemento CEMEX)
+const MARCAS_CEMENTO = ['CEMEX', 'Holcim', 'Moctezuma', 'Cruz Azul', 'GCC', 'Fortaleza', 'Elementia', 'Importado', 'Otro'];
+function cementoDeConcretera(nombre) {
+  const n = normEq(nombre || ''); if (!n) return null;
+  return MARCAS_CEMENTO.find(m => m !== 'Otro' && m !== 'Importado' && n.includes(normEq(m))) || null;
+}
 function competidores(p) {
   return Array.isArray(p.competidores) ? p.competidores : [];
 }
@@ -4192,12 +4372,12 @@ function migrarClasificacion(p) {
 const DIRECCIONES = ['Infraestructura Pesada', 'Cuentas Nacionales', 'Soluciones'];
 // Qué le toca a CEMEX en la obra
 const MODALIDADES = ['Suministro', 'Suministro y colocación', 'Construcción'];
-const MODALIDADES_CN = ['Acero', 'Concreto', 'Acero+Concreto'];
+const MODALIDADES_CN = ['Concreto', 'Concreto llave en mano', 'Acero'];
 // Qué modalidades se ofrecen: en Cuentas Nacionales se suman las de acero y concreto; sin dirección fija, todas
 function modalidadesPara(dir, actual) {
   const fija = typeof DIRECCION_FIJA !== 'undefined' ? DIRECCION_FIJA : null;
   const d = dir || fija;
-  const l = d === 'Cuentas Nacionales' || (!fija && !dir) ? MODALIDADES.concat(MODALIDADES_CN) : MODALIDADES.slice();
+  const l = d === 'Cuentas Nacionales' ? MODALIDADES_CN.slice() : (!fija && !dir) ? MODALIDADES.concat(MODALIDADES_CN) : MODALIDADES.slice();
   if (actual && !l.includes(actual)) l.push(actual);
   return l;
 }
@@ -4631,7 +4811,7 @@ let shaRemoto = null;     // sha del data.json que tenemos cargado
 let commitRemoto = null;  // último commit visto, para detectar cambios de otros
 let pollTimer = null;
 let guardando = false;
-const APP_VERSION = '2026-12-11';
+const APP_VERSION = '2026-12-15';
 let versionVieja = false;
 let conteoRemoto = null;
 let fotoRemota = new Map();   // cómo estaba cada obra la última vez que se leyó de GitHub
@@ -5479,6 +5659,12 @@ const COLS_PIPELINE = [
 
 const COLS_KEY = 'pipeline_construccion_columnas';
 
+// 15-dic: la lista ya no ofrece Venta, EBITDA ni Longitud; en Cuentas Nacionales tampoco Equipos, Tipo de licitación ni Año
+(function () {
+  const fuera = ['venta', 'venta27', 'ebitda27', 'longitud_km', 'ebitda', 'margen'];
+  if (typeof DIRECCION_FIJA !== 'undefined' && DIRECCION_FIJA === 'Cuentas Nacionales') fuera.push('equipos', 'tipo_licitacion', 'anio', 'gerente', 'jefatura', 'asesor');
+  for (let i = COLS_PIPELINE.length - 1; i >= 0; i--) if (fuera.includes(COLS_PIPELINE[i].k)) COLS_PIPELINE.splice(i, 1);
+})();
 function colsVisibles() {
   if (!state.cols) {
     let guardadas = null;
@@ -5544,7 +5730,7 @@ function renderTable() {
   }, { count: 0, concreto: 0, imp: 0 });
 
   const v27 = data.reduce((a, p) => a + (Number(p.venta_27) || 0), 0), e27 = data.reduce((a, p) => a + (Number(p.ebitda_27) || 0), 0);
-  const extra27 = (state.filters.ppto || data.some(p => p.venta_27)) && (v27 || e27)
+  const extra27 = false && (v27 || e27)
     ? ` · Ppto. 27: <strong>$${fmtNum(v27)}</strong> M venta · <strong>$${fmtNum(e27)}</strong> M EBITDA` : '';
   document.getElementById('filter-summary').innerHTML =
     `<strong>${sum.count}</strong> proyecto${sum.count===1?'':'s'} · <strong>${fmtNum(sum.concreto)}</strong> K m³ de concreto`;
@@ -5792,7 +5978,7 @@ function openModal(id = null) {
       </div>
       ${p.venta_27 !== undefined && p.venta_27 !== null ? `<div class="ppto27-info">Presupuesto 2027: venta <b>$${fmtNum(p.venta_27)} M</b> · EBITDA <b>$${fmtNum(p.ebitda_27)} M</b>${p.vol_27 ? ` · <b>${fmtNum(p.vol_27)}</b> K m³` : ''}${p.ppto27 && p.ppto27.lineas ? ` <span>· ${escapeHtml(p.ppto27.lineas.join(' + '))}</span>` : ''}. La venta total de la obra no se toca.</div>` : ''}
     </div>
-    <div class="field full resp-sep"><span>Responsables · Dirección de Construcción</span></div>
+    <div class="field full resp-sep f-nocn"><span>Responsables · Dirección de Construcción</span></div>
     <div class="field">
       <label>Gerente</label>
       <input id="m-gerente" list="lista-personas" autocomplete="off"
@@ -5837,7 +6023,7 @@ function openModal(id = null) {
         ${modalidadesPara(p.direccion || (typeof DIRECCION_FIJA !== 'undefined' ? DIRECCION_FIJA : null), p.modalidad).map(c => `<option value="${c}" ${p.modalidad === c ? 'selected' : ''}>${c}</option>`).join('')}
       </select>
     </div>
-    <div class="field">
+    <div class="field f-nocn">
       <label>Tipo de licitación</label>
       <select id="m-licitacion">
         <option value="">—</option>
@@ -5896,8 +6082,17 @@ function openModal(id = null) {
         ${optList(allEstados, p.estado)}
       </select>
     </div>
+    <div class="field f-cn">
+      <label>Plaza</label>
+      <input id="m-plaza" list="lista-plazas" autocomplete="off" value="${escapeHtml(p.plaza || '')}" placeholder="Escribe la plaza: llena estado y región">
+      <datalist id="lista-plazas">${(typeof CN_PLAZAS !== 'undefined' ? Object.keys(CN_PLAZAS) : []).map(x => `<option value="${escapeHtml(x)}"></option>`).join('')}</datalist>
+    </div>
+    <div class="field f-cn">
+      <label>Unidad de medida</label>
+      <select id="m-unidad">${(typeof CN_UNIDADES !== 'undefined' ? CN_UNIDADES : []).map(u => `<option value="${u.k}" ${(p.unidad || 'm3') === u.k ? 'selected' : ''}>${u.t}</option>`).join('')}</select>
+    </div>
     <div class="field">
-      <label>Volumen CEMEX (K m³)</label>
+      <label id="m-concreto-lbl">${typeof cnEtiquetaVol === 'function' ? cnEtiquetaVol(p.unidad, 'cemex') : 'Volumen CEMEX (K m³)'}</label>
       <input id="m-concreto" type="number" step="0.1" value="${p.concreto_total||''}">
     </div>
 
@@ -5907,7 +6102,7 @@ function openModal(id = null) {
         <span class="bpr-switch-riel"><i></i></span>
         <span class="bpr-switch-texto">
           <b>PDM · proyecto estratégico</b>
-          <em>Prende esto si es un proyecto estratégico al que le damos seguimiento. Se abren los campos de volumen total, competencia, venta y EBITDA.</em>
+          <em>Prende esto si es un proyecto estratégico al que le damos seguimiento. Se abren los campos de volumen total de la obra y de competencia (concretera y marca de cemento).</em>
         </span>
       </label>
     </div>
@@ -5922,22 +6117,14 @@ function openModal(id = null) {
           <p class="fi-ayuda">Si lo palomeas, el volumen total de la obra se iguala al de CEMEX y el market share queda en 100%. Úsalo solo cuando se sabe que no hay competencia, no cuando falta el dato.</p>
         </div>
         <div class="field">
-          <label>Volumen total de la obra (K m³)</label>
+          <label id="m-voltotal-lbl">${typeof cnEtiquetaVol === 'function' ? cnEtiquetaVol(p.unidad, 'obra') : 'Volumen total de la obra (K m³)'}</label>
           <input id="m-voltotal" type="number" step="0.1" value="${p.volumen_total||''}" placeholder="Todo el concreto de la obra">
         </div>
         <div class="field">
           <label>% CEMEX (competidor A)</label>
           <input id="m-share" type="number" step="0.1" min="0" max="100" value="${p.share_cemex ?? ''}" placeholder="Se calcula con los volúmenes">
         </div>
-        <div class="field">
-          <label>Venta (M MXN)</label>
-          <input id="m-venta" type="number" step="0.1" value="${p.venta ?? ''}">
-        </div>
-        <div class="field">
-          <label>EBITDA (M MXN)</label>
-          <input id="m-ebitda" type="number" step="0.1" value="${p.ebitda ?? ''}">
-          <p class="fi-ayuda" id="m-margen"></p>
-        </div>
+        <input id="m-venta" type="hidden" value="${p.venta ?? ''}"><input id="m-ebitda" type="hidden" value="${p.ebitda ?? ''}"><p id="m-margen" hidden></p>
         <div class="field full" id="m-comps-field">
           <label>Competencia · CEMEX es el competidor A</label>
           <div id="m-comps"></div>
@@ -5950,10 +6137,7 @@ function openModal(id = null) {
           </div>
         </div>
         <div class="field full" id="m-reparto"></div>
-        <div class="field" id="m-longitud-field">
-          <label>Longitud (km)</label>
-          <input id="m-longitud" type="number" step="0.1" value="${p.longitud_km||''}">
-        </div>
+        <div id="m-longitud-field" hidden><input id="m-longitud" type="hidden" value="${p.longitud_km||''}"></div>
         <div class="field">
           <label>Duración (meses)</label>
           <input id="m-duracion" type="number" step="1" min="1" value="${p.duracion_meses ?? ''}" placeholder="Para saber hasta qué año hay volumen">
@@ -5966,7 +6150,7 @@ function openModal(id = null) {
     <datalist id="lista-clientes">
       ${opcionesCliente().map(c => `<option value="${escapeHtml(c)}"></option>`).join('')}
     </datalist>
-    <div class="field">
+    <div class="field f-nocn">
       <label>Año</label>
       <input id="m-anio" type="number" value="${p.anio||''}">
     </div>
@@ -6013,7 +6197,7 @@ function openModal(id = null) {
       <input id="m-arranque" type="month" value="${(p.fecha_arranque||'').slice(0,7)}">
       <p class="fi-ayuda" id="m-hasta"></p>
     </div>
-    <div class="field full">
+    <div class="field full f-nocn">
       <label>Equipos en el proyecto</label>
       <div id="m-equipos" class="eq-lista-filas"></div>
       <button type="button" class="comp-add" id="m-add-eq">+ Agregar equipo</button>
@@ -6167,12 +6351,13 @@ function openModal(id = null) {
   const contComps = document.getElementById('m-comps');
   const reparto = document.getElementById('m-reparto');
   let calculando = false;
-  let compsEdit = competidores(p).map(c => ({ nombre: c.nombre || '', share: c.share ?? null }));
+  let compsEdit = competidores(p).map(c => ({ nombre: c.nombre || '', cemento: c.cemento || '', share: c.share ?? null }));
 
   // ---- Lista variable de competidores ----
   function leerComps() {
     compsEdit = [...contComps.querySelectorAll('.comp-row')].map(row => ({
       nombre: row.querySelector('.comp-nom').value.trim(),
+      cemento: (row.querySelector('.comp-cem') || { value: '' }).value,
       share: row.querySelector('.comp-share').value === '' ? null : Number(row.querySelector('.comp-share').value)
     }));
   }
@@ -6182,7 +6367,8 @@ function openModal(id = null) {
       ? compsEdit.map((c, i) => `
         <div class="comp-row" data-i="${i}">
           <span class="comp-letra">${LETRA_COMP(i)}</span>
-          <input class="comp-nom" list="lista-competidores" placeholder="Nombre del competidor" value="${escapeHtml(c.nombre || '')}">
+          <input class="comp-nom" list="lista-competidores" placeholder="Concretera" value="${escapeHtml(c.nombre || '')}">
+          <select class="comp-cem" title="Marca de cemento que usa"><option value="">Cemento…</option>${MARCAS_CEMENTO.map(m => `<option ${c.cemento === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
           <input class="comp-share" type="number" step="0.1" min="0" max="100" placeholder="%" value="${c.share ?? ''}">
           <button type="button" class="comp-del" data-i="${i}" title="Quitar este competidor">×</button>
         </div>`).join('')
@@ -6190,6 +6376,12 @@ function openModal(id = null) {
 
     contComps.querySelectorAll('.comp-nom, .comp-share').forEach(el =>
       el.addEventListener('input', () => { leerComps(); pintarReparto(); }));
+    // Si la concretera es de un cementero, su cemento se pone solo
+    contComps.querySelectorAll('.comp-nom').forEach(el => el.addEventListener('change', () => {
+      const cem = el.parentElement.querySelector('.comp-cem'), m = cementoDeConcretera(el.value);
+      if (cem && !cem.value && m) { cem.value = m; leerComps(); }
+    }));
+    contComps.querySelectorAll('.comp-cem').forEach(el => el.addEventListener('change', leerComps));
     contComps.querySelectorAll('.comp-del').forEach(btn =>
       btn.addEventListener('click', () => {
         leerComps();
@@ -6204,7 +6396,7 @@ function openModal(id = null) {
   document.getElementById('m-add-comp').addEventListener('click', () => {
     leerComps();
     if (compsEdit.length >= MAX_COMPETIDORES) return;
-    compsEdit.push({ nombre: '', share: null });
+    compsEdit.push({ nombre: '', cemento: '', share: null });
     pintarComps();
     contComps.querySelector('.comp-row:last-child .comp-nom').focus();
   });
@@ -6307,7 +6499,7 @@ function openModal(id = null) {
   function toggleLongitud() {
     const aplica = SUBSEG_CON_LONGITUD.includes(mSub.value);
     document.getElementById('m-longitud-field').style.display = aplica ? '' : 'none';
-    if (!aplica) document.getElementById('m-longitud').value = '';
+    // la longitud ya no se captura; se conserva lo que había
   }
   toggleLongitud();
 
@@ -6369,11 +6561,14 @@ function leerFormulario() {
     cliente: get('m-cliente').trim() || null,
     region: get('m-region') || null,
     estado: get('m-estado') || null,
+    plaza: (get('m-plaza') || '').trim() || null,
+    unidad: get('m-unidad') || null,
     concreto_total: getNum('m-concreto'),
     volumen_total: getNum('m-voltotal'),
     share_cemex: getNum('m-share'),
     competidores: [...document.querySelectorAll('#m-comps .comp-row')].map(row => ({
       nombre: row.querySelector('.comp-nom').value.trim(),
+      cemento: (row.querySelector('.comp-cem') || { value: '' }).value || null,
       share: row.querySelector('.comp-share').value === '' ? null : Number(row.querySelector('.comp-share').value)
     })).filter(c => c.nombre || c.share !== null),
     venta: getNum('m-venta'),
@@ -6411,7 +6606,7 @@ function normalizarUnico(o) {
   return o;
 }
 
-const MOTIVOS_PERDIDA = ['Precio', 'Especificación técnica', 'Capacidad o logística', 'Tiempo de entrega',
+const MOTIVOS_PERDIDA = ['Precio', 'Cobertura', 'Especificación técnica', 'Capacidad o logística', 'Tiempo de entrega',
   'Relación con el cliente', 'El cliente canceló o pospuso', 'El cliente usó planta propia', 'Otro'];
 
 // Nombres de competidores y ganadores ya capturados, para no escribirlos distinto cada vez
@@ -6469,8 +6664,8 @@ function reordenarFormulario() {
   const orden = [
     'm-proyecto',
     'm-estatus', 'm-direccion', 'm-perdida-campos',
-    'm-segmento', 'm-subseg', 'm-tipo', 'm-cliente', 'm-region', 'm-estado',
-    'm-modalidad', 'm-licitacion',
+    'm-segmento', 'm-subseg', 'm-tipo', 'm-cliente', 'm-plaza', 'm-region', 'm-estado',
+    'm-modalidad', 'm-licitacion', 'm-unidad',
     'm-concreto', 'm-arranque', 'm-duracion', 'm-registro', 'm-anio', 'm-fecha',
     'm-conv',
     seps[0], 'm-gerente', 'm-jefatura', 'm-asesor',
@@ -6540,11 +6735,14 @@ function saveModal() {
     cliente: get('m-cliente').trim() || null,
     region: get('m-region') || null,
     estado: get('m-estado') || null,
+    plaza: (get('m-plaza') || '').trim() || null,
+    unidad: get('m-unidad') || null,
     concreto_total: getNum('m-concreto'),
     volumen_total: getNum('m-voltotal'),
     share_cemex: getNum('m-share'),
     competidores: [...document.querySelectorAll('#m-comps .comp-row')].map(row => ({
       nombre: row.querySelector('.comp-nom').value.trim(),
+      cemento: (row.querySelector('.comp-cem') || { value: '' }).value || null,
       share: row.querySelector('.comp-share').value === '' ? null : Number(row.querySelector('.comp-share').value)
     })).filter(c => c.nombre || c.share !== null),
     venta: getNum('m-venta'),
@@ -6758,14 +6956,11 @@ function renderCaptura(todas) {
   const CAMPOS = [
     { et: 'Volumen total de la obra', nota: 'Sin esto no hay market share',
       ok: p => Number(p.volumen_total) > 0 },
-    { et: 'Venta', ok: p => Number(p.venta) > 0 },
-    { et: 'EBITDA', nota: 'Para el margen', ok: p => Number(p.ebitda) > 0 },
     { et: 'Competencia identificada', nota: 'Competidor B en adelante, o único proveedor',
       ok: p => competidores(p).length > 0 || p.proveedor_unico },
     { et: 'Fecha estimada de arranque', ok: p => !!p.fecha_arranque },
     { et: 'Duración', nota: 'Hasta qué año hay volumen', ok: p => Number(p.duracion_meses) > 0 },
-    { et: 'Longitud', nota: 'Solo trenes y carreteras', ok: p => Number(p.longitud_km) > 0,
-      aplica: aplicaLongitud }
+
   ];
 
   const color = pc => pc >= 80 ? 'var(--accent-4)' : (pc >= 40 ? 'var(--accent-3)' : 'var(--accent)');
@@ -8112,7 +8307,7 @@ function guardarFicha() {
 // ==========================================================================
 const CAMPOS_PERFIL = [
   { et: 'Segmento y subsegmento', grupo: 'base', ok: p => !!(p.segmento && p.subsegmento) },
-  { et: 'Especialidad', grupo: 'base', ok: p => !!p.tipo },
+  { et: 'Especialidad', grupo: 'base', ok: p => !!p.tipo, aplica: p => !esCN(p) },
   { et: 'Cliente', grupo: 'base', ok: p => !!p.cliente },
   { et: 'Estado', grupo: 'base', ok: p => !!p.estado },
   { et: 'Gerente', grupo: 'base', ok: p => !!p.gerente, aplica: p => !esCN(p) },
@@ -8121,18 +8316,16 @@ const CAMPOS_PERFIL = [
   { et: 'Gerente comercial', grupo: 'base', ok: p => !!gerenteComercialDe(p), aplica: esCN },
   { et: 'Asesor comercial', grupo: 'base', ok: p => !!p.responsable, aplica: esCN },
   { et: 'Modalidad', grupo: 'base', ok: p => !!p.modalidad },
+  { et: 'Plaza', grupo: 'base', ok: p => !!p.plaza, aplica: esCN },
   { et: 'Volumen CEMEX', grupo: 'base', ok: p => (volCemex(p) || 0) > 0,
     aplica: p => !/^0[78]/.test(p.estatus || '') },
   { et: 'Fecha de arranque', grupo: 'base', ok: p => !!p.fecha_arranque,
     aplica: p => /^0[1-4]/.test(p.estatus || '') },
   { et: 'Volumen total de la obra', grupo: 'bpr', ok: p => (num0(p.volumen_total) || 0) > 0 },
-  { et: 'Venta', grupo: 'bpr', ok: p => (num0(p.venta) || 0) > 0 },
-  { et: 'EBITDA', grupo: 'bpr', ok: p => (num0(p.ebitda) || 0) > 0 },
   { et: 'Competencia', grupo: 'bpr', ok: p => competidores(p).length > 0 || p.proveedor_unico },
   { et: 'Duración', grupo: 'base', ok: p => (num0(p.duracion_meses) || 0) > 0, aplica: p => /^0[1-5]/.test(p.estatus || '') },
   { et: 'Quién lo ganó', grupo: 'base', ok: p => !!p.ganador, aplica: p => /^07/.test(p.estatus || '') },
-  { et: 'Motivo de pérdida', grupo: 'base', ok: p => !!p.motivo_perdida, aplica: p => /^07/.test(p.estatus || '') },
-  { et: 'Longitud', grupo: 'bpr', ok: p => (num0(p.longitud_km) || 0) > 0, aplica: aplicaLongitud }
+  { et: 'Motivo de pérdida', grupo: 'base', ok: p => !!p.motivo_perdida, aplica: p => /^07/.test(p.estatus || '') }
 ];
 
 const DIAS_DESACTUALIZADA = 60;
@@ -9275,11 +9468,8 @@ function pintarFichaObra(p) {
 
     <div class="fo-tiles">
       ${tile('Volumen CEMEX', vc ? `${fmtNum(vc)} <small>K m³</small>` : null, p.volumen_total ? `de ${fmtNum(p.volumen_total)} K m³ · ${marketShare(p) !== null ? marketShare(p).toFixed(0) + '% de la obra' : ''}` : '')}
-      ${tile('Venta', mdp(p.venta), luca && luca.resumen.anio ? `LUCA ${luca.resumen.anio}: ${mdp(luca.resumen.venta)}` : '')}
-      ${tile('EBITDA', mdp(p.ebitda), margen !== null ? `margen ${margen.toFixed(1)}%` : '')}
-      ${tile('EBIT', mdp(p.ebit), '')}
       ${tile('Periodo', p.fecha_arranque ? `${mes(p.fecha_arranque)}${p.fecha_termino ? ' → ' + mes(p.fecha_termino) : ''}` : null, p.duracion_meses ? `${p.duracion_meses} meses` : '')}
-      ${tile('Equipos', equipos.length ? `${equipos.reduce((t, e) => t + Number(e.cantidad), 0)} <small>unidades</small>` : null, equipos.length ? `${equipos.length} tipos` : '')}
+      ${esCN(p) ? '' : tile('Equipos', equipos.length ? `${equipos.reduce((t, e) => t + Number(e.cantidad), 0)} <small>unidades</small>` : null, equipos.length ? `${equipos.length} tipos` : '')}
     </div>
 
     <div class="fo-cuerpo">
@@ -9288,8 +9478,8 @@ function pintarFichaObra(p) {
         ${dato('Cliente', p.cliente)}${dato('Estado', p.estado)}${dato('Región', p.region)}
         ${dato('Fecha de registro', p.fecha_registro ? new Date(p.fecha_registro + 'T12:00:00').toLocaleDateString('es-MX') : null)}
         ${/^07/.test(p.estatus || '') ? dato('Lo ganó', p.ganador) + dato('Motivo de pérdida', [p.motivo_perdida, p.motivo_detalle].filter(Boolean).join(' · ')) : ''}
-        ${dato('Modalidad', p.modalidad)}${dato('Tipo de licitación', p.tipo_licitacion)}
-        ${aplicaLongitud(p) ? dato('Longitud', p.longitud_km ? p.longitud_km + ' km' : null) : ''}
+        ${dato('Modalidad', p.modalidad)}${esCN(p) ? '' : dato('Tipo de licitación', p.tipo_licitacion)}
+        ${dato('Plaza', p.plaza)}
         <h4 style="margin-top:12px">Responsables</h4>
         ${resp}
       </section>
@@ -9827,7 +10017,7 @@ function abrirDesglose(titulo, obras, opciones) {
   const lista = obras.slice().sort((a, b) => valor(b) - valor(a) || String(a.proyecto || '').localeCompare(String(b.proyecto || ''), 'es'));
   const total = lista.reduce((t, p) => t + valor(p), 0);
   const venta = lista.reduce((t, p) => t + (Number(p.venta) || 0), 0);
-  const conVenta = op.etiquetaValor !== 'Venta';   // si el valor ya es la venta, no se repite la columna
+  const conVenta = false;   // si el valor ya es la venta, no se repite la columna
   const fmtV = v => unidad === 'K m³' ? fmtNum(Math.round(v * 10) / 10) : fmtNum(Math.round(v));
 
   // Reparto por estatus, en el orden del embudo
@@ -9861,7 +10051,6 @@ function abrirDesglose(titulo, obras, opciones) {
           <div class="dsg-kpis">
             <div><span>Obras</span><b>${lista.length}</b></div>
             <div><span>${esc(op.etiquetaValor || 'Volumen CEMEX')}</span><b>${fmtV(total)} <small>${esc(unidad)}</small></b></div>
-            <div><span>Venta</span><b>${venta ? '$' + fmtNum(Math.round(venta)) + ' <small>M</small>' : '—'}</b></div>
             ${op.referencia ? `<div><span>Del total del dashboard</span><b>${op.referencia > 0 ? Math.round(total / op.referencia * 100) : 0}<small>%</small></b></div>` : ''}
           </div>
           ${estatus.length > 1 ? `
@@ -12636,7 +12825,8 @@ function indexarBO(d) {
   const c = d.campos || [];
   const i = k => c.indexOf(k);
   const I = { mes: i('mes'), frente: i('frente'), obra: i('obra'), holding: i('holding'), sol: i('solicitante'), region: i('region'),
-    plaza: i('plaza'), canal: i('canal'), grupo: i('grupo'), gerencia: i('gerencia'), vol: i('vol'), venta: i('venta') };
+    plaza: i('plaza'), canal: i('canal'), grupo: i('grupo'), gerencia: i('gerencia'), vol: i('vol'), venta: i('venta'),
+    esp: i('especialidad'), sub: i('subcanal'), seg: i('segmento') };
   if (I.mes < 0 || I.frente < 0 || I.vol < 0) throw new Error('El archivo de la BO no trae mes, frente y vol');
   const porFrente = new Map(), info = new Map(), meses = new Set();
   (d.filas || []).forEach(f => {
@@ -12648,7 +12838,8 @@ function indexarBO(d) {
     if (I.grupo >= 0 && /filial/i.test(f[I.grupo] || '')) cur.filial += v;
     m.set(ym, cur);
     const inf = info.get(fr) || { frente: fr, obra: f[I.obra] || fr, holding: f[I.holding] || '', solicitante: I.sol >= 0 ? f[I.sol] || '' : '',
-      region: f[I.region] || '', plaza: I.plaza >= 0 ? f[I.plaza] || '' : '', canal: f[I.canal] || '', grupo: f[I.grupo] || '', gerencia: f[I.gerencia] || '', vol: 0 };
+      region: f[I.region] || '', plaza: I.plaza >= 0 ? f[I.plaza] || '' : '', canal: f[I.canal] || '', grupo: f[I.grupo] || '', gerencia: f[I.gerencia] || '', vol: 0,
+      segmento: [I.seg, I.esp, I.sub].map(j => j >= 0 ? f[j] || '' : '').find(Boolean) || '' };
     inf.vol += v; info.set(fr, inf);
   });
   const lista = [...meses].sort();
@@ -13451,6 +13642,7 @@ if (DIRECCION_FIJA) {
   const t = document.querySelector('.brand-title'), sb = document.querySelector('.brand-sub');
   if (t) t.textContent = DIRECCION_FIJA; if (sb) sb.textContent = 'Pipeline · Dirección de ' + DIRECCION_FIJA;
   state.filters.direccionSel = [DIRECCION_FIJA];
+  document.body.classList.add(DIRECCION_FIJA === 'Cuentas Nacionales' ? 'dir-cn' : 'dir-cg');
   const st = document.createElement('style'); st.textContent = '[data-filtro="direccion"]{pointer-events:none}[data-filtro="direccion"] .filtro-pill{background:#eef0ff;border-color:#1414B8;color:#1414B8}'; document.head.appendChild(st);
   setTimeout(() => { try { pintarFiltros(); refrescarVistas(); } catch (e) { /* sin acción */ } }, 0);
 }
@@ -13473,14 +13665,19 @@ function inicialesDe(nombre) {
 async function leerRadar(file) {
   await asegurarLibreria('xlsx');
   const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellDates: true });
-  const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, raw: true, defval: null });
-  const hi = rows.findIndex(r => r && r.some(c => normEq(c) === 'proyecto') && r.some(c => normEq(c) === 'estatus'));
+  // El archivo puede traer otras hojas antes (PIVOT, GRAFICAS): se usa la primera que tenga la tabla de detalle
+  let rows = [], hi = -1;
+  for (const nm of wb.SheetNames) {
+    const r = XLSX.utils.sheet_to_json(wb.Sheets[nm], { header: 1, raw: true, defval: null });
+    const i = r.findIndex(x => x && x.some(c => normEq(c) === 'proyecto') && x.some(c => normEq(c) === 'estatus'));
+    if (i >= 0) { rows = r; hi = i; break; }
+  }
   if (hi < 0) throw new Error('No encontré la tabla de RADAR (columnas Proyecto y Estatus). Exporta la tabla de detalle con "Datos con el diseño actual".');
   const H = rows[hi].map(c => normEq(c || ''));
   const col = (...ns) => H.findIndex(h => ns.includes(h));
   const C = { fecha: col('fecha regsitro', 'fecha registro'), ger: col('gerencia'), ase: col('asesor'), cli: col('cliente'), pro: col('proyecto'), reg: col('region'),
     edo: col('estado'), seg: col('segmento'), of: col('tipo oferta'), cat: col('categoria'), sub: col('subcategoria'), prod: col('producto'), odv: col('odv'),
-    vol: col('volumen'), uni: col('unidad'), est: col('estatus') };
+    vol: col('volumen'), uni: col('unidad'), est: col('estatus'), com: H.findIndex(h => h.startsWith('comentario')) };
   const grupos = new Map();
   rows.slice(hi + 1).forEach(r => {
     const pro = String(r[C.pro] || '').trim(); if (!pro) return;
@@ -13490,7 +13687,11 @@ async function leerRadar(file) {
   });
   return [...grupos.values()].map(g => {
     const F = g.filas, v = (r, k) => C[k] >= 0 ? r[C[k]] : null;
-    const conc = F.filter(r => normEq(v(r, 'sub')) === 'concreto' && normEq(v(r, 'uni')) === 'm3');
+    // Concreto y llave en mano cuentan igual (los dos son m³ de concreto); si la obra solo trae m² o toneladas, se queda en esa unidad
+    const uniDe = r => { const u = normEq(v(r, 'uni')); return /ton/.test(u) ? 'ton' : /m2|m²/.test(u) ? 'm2' : 'm3'; };
+    let conc = F.filter(r => uniDe(r) === 'm3' && ['concreto', 'llave en mano', ''].includes(normEq(v(r, 'sub'))));
+    const unidad = conc.length ? 'm3' : (F[0] ? uniDe(F[0]) : 'm3');
+    if (!conc.length) conc = F.filter(r => uniDe(r) === unidad);
     const base = (conc.length ? conc : F);
     const est = base.map(r => normEq(v(r, 'est'))).filter(e => RADAR_ORDEN.includes(e)).sort((a, b) => RADAR_ORDEN.indexOf(a) - RADAR_ORDEN.indexOf(b))[0] || '';
     // Las fechas de RADAR llegan como número de serie de Excel (46203 = 30-jun-2026)
@@ -13498,10 +13699,14 @@ async function leerRadar(file) {
     const fechas = F.map(r => aFecha(v(r, 'fecha'))).filter(Boolean).sort((a, b) => a - b);
     const m3 = conc.reduce((a, r) => a + (+v(r, 'vol') || 0), 0);
     const r0 = base[0];
+    const subs = new Set(base.map(r => normEq(v(r, 'sub'))));
+    const segR = String(v(r0, 'seg') || '').trim();
+    const comentario = C.com >= 0 ? [...new Set(F.map(r => String(r[C.com] || '').trim()).filter(Boolean))].join(' · ') : '';
     return { key: g.key, proyecto: g.proyecto, cliente: g.cliente, estatusRadar: est, estatus: RADAR_ESTATUS[est] || '01 - Proyecto',
+      modalidad: subs.has('llave en mano') ? 'Concreto llave en mano' : 'Concreto', unidad, comentario,
       gerente_comercial: inicialesDe(v(r0, 'ger')), responsable: inicialesDe(v(r0, 'ase')), region: String(v(r0, 'reg') || '').trim(),
       estado: (() => { const e = String(v(r0, 'edo') || '').trim(); return RADAR_ESTADO[normEq(e)] || estadoDelMapa(e) || e || null; })(),
-      segmento: String(v(r0, 'seg') || '').trim(), concreto_total: m3 ? Math.round(m3) / 1000 : null,
+      segmento: normEq(segR) === 'comercial' ? 'Edificación' : segR, concreto_total: m3 ? Math.round(m3) / 1000 : null,
       fecha_registro: fechas[0] ? fechas[0].toISOString().slice(0, 10) : null,
       radar: { oferta: v(r0, 'of') || '', productos: [...new Set(F.map(r => v(r, 'prod')).filter(Boolean))].join(' · '),
         otros: F.filter(r => !conc.includes(r)).map(r => `${v(r, 'sub') || ''} ${v(r, 'vol') || ''} ${v(r, 'uni') || ''}`.trim()).join(' · '),
@@ -13519,6 +13724,7 @@ function planRadar(lista) {
     if (x.concreto_total && Math.abs((+p.concreto_total || 0) - x.concreto_total) > 0.0005) cambios.push('volumen');
     if (x.gerente_comercial && p.gerente_comercial !== x.gerente_comercial) cambios.push('gerente');
     if (x.responsable && p.responsable !== x.responsable) cambios.push('asesor');
+    if (x.comentario && x.comentario !== ((p.radar && p.radar.comentario) || '')) cambios.push('comentario');
     return { tipo: cambios.length || !p.radar_id ? 'cambia' : 'igual', x, p, cambios };
   });
 }
@@ -13529,13 +13735,17 @@ function aplicarRadar(plan) {
     if (it.tipo === 'nueva') {
       const p = { id: uid(), radar_id: x.key, proyecto: x.proyecto, cliente: x.cliente, direccion: 'Cuentas Nacionales', estatus: x.estatus,
         gerente_comercial: x.gerente_comercial, responsable: x.responsable, region: x.region, estado: x.estado, segmento: x.segmento,
-        concreto_total: x.concreto_total, fecha_registro: x.fecha_registro || hoy, fecha_update: hoy, radar: x.radar,
+        concreto_total: x.concreto_total, fecha_registro: x.fecha_registro || hoy, fecha_update: hoy, radar: { ...x.radar, comentario: x.comentario },
+        modalidad: x.modalidad, unidad: x.unidad,
         motivo_detalle: x.estatus === '07 - Perdido' ? 'RADAR: ' + x.estatusRadar : '',
-        history: [{ ts: hoy, text: `Alta desde RADAR (${x.estatusRadar || 'sin estatus'})`, author: 'RADAR' }] };
+        history: [{ ts: hoy, text: `Alta desde RADAR (${x.estatusRadar || 'sin estatus'})${x.comentario ? ': ' + x.comentario : ''}`, author: 'RADAR' }] };
       sanearTipos(p); migrarEstatus(p); migrarClasificacion(p); migrarCompetidores(p); migrarCampos(p); p.direccion = 'Cuentas Nacionales';
       state.projects.push(p); nuevas++;
     } else if (it.tipo === 'cambia') {
-      const p = it.p; p.radar_id = x.key; p.radar = x.radar;
+      const p = it.p; const comPrevio = (p.radar && p.radar.comentario) || ''; p.radar_id = x.key; p.radar = { ...x.radar, comentario: x.comentario };
+      if (x.comentario && x.comentario !== comPrevio) (p.history = p.history || []).push({ ts: hoy, text: 'RADAR: ' + x.comentario, author: 'RADAR' });
+      if (!p.modalidad || ['Acero+Concreto', 'Suministro', 'Construcción', 'Suministro y colocación'].includes(p.modalidad)) p.modalidad = x.modalidad;
+      if (!p.unidad) p.unidad = x.unidad;
       if (p.estatus !== x.estatus) { (p.history = p.history || []).push({ ts: hoy, text: `RADAR: ${statusShortName(p.estatus)} → ${statusShortName(x.estatus)}`, author: 'RADAR' }); p.estatus = x.estatus; }
       if (x.concreto_total) p.concreto_total = x.concreto_total;
       if (x.gerente_comercial) p.gerente_comercial = x.gerente_comercial;
@@ -13922,8 +14132,6 @@ function tablaBPR(data, idHead, idBody, idLegend) {
     { k: 'estado', t: 'Estado' },
     { k: 'resp', t: 'Asesor', cls: 'ctr' },
     { k: 'arranque', t: 'Arranque' },
-    { k: 'venta', t: 'Venta', sub: 'M MXN', cls: 'num' },
-    ...(conLongitud ? [{ k: 'longitud', t: 'Longitud', sub: 'km', cls: 'num' }] : []),
     { k: 'voltotal', t: 'Vol. obra', sub: 'k m³', cls: 'num' },
     { k: 'volcx', t: 'Vol. CEMEX', sub: 'k m³', cls: 'num' },
     { k: 'share', t: 'CEMEX', sub: '% de la obra', cls: 'num' }
@@ -15503,7 +15711,6 @@ async function exportBprPptx() {
     const base = resumen ? [
       { k: 'proyecto', t: 'Segmento · Subsegmento', peso: 3.4, izq: true },
       { k: 'obras', t: 'Obras', peso: 0.8 },
-      { k: 'venta', t: 'Venta\n(M MXN)', peso: 1.2 },
       { k: 'voltotal', t: 'Vol. total\n(k m³)', peso: 1.15 },
       { k: 'volcx', t: 'Vol. CEMEX\n(k m³)', peso: 1.2 },
       { k: 'sharea', t: 'CEMEX (A)\n%', peso: 1.05 },
@@ -15515,8 +15722,6 @@ async function exportBprPptx() {
       { k: 'estado', t: 'Estado', peso: 1.1, izq: true },
       { k: 'resp', t: 'Resp.', peso: 0.65 },
       { k: 'arranque', t: 'Arranque', peso: 0.95 },
-      { k: 'venta', t: 'Venta\n(M MXN)', peso: 1.05 },
-      ...(lineal ? [{ k: 'longitud', t: 'Longitud\n(km)', peso: 0.85 }] : []),
       { k: 'voltotal', t: 'Vol. obra\n(k m³)', peso: 1.0 },
       { k: 'volcx', t: 'Vol. CEMEX\n(k m³)', peso: 1.05 },
       { k: 'sharea', t: 'CEMEX\n%', peso: 0.9 }
@@ -15630,7 +15835,7 @@ async function exportBprPptx() {
       const filas = [filaEncabezado(cols), ...bloque.map(x => filaObra(x, cols))];
       if (i + MAX_FILAS >= obras.length) filas.push(filaAgregada(`Total ${nombre}`, obras, cols));
       sl.addTable(filas, opcionesTabla(cols));
-      notaPie(sl, (lineal ? 'La longitud solo aplica en trenes y carreteras · ' : '') +
+      notaPie(sl, '' +
         'TBC: dato por capturar · el % del total se calcula solo sobre obras con volumen total capturado');
     }
   });
@@ -15672,10 +15877,6 @@ async function exportXlsx() {
     { h: 'Dependencia o Cliente', w: 30, get: p => p.cliente, align: 'left' },
     { h: 'Región', w: 17, get: p => p.region },
     { h: 'Estado', w: 16, get: p => p.estado },
-    { h: 'Venta\n(M MXN)', w: 13, get: p => p.venta, fmt: '#,##0', total: 'venta' },
-    { h: 'Venta 2027\nPpto. (M MXN)', w: 14, get: p => p.venta_27 ?? null, fmt: '#,##0.0', total: 'venta_27' },
-    { h: 'EBITDA 2027\nPpto. (M MXN)', w: 14, get: p => p.ebitda_27 ?? null, fmt: '#,##0.0', total: 'ebitda_27' },
-    { h: 'Longitud\n(km)', w: 11, get: p => aplicaLongitud(p) ? p.longitud_km : null, fmt: '#,##0.0' },
     { h: 'Vol. total obra\n(K m³)', w: 14, get: p => p.volumen_total, fmt: '#,##0', total: 'volumen_total' },
     { h: 'Vol. CEMEX\n(K m³)', w: 13, get: p => volCemex(p), fmt: '#,##0', totalFn: sumaVolCxWb },
     { h: '% CEMEX', w: 10, get: p => marketShare(p), fmt: '0.0"%"', destacado: true },
@@ -15684,10 +15885,10 @@ async function exportXlsx() {
       { h: `% ${LETRA_COMP(i)}`, w: 9, get: p => shareCompetidor(p, i), fmt: '0.0"%"' }
     ])).flat(),
     { h: '% Competencia', w: 12, get: p => shareCompetencia(p), fmt: '0.0"%"' },
-    { h: 'Año', w: 8, get: p => p.anio, fmt: '0' },
+    ...(DIRECCION_FIJA === 'Cuentas Nacionales' ? [{ h: 'Plaza', w: 14, get: p => p.plaza }] : [{ h: 'Año', w: 8, get: p => p.anio, fmt: '0' }]),
     { h: 'Arranque', w: 12, get: p => p.fecha_arranque },
     { h: 'Prioridad', w: 9, get: p => p.prioridad, fmt: '0' },
-    { h: 'Equipos', w: 40, get: p => resumenEquipos(p), align: 'left' },
+    ...(DIRECCION_FIJA === 'Cuentas Nacionales' ? [] : [{ h: 'Equipos', w: 40, get: p => resumenEquipos(p), align: 'left' }]),
     { h: 'Fecha de registro', w: 14, get: p => p.fecha_registro || '' },
     { h: 'Duración (meses)', w: 12, get: p => p.duracion_meses || '' },
     { h: 'Lo ganó', w: 24, get: p => p.ganador || '' },
@@ -15823,15 +16024,15 @@ async function exportXlsx() {
   });
   const cols2 = [
     { h: 'Segmento', w: 18 }, { h: 'Subsegmento', w: 24 }, { h: 'Obras', w: 8, fmt: '0' },
-    { h: 'Venta\n(M MXN)', w: 14, fmt: '#,##0' }, { h: 'Vol. total\n(K m³)', w: 14, fmt: '#,##0' },
+    { h: 'Vol. total\n(K m³)', w: 14, fmt: '#,##0' },
     { h: 'Vol. CEMEX\n(K m³)', w: 14, fmt: '#,##0' }, { h: '% CEMEX', w: 11, fmt: '0.0"%"' },
     { h: '% Competencia', w: 13, fmt: '0.0"%"' }, { h: 'Competidor principal', w: 22 }
   ];
   ws2.columns = cols2.map(c => ({ width: c.w }));
-  ws2.mergeCells('A1:I1');
+  ws2.mergeCells('A1:H1');
   ws2.getCell('A1').value = 'Demanda estimada por subsegmento';
   ws2.getCell('A1').font = { name: FUENTE_TIT, size: 15, bold: true, color: { argb: AZUL } };
-  ws2.mergeCells('A2:I2');
+  ws2.mergeCells('A2:H2');
   ws2.getCell('A2').value = 'Los porcentajes se pesan por volumen de obra · TBC: dato por capturar';
   ws2.getCell('A2').font = { name: FUENTE, size: 10, color: { argb: GRIS3 } };
 
@@ -15853,7 +16054,6 @@ async function exportXlsx() {
     const fila = ws2.getRow(5 + idx);
     const valores = [
       seg, sub, obras.length,
-      obras.reduce((t, p) => t + (Number(p.venta) || 0), 0) || null,
       obras.reduce((t, p) => t + (Number(p.volumen_total) || 0), 0) || null,
       sumaVolCxWb(obras) || null,
       pesado(obras, 'cemex'), pesado(obras, 'competencia'),
@@ -15862,7 +16062,7 @@ async function exportXlsx() {
     valores.forEach((v, i) => {
       const cell = fila.getCell(i + 1);
       cell.value = v;
-      cell.font = { name: FUENTE, size: 10, color: { argb: i === 6 ? AZUL : TINTA }, bold: i === 6 };
+      cell.font = { name: FUENTE, size: 10, color: { argb: i === 5 ? AZUL : TINTA }, bold: i === 5 };
       if (cols2[i].fmt) { cell.numFmt = cols2[i].fmt; cell.alignment = { horizontal: 'right' }; }
       if (idx % 2 === 1) cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: ZEBRA } };
       cell.border = { bottom: { style: 'hair', color: { argb: LINEA } } };
@@ -15871,7 +16071,6 @@ async function exportXlsx() {
 
   const tot2 = ws2.getRow(5 + ordenados.length);
   [`Total · ${ordenados.length} subsegmentos`, '', data.length,
-   data.reduce((t, p) => t + (Number(p.venta) || 0), 0) || null,
    data.reduce((t, p) => t + (Number(p.volumen_total) || 0), 0) || null,
    sumaVolCxWb(data) || null, pesado(data, 'cemex'), pesado(data, 'competencia'), ''
   ].forEach((v, i) => {
@@ -16870,8 +17069,31 @@ initApp();
 // entre fotos semanales; y lo que falta por cerrar con su arranque y desfase.
 // CDI = obras de la Dirección de Construcción de Infraestructura; Filial = obras
 // de clientes de Cuentas Nacionales (como en el "Detalle de pronóstico").
-// Solo se usa en el Pipeline de Cuentas Nacionales; Infraestructura sigue igual.
+// Dic-2026: el mismo módulo sirve a los dos pipelines (Cuentas Nacionales y
+// Contratista General) como espejo; lo que solo aplica a CN se marca con cnEsCN().
+// Solo volumen: sin indicadores de venta ni EBITDA.
 // ==========================================================================
+const cnDir = () => (typeof DIRECCION_FIJA !== 'undefined' && DIRECCION_FIJA) || 'Cuentas Nacionales';
+const cnEsCN = () => cnDir() === 'Cuentas Nacionales';
+const cnNomDir = () => cnEsCN() ? 'Cuentas Nacionales' : 'Contratista General';
+const cnPptoK = () => cnEsCN() ? 'ppto_cn' : 'ppto_vol';
+const CN_CDI = 'Contratista General (CDI)';
+// Solo cuenta lo que se mide en m³: el acero (ton) o pavimentos (m²) no se suman al BE de concreto
+const cnEnM3 = p => !p.unidad || /m3|m³/i.test(p.unidad);
+// El buscador y los filtros de arriba aplican también aquí (menos estatus y dirección, que ya vienen dados)
+function cnPasaFiltros(p) {
+  const f = state.filters || {}, s = (f.search || '').trim();
+  if (s && typeof textoBusqueda === 'function' && !textoBusqueda(p).includes(normBusca(s))) return false;
+  for (const fd of (typeof FILTROS !== 'undefined' ? FILTROS : [])) {
+    if (fd.key === 'estatusSel' || fd.key === 'direccionSel') continue;
+    const sel = f[fd.key]; if (!sel || !sel.length) continue;
+    const v = fd.valor ? fd.valor(p) : p[fd.campo], vacio = v === null || v === undefined || v === '';
+    if (vacio ? !sel.includes(SIN_ASIGNAR) : !sel.includes(v)) return false;
+  }
+  if (f.seguimiento && !p.seguimiento) return false;
+  if (f.highlight && p.highlight !== true) return false;
+  return true;
+}
 const CN = { vista: 'res', anio: null, met: 'vol', ger: '', cdi: true, pros: false, agr: 'proyecto', cmp: 's1', mes: null, abiertos: null, charts: [], ver: '' };
 const CN_ET = [
   { k: 'ejec', et: 'Ejecución', c: '#3cbf72', t: '#14173d', foto: 'Ejecución' },
@@ -16892,9 +17114,22 @@ function cnEtapa(p) {
   if (['04', '05', '06'].includes(n)) return 'ejec';
   return { '03': 'neg', '02': 'lic', '01': 'pro' }[n] || null;
 }
-function cnGer(p) { return p.direccion === 'Infraestructura Pesada' ? 'CDI · Construcción' : (nombreCorto(gerenteACargo(p) || '') || 'Sin gerente'); }
+function cnGer(p) {
+  if (cnEsCN()) return p.direccion === 'Infraestructura Pesada' ? CN_CDI : (nombreCorto(gerenteComercialDe(p) || '') || 'Sin gerente');
+  return nombreCorto(p.gerente || '') || 'Sin gerente';
+}
+// Plantilla de gerentes: aparecen todos aunque todavía no tengan volumen mensualizado
+function cnPlantilla() {
+  if (cnEsCN()) return [...new Set((typeof CATALOGO_CLIENTES !== 'undefined' ? CATALOGO_CLIENTES : []).map(e => e.g).filter(g => g && g !== 'Legal'))].map(nombreCorto);
+  return [...new Set(state.projects.filter(p => (p.direccion || 'Infraestructura Pesada') === cnDir() && p.gerente).map(p => nombreCorto(p.gerente)))];
+}
 function cnHold(p) { const c = typeof resolverCliente === 'function' ? resolverCliente(p.cliente) : null; return (c && c.c) || String(p.cliente || '').trim() || 'Sin cliente'; }
-function cnDelSet(p) { return !!p && !esCotizacionAlterna(p) && (p.direccion === 'Cuentas Nacionales' || (CN.cdi && p.direccion === 'Infraestructura Pesada')); }
+function cnDelSet(p) {
+  if (!p || esCotizacionAlterna(p) || !cnEnM3(p) || !cnPasaFiltros(p)) return false;
+  const d = p.direccion || 'Infraestructura Pesada';
+  if (cnEsCN()) return d === 'Cuentas Nacionales' || (CN.cdi && d === 'Infraestructura Pesada');
+  return d === cnDir();
+}
 function cnObras() { return state.projects.filter(p => cnDelSet(p) && cnEtapa(p)); }
 const cnVal = (c, met) => !c ? 0 : (met === 'vol' ? c.vol : met === 'ing' ? c.ing : c.ebitda) || 0;
 
@@ -16929,7 +17164,7 @@ function cnCalc(y, sinPrevio) {
   const estimadas = filas.filter(f => f.tot && num0(f.p.venta) === null).length;
   return { y, meses, corte, filas, serie, porEt, be, beMes, real, previo, previoMes, ppto: pp, pptoT: pp ? pp.reduce((a, v) => a + v, 0) : null, sinMes, estimadas };
 }
-function cnPpto(y) { const a = ((mensualizado().ppto_cn || {})[y]); return Array.isArray(a) && a.some(v => v !== null && v !== '') ? a.map(v => (+v || 0) * 1000) : null; }
+function cnPpto(y) { const a = ((mensualizado()[cnPptoK()] || {})[y]); return Array.isArray(a) && a.some(v => v !== null && v !== '') ? a.map(v => (+v || 0) * 1000) : null; }
 
 // ---------- fotos semanales ----------
 function cnFotos() { return (FOTOS || []).slice().sort((a, b) => a.semana.localeCompare(b.semana)); }
@@ -16953,34 +17188,33 @@ function cnSumaFoto(f, y, filtroGer) {   // total del año por obra, solo lo que
 // ---------- pestaña ----------
 async function renderCN() {
   const cont = document.getElementById('men-cont'); if (!cont) return;
-  document.body.classList.add('cn-men');
+  document.body.classList.remove('cn-men');   // el buscador y los filtros de arriba también aplican aquí
   if (!BO && boEstado === 'sin cargar') { cont.innerHTML = '<div class="men-vacio">Preparando el mensualizado…</div>'; await cargarBO(); }
   if (!FOTOS && userAuth && !fotosCargando) cargarFotos().then(() => { if (document.getElementById('cn')) renderCN(); });
   CN.charts.forEach(c => { try { c.destroy(); } catch (e) { /* sin acción */ } }); CN.charts = []; CN_IDX = null; CN_B = new Map();
   CN.anio = CN.anio || new Date().getFullYear();
   const y = CN.anio, esc = escapeHtml;
-  const gerentes = [...new Set(cnObras().map(cnGer))].sort((a, b) => a.startsWith('CDI') - b.startsWith('CDI') || a.localeCompare(b, 'es'));
+  CN.met = 'vol';
+  const gerentes = [...new Set(cnPlantilla().concat(cnObras().map(cnGer)))].sort((a, b) => (a === CN_CDI) - (b === CN_CDI) || (a === 'Sin gerente') - (b === 'Sin gerente') || a.localeCompare(b, 'es'));
   const anios = [new Date().getFullYear(), new Date().getFullYear() + 1];
   if (CN.vista === 'cer') { CN.vista = 'cart'; CN.cart = 'arr'; } if (CN.vista === 'pdm') CN.vista = 'res';
-  const vistas = [['res', 'Resumen'], ['tend', 'Tendencia'], ['pron', 'Pronóstico'], ['mov', 'Movimientos'], ['cart', 'Cartera'], ['hold', 'Holdings']];
+  const vistas = [['res', 'Resumen'], ['resu', 'Resultados'], ['tend', 'Tendencia'], ['pron', 'Pronóstico'], ['mov', 'Movimientos'], ['cart', 'Cartera'], ['hold', cnEsCN() ? 'Holdings' : 'Clientes']];
   cont.innerHTML = `<div class="cn" id="cn">
     <div class="cn-bar">
       <div class="cn-tabs">${vistas.map(([k, t]) => `<button type="button" class="${CN.vista === k ? 'on' : ''}" data-cn-v="${k}">${t}</button>`).join('')}</div>
       <span class="cn-esp"></span>
       ${['res', 'mov', 'hold'].includes(CN.vista) ? `<div class="men-seg">${anios.map(a => `<button type="button" class="${a === y ? 'on' : ''}" data-cn-anio="${a}">${a}</button>`).join('')}</div>` : ''}
-      ${CN.vista === 'res' || (CN.vista === 'cart' && CN.cart === 'arr') ? `<div class="men-seg">${[['vol', 'Volumen'], ['ing', 'Ingreso'], ['ebitda', 'EBITDA']].map(([k, t]) => `<button type="button" class="${CN.met === k ? 'on' : ''}" data-cn-met="${k}">${t}</button>`).join('')}</div>` : ''}
       <select class="men-sel" data-cn-ger><option value="">Todos los gerentes</option>${gerentes.map(g => `<option ${g === CN.ger ? 'selected' : ''}>${esc(g)}</option>`).join('')}</select>
       <div class="cn-mas"><button type="button" class="btn btn-ghost btn-sm" data-cn-mas title="Más opciones">⋯</button><div class="cn-pop" hidden>
-        <button data-cn-acc="ppto"><b>Ppto mensual ${y}</b><span>Capturar el presupuesto de Cuentas Nacionales (k m³)</span></button>
+        <button data-cn-acc="ppto"><b>Ppto mensual ${y}</b><span>Capturar el presupuesto de ${cnNomDir()} (k m³)</span></button>
         <button data-cn-acc="ligar"><b>Ligar obras con la BO</b><span>Para que los meses cerrados tomen lo vendido</span></button>
         <label><b>Cargar BO</b><span>Archivo bo_mensual.json</span><input type="file" accept=".json" hidden data-cn-bo></label>
         <button data-cn-acc="excel"><b>Exportar a Excel</b><span>Pronóstico mensual por obra, gerente y holding</span></button>
-        <hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir CDI</b><span>Obras de Construcción de Infraestructura</span></button></div></div>
+        ${cnEsCN() ? `<hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir obras de Contratista General</b><span>Obras de CDI que surte Cuentas Nacionales; van aparte de los gerentes</span></button>` : ''}</div></div>
     </div>
     <div id="cn-body"></div></div>`;
   cont.querySelectorAll('[data-cn-v]').forEach(b => b.onclick = () => { CN.vista = b.dataset.cnV; renderCN(); });
   cont.querySelectorAll('[data-cn-anio]').forEach(b => b.onclick = () => { CN.anio = +b.dataset.cnAnio; renderCN(); });
-  cont.querySelectorAll('[data-cn-met]').forEach(b => b.onclick = () => { CN.met = b.dataset.cnMet; renderCN(); });
   cont.querySelector('[data-cn-ger]').onchange = e => { CN.ger = e.target.value; renderCN(); };
   const pop = cont.querySelector('.cn-pop');
   cont.querySelector('[data-cn-mas]').onclick = e => { e.stopPropagation(); pop.hidden = !pop.hidden; };
@@ -16989,7 +17223,7 @@ async function renderCN() {
     if (a === 'ppto') cnPptoModal(y); if (a === 'ligar') abrirLigarBO(); if (a === 'excel') cnExcel(); if (a === 'cdi') { CN.cdi = !CN.cdi; renderCN(); } });
   pop.querySelector('[data-cn-bo]').onchange = e => e.target.files[0] && subirArchivoBO(e.target.files[0]);
   const body = document.getElementById('cn-body');
-  try { ({ res: cnResumen, tend: cnTend, pron: cnPron, mov: cnMov, cart: cnCart, hold: cnHoldings })[CN.vista](body); }
+  try { ({ res: cnResumen, resu: cnResultados, tend: cnTend, pron: cnPron, mov: cnMov, cart: cnCart, hold: cnHoldings })[CN.vista](body); }
   catch (e) { console.error(e); body.innerHTML = `<div class="men-vacio">No se pudo dibujar esta vista: ${esc(e.message)}</div>`; }
 }
 
@@ -17009,16 +17243,26 @@ function cnResumen(body) {
   const porG = new Map();
   R.filas.forEach(f => { const o = porG.get(f.ger) || { g: f.ger, aseg: 0, xc: 0, pro: 0, ini: 0 }; if (CN_EJEC.includes(f.et)) o.aseg += f.tot; else if (f.et === 'pro') o.pro += f.tot; else o.xc += f.tot; porG.set(f.ger, o); });
   if (met === 'vol') sIni.forEach(o => { if (CN.ger && o.g !== CN.ger) return; const x = porG.get(o.g) || { g: o.g, aseg: 0, xc: 0, pro: 0, ini: 0 }; x.ini += o.v; porG.set(o.g, x); });
-  const gl = [...porG.values()].map(o => ({ ...o, be: o.aseg + o.xc + (CN.pros ? o.pro : 0) })).filter(o => o.be || o.ini).sort((a, b) => b.be - a.be);
+  // cuántas obras activas tiene cada gerente y cuántas aún no tienen volumen por mes (no pueden sumar al BE)
+  const diag = new Map(), logC = mensualizado().captura_log || {}, hace28 = new Date(Date.now() - 28 * 864e5).toISOString().slice(0, 10);
+  cnObras().filter(p => cnEnBE(cnEtapa(p)) || cnEtapa(p) === 'pro').forEach(p => { const g = cnGer(p), d = diag.get(g) || { n: 0, sin: 0, act: 0 }; d.n++;
+    const b = cnB(p); if (!Object.keys(b).some(ym => ym.startsWith(String(y)) && (b[ym].vol || 0) > 0)) d.sin++;
+    if (logC[p.id] && logC[p.id].fecha >= hace28) d.act++; diag.set(g, d); });
+  cnPlantilla().forEach(g => { if ((!CN.ger || g === CN.ger) && !porG.has(g)) porG.set(g, { g, aseg: 0, xc: 0, pro: 0, ini: 0 }); });
+  diag.forEach((d, g) => { if ((!CN.ger || g === CN.ger) && !porG.has(g)) porG.set(g, { g, aseg: 0, xc: 0, pro: 0, ini: 0 }); });
+  const gl = [...porG.values()].map(o => ({ ...o, be: o.aseg + o.xc + (CN.pros ? o.pro : 0), d: diag.get(o.g) || { n: 0, sin: 0, act: 0 } }))
+    .sort((a, b) => (a.g === CN_CDI) - (b.g === CN_CDI) || (a.g === 'Sin gerente') - (b.g === 'Sin gerente') || b.be - a.be || b.d.n - a.d.n);
+  const propios = gl.filter(o => o.g !== CN_CDI), totN = propios.reduce((a, o) => a + o.d.n, 0), totSin = propios.reduce((a, o) => a + o.d.sin, 0), totAct = propios.reduce((a, o) => a + o.d.act, 0);
   const mxG = Math.max(1, ...gl.map(o => Math.max(o.be, o.ini)));
   const leyenda = CN_ET.map(e => { const off = e.k === 'pro' ? !CN.pros : false;
     return `<button type="button" class="cn-ley ${off ? 'off' : ''}" ${e.k === 'pro' ? `data-cn-tog="${e.k}"` : ''} title="${e.k === 'pro' ? 'Prospección: volumen adicional que no está en el BE' : ''}"><i style="background:${e.c}"></i>${e.et}${e.k === 'pro' ? ' <em>fuera del BE</em>' : ''}</button>`; }).join('')
     + `${R.previo != null ? `<span class="cn-ley l"><i class="lin" style="border-color:#e0314b"></i>${y - 1}</span>` : ''}${R.ppto ? '<span class="cn-ley l"><i class="lin" style="border-color:#3b4a6b"></i>Ppto</span>' : ''}`;
   const tops = [['ejec', 'Ejecución', CN_EJEC, '#9ed27e', '#14173d'], ['neg', 'Negociación', ['neg'], '#ffb469', '#14173d'], ['lic', 'Licitación', ['lic'], '#f2858d', '#14173d'], ['pro', 'Prospección', ['pro'], '#2b45e0', '#fff']].map(([t, tit, ks, bg, fg]) => {
-    const m = new Map(); R.filas.filter(f => ks.includes(f.et) && f.tot).forEach(f => { const k = CN.agr === 'holding' ? f.hold : f.n; const o = m.get(k) || { v: 0, id: CN.agr === 'holding' ? '' : f.id, sub: CN.agr === 'holding' ? '' : f.hold }; o.v += f.tot; m.set(k, o); });
+    const porProy = CN.agr === 'proyecto', clave = f => CN.agr === 'holding' ? f.hold : CN.agr === 'segmento' ? cnSegNom(cnSeg(cnP(f.id) || {})) : f.n;
+    const m = new Map(); R.filas.filter(f => ks.includes(f.et) && f.tot).forEach(f => { const k = clave(f); const o = m.get(k) || { v: 0, n: 0, id: porProy ? f.id : '', sub: porProy ? f.hold : '' }; o.v += f.tot; o.n++; m.set(k, o); });
     const l = [...m.entries()].sort((a, b) => b[1].v - a[1].v), tot = l.reduce((a, x) => a + x[1].v, 0), otros = l.slice(5).reduce((a, x) => a + x[1].v, 0);
     return `<div class="cn-top" data-cn-top="${t}"><div class="cn-top-h"><span style="background:${bg};color:${fg}">${tit}</span><em>${t === 'pro' ? 'fuera del BE' : R.be ? Math.round(tot / R.be * 100) + '% del BE' : ''}</em></div>
-      <table>${l.slice(0, 5).map(([n, o]) => `<tr data-k="${esc(n)}" data-id="${esc(o.id)}"><td title="${esc(n)}">${esc(n)}${o.sub ? `<small>${esc(o.sub)}</small>` : ''}</td><td>${cnF(o.v, met)}</td></tr>`).join('') || '<tr><td class="cn-nada">Sin proyectos</td><td></td></tr>'}
+      <table>${l.slice(0, 5).map(([n, o]) => `<tr data-k="${esc(n)}" data-id="${esc(o.id)}"><td title="${esc(n)}">${CN.agr === 'segmento' ? `<i class="cn-dot" style="background:${CN_SEG_COL[cnSegClave(n)] || '#c3c6dc'}"></i>` : ''}${esc(n)}${o.sub ? `<small>${esc(o.sub)}</small>` : CN.agr !== 'proyecto' ? `<small>${o.n} ${o.n === 1 ? 'obra' : 'obras'}</small>` : ''}</td><td>${cnF(o.v, met)}</td></tr>`).join('') || '<tr><td class="cn-nada">Sin proyectos</td><td></td></tr>'}
       ${otros ? `<tr class="otros"><td>Otros ${l.length - 5}</td><td>${cnF(otros, met)}</td></tr>` : ''}<tr class="tot"><td>Total · ${l.length}</td><td>${cnF(tot, met)}</td></tr></table></div>`;
   }).join('');
   body.innerHTML = `
@@ -17026,23 +17270,26 @@ function cnResumen(body) {
       ${kpi(`BE ${y}`, cnF(R.be, met), [crec != null ? `${cnSigno(crec)}${crec}% vs ${y - 1}` : '', vsP != null ? `${cnSigno(vsP)}${vsP}% vs Ppto` : ''].filter(Boolean).join(' · ') || U, '#0003aa', 'be')}
       ${kpi('Asegurado', cnF(aseg, met), `${R.be ? Math.round(aseg / R.be * 100) : 0}% del BE · en ejecución`, '#3cbf72', 'ejec')}
       ${kpi('Por cerrar', cnF(xc, met), `Negociación ${cnF(R.porEt.neg, met)} · Licitación ${cnF(R.porEt.lic, met)}`, '#ffb469', 'xc')}
-      ${kpi('Cobertura', cob != null ? cob.toLocaleString('es-MX', { maximumFractionDigits: 1 }) + 'x' : '—', R.pptoT == null ? 'Captura el Ppto en ⋯' : brecha <= 0 ? 'Lo asegurado ya cubre el Ppto' : `por cerrar ÷ brecha de ${cnF(brecha, met)}`, cob == null ? '#9aa0c4' : cob >= 1.5 ? '#1FAE5A' : cob >= 1 ? '#F5A623' : '#E2001A', '', 'Cuántas veces lo que está por cerrar cubre lo que falta para el Ppto (Ppto − asegurado)')}
+      ${cnEsCN() ? kpi('Actualización', totN ? Math.round(totAct / totN * 100) + '%' : '—', `${totAct} de ${totN} obras con pronóstico revisado en 4 semanas`, totN && totAct / totN >= 0.7 ? '#1FAE5A' : totN && totAct / totN >= 0.4 ? '#F5A623' : '#E2001A', '', 'Tasa de actualización: obras cuyo pronóstico se revisó en las últimas 4 semanas')
+        : kpi('Cobertura', cob != null ? cob.toLocaleString('es-MX', { maximumFractionDigits: 1 }) + 'x' : '—', R.pptoT == null ? 'Captura el Ppto en ⋯' : brecha <= 0 ? 'Lo asegurado ya cubre el Ppto' : `por cerrar ÷ brecha de ${cnF(brecha, met)}`, cob == null ? '#9aa0c4' : cob >= 1.5 ? '#1FAE5A' : cob >= 1 ? '#F5A623' : '#E2001A', '', 'Cuántas veces lo que está por cerrar cubre lo que falta para el Ppto (Ppto − asegurado)')}
       ${kpi('Prospección', cnF(R.porEt.pro, met), `adicional, fuera del BE · ${R.filas.filter(f => f.et === 'pro' && f.tot).length} proyectos`, '#2b45e0', 'pro')}
       ${kpi('vs semana pasada', dSem == null || met !== 'vol' ? '—' : `<span class="${dSem > 0 ? 'sube' : dSem < 0 ? 'baja' : ''}">${dSem > 0 ? '▲' : dSem < 0 ? '▼' : ''} ${cnF(Math.abs(dSem), 'vol')}</span>`, dSem == null ? 'Se llena con la foto semanal' : met !== 'vol' ? 'En volumen' : `${nCamb} proyectos cambiaron · ver Movimientos`, '#565b85', 'mov')}
     </div>
     <div class="cn-main">
       <div class="cn-card cn-graf"><div class="cn-leyenda">${leyenda}<span class="cn-u">${U}</span></div><div class="cn-charts"><div><canvas id="cnMes"></canvas></div><div class="cn-anual"><canvas id="cnAnual"></canvas></div></div></div>
-      <div class="cn-card cn-gers"><h3>Por gerente <small>${met === 'vol' ? 'BE inicial → hoy' : 'BE'} · clic para filtrar</small></h3>
-        ${gl.map(o => `<div class="cn-g ${CN.ger === o.g ? 'on' : ''}" data-cn-g="${esc(o.g)}"><div class="cn-g-n"><b>${esc(o.g)}</b><span>${cnF(o.be, met)}${met === 'vol' && o.ini ? ` <em class="${o.be - o.ini > 500 ? 'sube' : o.be - o.ini < -500 ? 'baja' : ''}">${o.be - o.ini > 500 ? '▲' : o.be - o.ini < -500 ? '▼' : '='} ${cnF(Math.abs(o.be - o.ini), 'vol')}</em>` : ''}</span></div>
-          <div class="cn-g-b"><i style="width:${o.aseg / mxG * 100}%;background:#9ed27e"></i><i style="width:${o.xc / mxG * 100}%;background:#ffb469"></i>${CN.pros ? `<i style="width:${o.pro / mxG * 100}%;background:#2b45e0"></i>` : ''}${met === 'vol' && o.ini ? `<s style="left:${o.ini / mxG * 100}%" title="BE inicial ${cnF(o.ini, 'vol')}"></s>` : ''}</div></div>`).join('') || '<p class="cn-nada">Sin pronóstico todavía.</p>'}
-        <p class="cn-nota"><i style="background:#9ed27e"></i>asegurado <i style="background:#ffb469"></i>por cerrar ${met === 'vol' ? '<s></s> BE inicial' : ''}${fIni ? ` · foto del ${new Date(fIni.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}` : ''}</p></div>
+      <div class="cn-card cn-gers"><h3>Por gerente <small>BE inicial → hoy · clic para filtrar</small></h3>
+        <div class="cn-gers-l">${gl.map(o => `${o.g === CN_CDI ? `<div class="cn-g-sep">Obras de Contratista General que surte ${cnNomDir()}</div>` : ''}<div class="cn-g ${CN.ger === o.g ? 'on' : ''} ${o.g === CN_CDI ? 'cdi' : ''}" data-cn-g="${esc(o.g)}"><div class="cn-g-n"><b>${esc(o.g)}</b><span>${cnF(o.be, met)}${o.ini ? ` <em class="${o.be - o.ini > 500 ? 'sube' : o.be - o.ini < -500 ? 'baja' : ''}">${o.be - o.ini > 500 ? '▲' : o.be - o.ini < -500 ? '▼' : '='} ${cnF(Math.abs(o.be - o.ini), 'vol')}</em>` : ''}</span></div>
+          <div class="cn-g-b"><i style="width:${o.aseg / mxG * 100}%;background:#9ed27e"></i><i style="width:${o.xc / mxG * 100}%;background:#ffb469"></i>${CN.pros ? `<i style="width:${o.pro / mxG * 100}%;background:#2b45e0"></i>` : ''}${o.ini ? `<s style="left:${o.ini / mxG * 100}%" title="BE inicial ${cnF(o.ini, 'vol')}"></s>` : ''}</div>
+          <div class="cn-g-d">${o.d.n} obras${o.d.sin ? ` · <b class="${o.d.sin / Math.max(1, o.d.n) > 0.5 ? 'baja' : ''}">${o.d.sin} sin volumen por mes</b>` : ' · todas mensualizadas'}${cnEsCN() && o.g !== CN_CDI && o.d.n ? ` · ${Math.round(o.d.act / o.d.n * 100)}% actualizado` : ''}${o.d.sin && o.g !== CN_CDI ? ` <button type="button" class="cn-g-ir" data-cn-comp="${esc(o.g)}">completar</button>` : ''}</div></div>`).join('') || '<p class="cn-nada">Sin pronóstico todavía.</p>'}</div>
+        <p class="cn-nota"><i style="background:#9ed27e"></i>asegurado <i style="background:#ffb469"></i>por cerrar <s></s> BE inicial${fIni ? ` · foto del ${new Date(fIni.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}` : ''}${totSin ? ` · <b>${totSin} de ${totN} obras</b> no suman al BE porque no tienen arranque, duración o volumen` : ''}</p></div>
     </div>
-    <div class="cn-tops-bar">Top por etapa · <div class="men-seg">${[['proyecto', 'Proyecto'], ['holding', 'Holding']].map(([v, t]) => `<button type="button" class="${CN.agr === v ? 'on' : ''}" data-cn-agr="${v}">${t}</button>`).join('')}</div><span>${U} · doble clic para ver el detalle</span>
-      ${met !== 'vol' && R.estimadas ? `<span class="cn-est">${R.estimadas} proyectos sin venta capturada usan el precio y margen promedio de la cartera</span>` : ''}</div>
+    <div class="cn-tops-bar">Top por etapa · <div class="men-seg">${[['proyecto', 'Proyecto'], ['holding', cnEsCN() ? 'Holding' : 'Cliente'], ['segmento', 'Segmento']].map(([v, t]) => `<button type="button" class="${CN.agr === v ? 'on' : ''}" data-cn-agr="${v}">${t}</button>`).join('')}</div><span>${U} · doble clic para ver el detalle</span>
+</div>
     <div class="cn-tops">${tops}</div>`;
   // eventos
   body.querySelectorAll('[data-cn-tog]').forEach(b => b.onclick = () => { const k = b.dataset.cnTog; if (k === 'pro') CN.pros = !CN.pros; renderCN(); });
   body.querySelectorAll('[data-cn-agr]').forEach(b => b.onclick = () => { CN.agr = b.dataset.cnAgr; renderCN(); });
+  body.querySelectorAll('[data-cn-comp]').forEach(b => b.onclick = e => { e.stopPropagation(); if (typeof abrirCompletar === 'function') abrirCompletar({ gerente: b.dataset.cnComp }); });
   body.querySelectorAll('[data-cn-g]').forEach(el => { el.onclick = () => { CN.ger = CN.ger === el.dataset.cnG ? '' : el.dataset.cnG; renderCN(); };
     el.ondblclick = () => cnDrill(`${el.dataset.cnG} · ${y}`, R.filas.filter(f => f.ger === el.dataset.cnG && cnEnBE(f.et))); });
   body.querySelectorAll('[data-cn-kpi]').forEach(el => el.addEventListener('dblclick', () => {
@@ -17053,10 +17300,11 @@ function cnResumen(body) {
   body.querySelectorAll('.cn-top').forEach(t => { const ks = { ejec: CN_EJEC, neg: ['neg'], lic: ['lic'], pro: ['pro'] }[t.dataset.cnTop];
     t.querySelectorAll('tr').forEach(tr => tr.addEventListener('dblclick', () => { if (tr.dataset.id) return openModal(tr.dataset.id);
       let l = R.filas.filter(f => ks.includes(f.et)); if (tr.dataset.k && CN.agr === 'holding') l = l.filter(f => f.hold === tr.dataset.k);
+      if (tr.dataset.k && CN.agr === 'segmento') l = l.filter(f => cnSegNom(cnSeg(cnP(f.id) || {})) === tr.dataset.k);
       cnDrill(`${t.querySelector('.cn-top-h span').textContent}${tr.dataset.k ? ' · ' + tr.dataset.k : ''} ${y}`, l); })); });
   cnGraficas(R, met);
 }
-function cnDrill(tit, filas, i) { drillMen(tit, filas.map(f => ({ id: f.id, n: f.n, c: f.hold, et: cnEtq(f.et), v: i == null ? f.tot : f.m[i] })), CN.met === 'vol' ? 'm³' : 'M MXN'); }
+function cnDrill(tit, filas, i) { drillMen(tit, filas.map(f => ({ id: f.id, n: f.n, c: f.hold, et: cnEtq(f.et), v: i == null ? f.tot : f.m[i] })), 'm³'); }
 
 function cnGraficas(R, met) {
   if (typeof Chart === 'undefined') return;
@@ -17117,7 +17365,9 @@ function cnPron(body) {
   const hayBO = filas.some(f => f.real != null);
   const etiqM = ym => `${MES_ABR[+ym.slice(5, 7) - 1]} ${ym.slice(2, 4)}`;
   const delta = d => d == null ? '' : Math.abs(d) < 1 ? '<span class="cn-0">—</span>' : `<span class="${d > 0 ? 'sube' : 'baja'}">${d > 0 ? '+' : '−'}${cnM3(Math.abs(d))}</span>`;
-  const celdaIn = (f, ym, val, fu) => `<td class="cn-ed ${fu === 'captura' ? 'cap' : fu === 'bo' ? 'bo' : ''}"><input data-cn-in="${esc(f.id)}|${ym}" value="${val ? cnM3(val) : ''}" placeholder="–" ${fu === 'bo' ? 'disabled title="Mes cerrado: viene de la BO"' : ''}></td>`;
+  // En Cuentas Nacionales el asesor solo captura licitación y negociación: la ejecución sale sola (BO y reparto de su volumen)
+  const soloXc = cnEsCN();
+  const celdaIn = (f, ym, val, fu) => soloXc && f.et === 'ejec' ? `<td class="n cn-auto" title="Automático: lo vendido en la BO y el reparto del volumen de la obra">${val ? cnM3(val) : '–'}</td>` : `<td class="cn-ed ${fu === 'captura' ? 'cap' : fu === 'bo' ? 'bo' : ''}"><input data-cn-in="${esc(f.id)}|${ym}" value="${val ? cnM3(val) : ''}" placeholder="–" ${fu === 'bo' ? 'disabled title="Mes cerrado: viene de la BO"' : ''}></td>`;
   const fila = f => `<tr data-id="${esc(f.id)}"><td class="cn-pn"><b>${esc(f.p.proyecto)}</b><small>${esc(f.hold)}</small></td><td><span class="cn-pill" style="--c:${cnCol(f.et)};color:${f.et === 'pro' ? '#fff' : '#14173d'}">${esc(cnEtq(f.et).replace('Ejecución ', ''))}</span></td>
     ${hayBO ? `<td class="n">${f.real != null ? cnM3(f.real) : '<span class="cn-0">—</span>'}</td><td class="n">${f.tend != null ? cnM3(f.tend) : '<span class="cn-0">—</span>'}</td>` : ''}
     <td class="n">${f.ini != null ? cnM3(f.ini) : '—'}</td>${f.s.map(v => `<td class="n cn-s">${v != null ? cnM3(v) : '—'}</td>`).join('')}
@@ -17135,7 +17385,7 @@ function cnPron(body) {
         <table><thead><tr><th></th>${hayBO ? '<th>Real</th><th>Tendencia</th>' : ''}<th>BE inicial</th><th>S-1</th><th>Hoy</th><th>vs S-1</th><th>vs BE ini</th></tr></thead><tbody>
         ${caja.map(([t, l]) => `<tr class="${t === 'Total' ? 'tot' : ''}"><td>${t}</td>${hayBO ? `<td>${conDato(l, 'real') ? cnM3(sum(l, 'real')) : '—'}</td><td>${conDato(l, 'tend') ? cnM3(sum(l, 'tend')) : '—'}</td>` : ''}<td>${conDato(l, 'ini') ? cnM3(sum(l, 'ini')) : '—'}</td>
           <td>${conDato(l, 's', 0) ? cnM3(sum(l, 's', 0)) : '—'}</td><td><b>${cnM3(sum(l, 'hoy'))}</b></td><td>${conDato(l, 's', 0) ? delta(sum(l, 'hoy') - sum(l, 's', 0)) : '—'}</td><td>${conDato(l, 'ini') ? delta(sum(l, 'hoy') - sum(l, 'ini')) : '—'}</td></tr>`).join('')}</tbody></table></div>
-      <div class="cn-card cn-como"><h3>Cómo se usa</h3><ol><li>Escribe en <b>Hoy</b> y en los meses siguientes el volumen que esperas (m³). Se guarda solo.</li><li>Cada lunes se toma la foto: así salen S-1, S-2 y S-3 y la variación.</li><li>✓ = el proyecto se actualizó esta semana.</li></ol>
+      <div class="cn-card cn-como"><h3>Cómo se usa</h3><ol><li>Escribe en <b>Hoy</b> y en los meses siguientes el volumen que esperas (m³). Se guarda solo.</li>${soloXc ? '<li>Solo se capturan <b>licitación y negociación</b>; la ejecución se calcula sola con la BO y el reparto de su volumen (gris).</li>' : ''}<li>Cada lunes se toma la foto: así salen S-1, S-2 y S-3 y la variación.</li><li>✓ = el proyecto se actualizó esta semana.</li></ol>
         ${sinMes.length ? `<p class="cn-sinnota">${verSin ? `<button type="button" data-cn-sin>← Ver todos los proyectos</button>` : `${sinMes.length} proyectos sin mensualizar no suman al BE · <button type="button" data-cn-sin>completarlos</button>`}</p>` : ''}</div>
     </div>
     ${verSin ? cnSinMesHtml(sinMes) : `<div class="cn-tabla-wrap"><table class="cn-tabla"><thead><tr><th class="cn-pn">Proyecto</th><th>Etapa</th>${hayBO ? '<th class="n">Real</th><th class="n">Tend.</th>' : ''}<th class="n">BE ini</th><th class="n cn-s">S-1</th><th class="n cn-s">S-2</th><th class="n cn-s">S-3</th>
@@ -17177,7 +17427,7 @@ function cnSinMesHtml(l) {
 }
 function cnLigarSinMes(body) {
   const guarda = (id, k, v) => { const p = cnP(id); if (!p) return; if (k === 'arr') p.fecha_arranque = v || null; else p.duracion_meses = v ? +v : null;
-    p.fecha_update = new Date().toISOString().slice(0, 10); clearTimeout(cnGuardarT); cnGuardarT = setTimeout(() => saveState('Completó arranque y duración desde el Mensualizado de Cuentas Nacionales'), 2500); };
+    p.fecha_update = new Date().toISOString().slice(0, 10); clearTimeout(cnGuardarT); cnGuardarT = setTimeout(() => saveState('Completó arranque y duración desde el Mensualizado de ' + cnNomDir()), 2500); };
   body.querySelectorAll('[data-cn-arr]').forEach(i => i.onchange = () => guarda(i.dataset.cnArr, 'arr', i.value));
   body.querySelectorAll('[data-cn-dur]').forEach(i => i.onchange = () => guarda(i.dataset.cnDur, 'dur', i.value));
 }
@@ -17310,16 +17560,16 @@ function cnCer(body) {
 // ---------- Ppto mensual de Cuentas Nacionales ----------
 function cnPptoModal(y) {
   let ov = document.getElementById('cn-ppto'); if (!ov) { ov = document.createElement('div'); ov.id = 'cn-ppto'; ov.className = 'modal-overlay'; document.body.appendChild(ov); }
-  const m = mensualizado(); m.ppto_cn = m.ppto_cn || {}; const arr = (m.ppto_cn[y] || Array(12).fill(null)).slice();
-  ov.innerHTML = `<div class="modal" style="max-width:720px"><div class="modal-header"><h2>Ppto ${y} · Cuentas Nacionales</h2><button class="modal-close" data-x>×</button></div>
-    <div class="modal-body"><p class="men-intro">Volumen presupuestado por mes en k m³ (el mismo universo del BE: Ejecución, Negociación y Licitación). Con esto se calculan la línea de Ppto, el % vs Ppto y la cobertura.</p>
+  const m = mensualizado(), K = cnPptoK(); m[K] = m[K] || {}; const arr = (m[K][y] || Array(12).fill(null)).slice();
+  ov.innerHTML = `<div class="modal" style="max-width:720px"><div class="modal-header"><h2>Ppto ${y} · ${cnNomDir()}</h2><button class="modal-close" data-x>×</button></div>
+    <div class="modal-body"><p class="men-intro">Volumen presupuestado por mes en k m³ (el mismo universo del BE: Ejecución, Negociación y Licitación). Con esto se calculan la línea de Ppto y el % vs Ppto.</p>
     <div class="cn-ppto-g">${MES_ABR.map((x, i) => `<label>${x}<input type="number" step="0.1" data-i="${i}" value="${arr[i] ?? ''}"></label>`).join('')}</div>
     <p class="men-intro" id="cn-ppto-t"></p></div>
     <div class="modal-footer"><span style="flex:1"></span><button class="btn btn-ghost" data-x>Cancelar</button><button class="btn btn-primary" data-ok>Guardar</button></div></div>`;
   const tot = () => { const t = [...ov.querySelectorAll('[data-i]')].reduce((a, i) => a + (+i.value || 0), 0); ov.querySelector('#cn-ppto-t').textContent = `Total ${y}: ${t.toLocaleString('es-MX', { maximumFractionDigits: 1 })} k m³`; };
   ov.querySelectorAll('[data-i]').forEach(i => i.oninput = tot); tot();
   ov.querySelectorAll('[data-x]').forEach(b => b.onclick = () => ov.classList.remove('active'));
-  ov.querySelector('[data-ok]').onclick = () => { m.ppto_cn[y] = [...ov.querySelectorAll('[data-i]')].map(i => i.value === '' ? null : +i.value); saveState(`Capturó el Ppto ${y} de Cuentas Nacionales`); ov.classList.remove('active'); renderCN(); };
+  ov.querySelector('[data-ok]').onclick = () => { m[K][y] = [...ov.querySelectorAll('[data-i]')].map(i => i.value === '' ? null : +i.value); saveState(`Capturó el Ppto ${y} de ${cnNomDir()}`); ov.classList.remove('active'); renderCN(); };
   ov.classList.add('active');
 }
 
@@ -17329,7 +17579,7 @@ async function cnExcel() {
   const y = CN.anio, metAnt = CN.met; CN.met = 'vol'; const R = cnCalc(y); CN.met = metAnt;
   const wb = new ExcelJS.Workbook(); wb.creator = 'NUBE · Construcción';
   const ws = wb.addWorksheet(`Mensualizado ${y}`, { views: [{ state: 'frozen', xSplit: 4, ySplit: 3 }] });
-  ws.getCell('A1').value = `Mensualizado ${y} · Cuentas Nacionales · m³`; ws.getCell('A1').font = { name: 'Outfit', size: 14, bold: true, color: { argb: 'FF0003AA' } };
+  ws.getCell("A1").value = `Mensualizado ${y} · ${cnNomDir()} · m³`; ws.getCell('A1').font = { name: 'Outfit', size: 14, bold: true, color: { argb: 'FF0003AA' } };
   ws.getCell('A2').value = `${new Date().toLocaleDateString('es-MX')} · ${CN.ger || 'Todos los gerentes'} · BE = Ejecución + Negociación + Licitación`; ws.getCell('A2').font = { size: 9, color: { argb: 'FF565B85' } };
   ws.getRow(3).values = ['Gerente', 'Holding', 'Proyecto', 'Etapa', ...MES_ABR.map(m => m[0].toUpperCase() + m.slice(1)), 'Total'];
   ws.getRow(3).eachCell(c => { c.font = { bold: true, color: { argb: 'FFFFFFFF' } }; c.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FF0003AA' } }; });
@@ -17343,7 +17593,8 @@ async function cnExcel() {
 
 // En el Pipeline de Cuentas Nacionales, el Mensualizado es este
 const renderMensualizadoGeneral = renderMensualizado;
-renderMensualizado = function () { if (typeof DIRECCION_FIJA !== 'undefined' && DIRECCION_FIJA === 'Cuentas Nacionales') return renderCN(); return renderMensualizadoGeneral(); };
+// Los dos pipelines (Cuentas Nacionales y Contratista General) usan el mismo mensualizado, como espejo
+renderMensualizado = function () { if (typeof DIRECCION_FIJA !== 'undefined' && ['Cuentas Nacionales', 'Infraestructura Pesada'].includes(DIRECCION_FIJA)) return renderCN(); return renderMensualizadoGeneral(); };
 window.addEventListener('resize', () => { if (document.getElementById('cn')) { clearTimeout(window._cnRz); window._cnRz = setTimeout(() => CN.charts.forEach(c => c.resize()), 150); } });
 const switchViewGeneral = switchView;
 switchView = function (name) { if (name !== 'men') document.body.classList.remove('cn-men'); return switchViewGeneral(name); };
@@ -17366,6 +17617,9 @@ const CN_SEG_COL = { Infraestructura: '#3b8cf0', 'Edificación': '#3cbf72', Indu
 const CN_REG_COL = { 'Centro - Sureste': '#0003aa', 'Norte - Bajío': '#3cbf72', 'Pacífico': '#3b8cf0', Internacional: '#9b5cf6', 'Sin región': '#c3c6dc' };
 const CN_PAL = ['#0003aa', '#3b8cf0', '#3cbf72', '#9b5cf6', '#ffb469', '#f2858d', '#00a3e0', '#b45309', '#64748b', '#c026d3'];
 const cnSeg = p => CN_SEG.includes(p.segmento) ? p.segmento : 'Por clasificar';
+// Cuentas Nacionales le dice "Comercial" a Edificación (como en RADAR y en su reporte de resultados)
+const cnSegNom = s => (cnEsCN() && s === 'Edificación') ? 'Comercial' : s;
+const cnSegClave = n => n === 'Comercial' ? 'Edificación' : n;
 let CN_REGMAP = null;
 const cnReg = p => { if (p.region) return p.region; if (!CN_REGMAP) CN_REGMAP = new Map(Object.entries((state.catalogs || {}).estados || {}).map(([k, v]) => [normEq(k), v]));
   return CN_REGMAP.get(normEq(p.estado || '')) || 'Sin región'; };
@@ -17457,7 +17711,7 @@ function cnTend(body) {
     tarjeta('Próximos 3 meses', `k m³ · ${cnEtqMes(m0)} a ${cnEtqMes(n3)} y cierre del año`, [{ l: `${cnEtqMes(aa).slice(0, 3)}–${cnEtqMes(mesSuma(n3, -12))}`, v: suma(aa, mesSuma(n3, -12)), c: oscuro }, { l: `${cnEtqMes(m0).slice(0, 3)}–${cnEtqMes(n3)}`, v: suma(m0, n3), c: oscuro }, { skip: true }, { l: `Año ${y - 1}`, v: suma(`${y - 1}-01`, `${y - 1}-12`), c: claro }, { l: `Cierre ${y}`, v: suma(`${y}-01`, `${y}-12`), c: claro }],
       [pill('vs AA', suma(m0, n3), suma(aa, mesSuma(n3, -12))), pill(`cierre vs ${y - 1}`, suma(`${y}-01`, `${y}-12`), suma(`${y - 1}-01`, `${y - 1}-12`))])];
   // agrupaciones de la gráfica grande
-  const AGR = { reg: ['Región', cnReg, CN_REG_COL], seg: ['Segmento', cnSeg, CN_SEG_COL], ger: ['Gerente', cnGer, null], et: ['Etapa', (p, et) => cnEtq(et), Object.fromEntries(CN_ET.map(e => [e.et, e.c]))] };
+  const AGR = { reg: ['Región', cnReg, CN_REG_COL], seg: ['Segmento', p => cnSegNom(cnSeg(p)), { ...CN_SEG_COL, Comercial: CN_SEG_COL['Edificación'] }], ger: ['Gerente', cnGer, null], et: ['Etapa', (p, et) => cnEtq(et), Object.fromEntries(CN_ET.map(e => [e.et, e.c]))] };
   const [, fnG, colMap] = AGR[CN.agrT] || AGR.reg;
   const S = cnSerie(meses, fnG);
   let grupos = [...S.res.entries()].map(([g, a]) => ({ g, a, t: a.reduce((x, v) => x + v, 0) })).sort((a, b) => b.t - a.t);
@@ -17473,11 +17727,24 @@ function cnTend(body) {
     prod = cnObras().filter(cnDelGer).filter(p => CN_EJEC.includes(cnEtapa(p))).reduce((a, p) => a + ((boVolObra(p, m0) || {}).vol || 0), 0);
     tend = dia ? prod * dias / dia : null;
   }
+  // ¿dónde sube o baja la proyección? por proyecto, contra la reunión anterior (meses de hoy en adelante)
+  let cambios = [];
+  if (fS1 && i0 >= 0) {
+    const fut = meses.slice(i0), actual = new Map(S.det.map(d => [d.id, d.m.slice(i0).reduce((a, v) => a + v, 0)]));
+    const ids = new Set([...actual.keys(), ...Object.keys(fS1.obras || {}).filter(id => { const k = cnEtFoto(id, fS1.obras[id]); return k && cnEnBE(k) && cnDelGer(cnP(id)); })]);
+    ids.forEach(id => { const p = cnP(id); if (!p || !cnDelSet(p)) return; const o = (fS1.obras || {})[id], antes = o ? fut.reduce((a, ym) => a + ((o.v || {})[ym] || 0), 0) : 0;
+      const d = (actual.get(id) || 0) - antes; if (Math.abs(d) >= 50) cambios.push({ p, d, antes, ahora: actual.get(id) || 0 }); });
+    cambios.sort((a, b) => b.d - a.d);
+  }
+  const lCambio = (l, tit, cls) => `<div class="cn-mov-col"><h4 class="${cls}">${tit}</h4>${l.map(c => `<div class="cn-mov-r" data-id="${esc(c.p.id)}"><span><b>${esc(c.p.proyecto)}</b><small>${esc(cnHold(c.p))} · ${esc(cnGer(c.p))}</small></span><em class="${c.d > 0 ? 'sube' : 'baja'}">${c.d > 0 ? '+' : '−'}${cnK(Math.abs(c.d) / 1000)}</em></div>`).join('') || '<p class="cn-nada">Sin cambios</p>'}</div>`;
+  const htmlCambios = fS1 ? `<div class="cn-card cn-movs"><div class="cn-tgraf-h"><h3>¿Dónde sube o baja la proyección? <small>por proyecto, de ${cnEtqMes(m0)} a ${cnEtqMes(fin)} contra la reunión anterior · k m³</small></h3><span class="cn-esp"></span>
+      <b class="cn-bigtot">${(() => { const t = cambios.reduce((a, c) => a + c.d, 0) / 1000; return `${t >= 0 ? '+' : '−'}${cnK(Math.abs(t))} k m³`; })()}</b></div>
+      <div class="cn-mov-cols">${lCambio(cambios.filter(c => c.d > 0).slice(0, 6), 'Sube', 'sube')}${lCambio(cambios.filter(c => c.d < 0).reverse().slice(0, 6), 'Baja', 'baja')}</div></div>` : '';
   // contratados del mes elegido, por segmento
   CN.mesC = CN.mesC || (C.some(c => c.ym === m0) || !C.some(c => c.ym === ant) ? m0 : ant); const MC = CN.mesC;
   const delMes = C.filter(c => c.ym === MC), segsC = CN_SEG.concat(delMes.some(c => cnSeg(c.p) === 'Por clasificar') ? ['Por clasificar'] : []);
   const colC = s => { const l = delMes.filter(c => cnSeg(c.p) === s).sort((a, b) => b.vol - a.vol);
-    return `<div class="cn-scol"><div class="cn-scol-h" style="--c:${CN_SEG_COL[s]}">${s}</div><table>${l.map(c => `<tr data-id="${esc(c.p.id)}"><td><b>${esc(c.p.proyecto)}</b><small>${esc(cnHold(c.p))}</small></td><td>${esc(cnEstAbr(c.p.estado))}</td><td class="n">${cnK(c.vol)}</td></tr>`).join('') || '<tr><td class="cn-nada" colspan="3">—</td></tr>'}</table><div class="cn-scol-t">${cnK(l.reduce((a, c) => a + c.vol, 0))}</div></div>`; };
+    return `<div class="cn-scol"><div class="cn-scol-h" style="--c:${CN_SEG_COL[s]}">${cnSegNom(s)}</div><table>${l.map(c => `<tr data-id="${esc(c.p.id)}"><td><b>${esc(c.p.proyecto)}</b><small>${esc(cnHold(c.p))}</small></td><td>${esc(cnEstAbr(c.p.estado))}</td><td class="n">${cnK(c.vol)}</td></tr>`).join('') || '<tr><td class="cn-nada" colspan="3">—</td></tr>'}</table><div class="cn-scol-t">${cnK(l.reduce((a, c) => a + c.vol, 0))}</div></div>`; };
   body.innerHTML = `
     <div class="cn-tcards">${cards.join('')}</div>
     <div class="cn-card cn-tgraf">
@@ -17485,13 +17752,14 @@ function cnTend(body) {
         <div class="men-seg">${Object.entries(AGR).map(([k, [t]]) => `<button type="button" class="${CN.agrT === k ? 'on' : ''}" data-cn-agrt="${k}">${t}</button>`).join('')}</div></div>
       <div class="cn-leyenda">${grupos.map(o => `<span class="cn-ley"><i style="background:${o.c}"></i>${esc(o.g)}</span>`).join('')}</div>
       <div class="cn-tgraf-c"><canvas id="cnTend"></canvas></div></div>
+    ${htmlCambios}
     <div class="cn-card cn-contr" id="cn-contr"><div class="cn-tgraf-h"><h3>Proyectos contratados <small>${cnMesLargo(MC)} · ${cnK(delMes.reduce((a, c) => a + c.vol, 0))} k m³ CEMEX · ${delMes.length} ${delMes.length === 1 ? 'proyecto' : 'proyectos'}</small></h3><span class="cn-esp"></span>
       <div class="cn-mesnav"><button type="button" data-cn-mc="-1">‹</button><b>${cnMesLargo(MC)}</b><button type="button" data-cn-mc="1">›</button>${MC !== m0 ? '<button type="button" class="cn-hoy" data-cn-mc="0">Este mes</button>' : ''}</div></div>
       <div class="cn-scols" style="grid-template-columns:repeat(${segsC.length},minmax(0,1fr))">${segsC.map(colC).join('')}</div>
       ${C.length ? '' : '<p class="cn-nota">La contratación sale de la bitácora de estatus: cuando una obra pasa a Contratado o Ejecución, cuenta en ese mes.</p>'}</div>`;
   body.querySelectorAll('[data-cn-agrt]').forEach(b => b.onclick = () => { CN.agrT = b.dataset.cnAgrt; renderCN(); });
   body.querySelectorAll('[data-cn-mc]').forEach(b => b.onclick = () => { const d = +b.dataset.cnMc; CN.mesC = d ? mesSuma(CN.mesC, d) : m0; renderCN(); setTimeout(() => { const el = document.getElementById('cn-contr'); if (el) el.scrollIntoView({ block: 'nearest' }); }, 30); });
-  body.querySelectorAll('.cn-scol tr[data-id]').forEach(tr => tr.ondblclick = () => openModal(tr.dataset.id));
+  body.querySelectorAll('.cn-scol tr[data-id], .cn-mov-r[data-id]').forEach(tr => tr.ondblclick = () => openModal(tr.dataset.id));
   const ir = body.querySelector('[data-cn-ir="contr"]'); if (ir) ir.onclick = () => document.getElementById('cn-contr').scrollIntoView({ behavior: 'smooth', block: 'start' });
   if (typeof Chart === 'undefined') return;
   const f0 = v => Math.round(v).toLocaleString('es-MX');
@@ -17535,7 +17803,7 @@ function cnCart(body) {
   const seg = CN.segC, okSeg = p => !seg || cnSeg(p) === seg;
   const subs = [['cierre', `Cierre ${y}`], ['port', 'Negociación y licitación'], ['arr', 'Arranques']];
   const barra = `<div class="cn-cartbar"><div class="men-seg">${subs.map(([k, t]) => `<button type="button" class="${CN.cart === k ? 'on' : ''}" data-cn-cart="${k}">${t}</button>`).join('')}</div>
-    ${CN.cart !== 'arr' ? `<div class="cn-chips">${['', ...CN_SEG].map(s => `<button type="button" class="${seg === s ? 'on' : ''}" data-cn-segc="${s}">${s ? `<i style="background:${CN_SEG_COL[s]}"></i>${s}` : 'Todos'}</button>`).join('')}</div>` : ''}</div>`;
+    ${CN.cart !== 'arr' ? `<div class="cn-chips">${['', ...CN_SEG].map(s => `<button type="button" class="${seg === s ? 'on' : ''}" data-cn-segc="${s}">${s ? `<i style="background:${CN_SEG_COL[s]}"></i>${cnSegNom(s)}` : 'Todos'}</button>`).join('')}</div>` : ''}</div>`;
   if (CN.cart === 'arr') { body.innerHTML = barra + '<div id="cn-cart"></div>'; cnCer(document.getElementById('cn-cart')); }
   else if (CN.cart === 'cierre') {
     const meses = []; for (let ym = m0; ym <= `${y}-12`; ym = mesSuma(ym, 1)) meses.push(ym);
@@ -17543,7 +17811,7 @@ function cnCart(body) {
     const segs = CN_SEG.concat(l.some(o => cnSeg(o.p) === 'Por clasificar') ? ['Por clasificar'] : []).filter(s => !seg || s === seg);
     const tot = l.filter(o => okSeg(o.p)).reduce((a, o) => a + o.v, 0);
     const col = s => { const x = l.filter(o => cnSeg(o.p) === s).sort((a, b) => b.v - a.v), t = x.reduce((a, o) => a + o.v, 0), n = seg ? 15 : 6, otros = x.slice(n);
-      return `<div class="cn-scol"><div class="cn-scol-h" style="--c:${CN_SEG_COL[s]}">${s} <em>${tot ? Math.round(t / tot * 100) : 0}%</em></div><table>${x.slice(0, n).map(o => `<tr data-id="${esc(o.p.id)}"><td><b>${esc(o.p.proyecto)}</b><small>${esc(cnHold(o.p))}</small></td><td>${esc(cnEstAbr(o.p.estado))}</td><td class="n">${cnK(o.v)}</td></tr>`).join('') || '<tr><td class="cn-nada" colspan="3">Sin obras en ejecución</td></tr>'}
+      return `<div class="cn-scol"><div class="cn-scol-h" style="--c:${CN_SEG_COL[s]}">${cnSegNom(s)} <em>${tot ? Math.round(t / tot * 100) : 0}%</em></div><table>${x.slice(0, n).map(o => `<tr data-id="${esc(o.p.id)}"><td><b>${esc(o.p.proyecto)}</b><small>${esc(cnHold(o.p))}</small></td><td>${esc(cnEstAbr(o.p.estado))}</td><td class="n">${cnK(o.v)}</td></tr>`).join('') || '<tr><td class="cn-nada" colspan="3">Sin obras en ejecución</td></tr>'}
         ${otros.length ? `<tr class="otros"><td colspan="2">Otros ${otros.length}</td><td class="n">${cnK(otros.reduce((a, o) => a + o.v, 0))}</td></tr>` : ''}</table><div class="cn-scol-t">${cnK(t)} <span>${x.length} obras</span></div></div>`; };
     body.innerHTML = barra + `<div class="cn-card"><div class="cn-tgraf-h"><h3>Proyectos relevantes para el cierre ${y} <small>en ejecución · volumen CEMEX estimado ${m0.endsWith('-12') ? 'de diciembre' : `de ${MES_LARGO[+m0.slice(5, 7) - 1].toLowerCase()} a diciembre`} · k m³</small></h3><span class="cn-esp"></span><b class="cn-bigtot">${cnK(tot)} k m³</b></div>
       <div class="cn-scols" style="grid-template-columns:repeat(${segs.length},minmax(0,1fr))">${segs.map(col).join('')}</div></div>`;
@@ -17552,7 +17820,7 @@ function cnCart(body) {
     const tabla = (k, tit) => { const l = lista(k), t = l.reduce((a, o) => a + o.v, 0), abierto = CN.ver === 'port-' + k, vis = abierto ? l : l.slice(0, 12);
       return `<div class="cn-card cn-port"><div class="cn-tgraf-h"><h3><span class="cn-pill" style="--c:${cnCol(k)}">${tit}</span> <b>${cnK(t)} k m³</b> <small>${l.length} obras · volumen de la obra</small></h3></div>
         <table class="cn-tabla"><thead><tr><th>Cliente</th><th class="cn-pn">Obra</th><th>Estado</th><th class="n">Vol. k m³</th><th class="n">CEMEX</th><th>Segmento</th></tr></thead><tbody>
-        ${vis.map(o => `<tr data-id="${esc(o.p.id)}"><td>${esc(cnHold(o.p))}</td><td class="cn-pn"><b>${esc(o.p.proyecto)}</b></td><td>${esc(cnEstAbr(o.p.estado))}</td><td class="n"><b>${cnK(o.v)}</b></td><td class="n">${o.cx != null && o.v ? Math.round(o.cx / o.v * 100) + '%' : '<span class="cn-0">—</span>'}</td><td><i class="cn-dot" style="background:${CN_SEG_COL[cnSeg(o.p)]}"></i>${esc(cnSeg(o.p))}</td></tr>`).join('') || '<tr><td colspan="6" class="cn-nada">Sin obras</td></tr>'}</tbody></table>
+        ${vis.map(o => `<tr data-id="${esc(o.p.id)}"><td>${esc(cnHold(o.p))}</td><td class="cn-pn"><b>${esc(o.p.proyecto)}</b></td><td>${esc(cnEstAbr(o.p.estado))}</td><td class="n"><b>${cnK(o.v)}</b></td><td class="n">${o.cx != null && o.v ? Math.round(o.cx / o.v * 100) + '%' : '<span class="cn-0">—</span>'}</td><td><i class="cn-dot" style="background:${CN_SEG_COL[cnSeg(o.p)]}"></i>${esc(cnSegNom(cnSeg(o.p)))}</td></tr>`).join('') || '<tr><td colspan="6" class="cn-nada">Sin obras</td></tr>'}</tbody></table>
         ${l.length > 12 ? `<button type="button" class="cn-vermas" data-cn-port="${k}">${abierto ? 'Ver solo las 12 más grandes' : `Ver las ${l.length}`}</button>` : ''}</div>`; };
     body.innerHTML = barra + `<div class="cn-ports">${tabla('neg', 'Negociación')}${tabla('lic', 'Licitación')}</div>`;
     body.querySelectorAll('[data-cn-port]').forEach(b => b.onclick = () => { const k = 'port-' + b.dataset.cnPort; CN.ver = CN.ver === k ? '' : k; renderCN(); });
@@ -17573,11 +17841,11 @@ function cnPdmDatos(o) {
   const H = new Map();
   obras.forEach(p => {
     const h = cnHold(p), o = H.get(h) || { h, vol: 0, cx: 0, comp: {}, obras: [], conDato: 0, conCx: 0, sinDato: 0 };
-    const tot = num0(p.volumen_total), sh = marketShare(p); o.obras.push(p);
-    if (tot && sh != null) { const cx = tot * Math.min(sh, 100) / 100; o.vol += tot; o.cx += cx; o.conDato++; if (cx > 0) o.conCx++;
-      let resto = tot - cx; competidores(p).forEach((c, i) => { const v = volCompetidor(p, i); const nom = nombreCompetidor(p, i) || 'Otros'; if (v) { o.comp[nom] = (o.comp[nom] || 0) + v; resto -= v; } });
-      if (resto > 0.01) o.comp['Sin identificar'] = (o.comp['Sin identificar'] || 0) + resto;
-    } else o.sinDato++;
+    o.obras.push(p);
+    // pdmReparto mide por concretera o por marca de cemento, según el lente elegido
+    const r = pdmReparto(p);
+    if (r) { o.vol += r.tot; o.cx += r.cx; o.conDato++; if (r.cx > 0) o.conCx++; r.comp.forEach(([k, v]) => { o.comp[k] = (o.comp[k] || 0) + v; }); }
+    else o.sinDato++;
     H.set(h, o);
   });
   const l = [...H.values()].map(o => ({ ...o, pdm: o.vol ? o.cx / o.vol : null })).map(o => ({ ...o, sem: cnSemaforo(o.pdm), fuga: o.vol - o.cx }));
@@ -17592,8 +17860,8 @@ function cnPdm(body) {
   const colC = (k, i) => CN_COMP_COL[k] || CN_PAL[(i + 3) % CN_PAL.length];
   const idxC = Object.fromEntries(compL.map(([k], i) => [k, i]));
   // por región
-  const R = new Map(); D.obras.forEach(p => { const tot = num0(p.volumen_total), sh = marketShare(p); if (!tot || sh == null) return; if (q && !normEq(cnHold(p)).includes(q)) return;
-    const r = cnReg(p), o = R.get(r) || { r, vol: 0, cx: 0 }; o.vol += tot; o.cx += tot * Math.min(sh, 100) / 100; R.set(r, o); });
+  const R = new Map(); D.obras.forEach(p => { const x = pdmReparto(p); if (!x) return; if (q && !normEq(cnHold(p)).includes(q)) return;
+    const r = cnReg(p), o = R.get(r) || { r, vol: 0, cx: 0 }; o.vol += x.tot; o.cx += x.cx; R.set(r, o); });
   const regL = [...R.values()].sort((a, b) => b.vol - a.vol);
   // perdidas del año: a quién y por qué
   const perd = state.projects.filter(p => cnDelSet(p) && cnCod(p) === '07' && (!CN.segP || cnSeg(p) === CN.segP)).filter(p => {
@@ -17603,7 +17871,7 @@ function cnPdm(body) {
   const kpi = (t, v, s, col) => `<div class="cn-kpi" style="--c:${col}" title="${esc(String(s).replace(/<[^>]+>/g, ''))}"><span>${t}</span><b>${v}</b><p>${s}</p></div>`;
   const crit = filas.filter(o => o.sem === 'Crítico');
   body.innerHTML = `<div class="cn cn-pdmtab">
-    <div class="cn-cartbar"><div class="cn-chips">${['', ...CN_SEG].map(s => `<button type="button" class="${CN.segP === s ? 'on' : ''}" data-cn-segp="${s}">${s ? `<i style="background:${CN_SEG_COL[s]}"></i>${s}` : 'Todos'}</button>`).join('')}</div><span class="cn-esp"></span>
+    <div class="cn-cartbar"><div class="cn-chips">${['', ...CN_SEG].map(s => `<button type="button" class="${CN.segP === s ? 'on' : ''}" data-cn-segp="${s}">${s ? `<i style="background:${CN_SEG_COL[s]}"></i>${cnSegNom(s)}` : 'Todos'}</button>`).join('')}</div><span class="cn-esp"></span>
       <div class="men-seg">${['', 'Crítico', 'Atención', 'Sólido', 'Sin dato'].map(s => `<button type="button" class="${CN.semP === s ? 'on' : ''}" data-cn-semp="${s}">${s || 'Todos'}</button>`).join('')}</div>
       <input class="cn-buscar" data-cn-qp placeholder="Buscar holding" value="${esc(CN.qP || '')}"></div>
     <div class="cn-kpis">
@@ -17616,12 +17884,12 @@ function cnPdm(body) {
     </div>
     <div class="cn-pdm">
       <div class="cn-card cn-pdm-t"><div class="cn-tgraf-h"><h3>PDM por holding <small>obras contratadas, en ejecución y terminadas este año · doble clic para ver sus obras</small></h3></div>
-        <div class="cn-tabla-wrap"><table class="cn-tabla"><thead><tr><th class="cn-pn">Holding</th><th class="n">Vol. k m³</th><th class="n">PDM</th><th>Participación por competidor</th><th>Semáforo</th><th class="n">Obras CEMEX</th><th class="n">No capturado</th></tr></thead><tbody>
+        <div class="cn-tabla-wrap"><table class="cn-tabla"><thead><tr><th class="cn-pn">Holding</th><th class="n">Vol. k m³</th><th class="n">PDM</th><th>Participación por ${PDM_LENTE === 'cemento' ? 'marca de cemento' : 'competidor'}</th><th>Semáforo</th><th class="n">Obras CEMEX</th><th class="n">No capturado</th></tr></thead><tbody>
         ${filas.map(o => `<tr data-h="${esc(o.h)}"><td class="cn-pn"><b>${esc(o.h)}</b>${o.sinDato ? `<small>${o.sinDato} sin dato de participación</small>` : ''}</td><td class="n">${o.vol ? cnK(o.vol) : '—'}</td><td class="n"><b>${o.pdm == null ? '—' : Math.round(o.pdm * 100) + '%'}</b></td>
           <td><div class="cn-share">${o.vol ? [['CEMEX', o.cx], ...Object.entries(o.comp).sort((a, b) => b[1] - a[1])].map(([k, v]) => v > 0 ? `<i style="width:${v / o.vol * 100}%;background:${colC(k, idxC[k] || 0)}" title="${esc(k)}: ${cnK(v)} k m³ (${Math.round(v / o.vol * 100)}%)">${v / o.vol >= 0.12 ? (k === 'CEMEX' ? 'CX ' : esc(k.slice(0, 3)) + ' ') + Math.round(v / o.vol * 100) + '%' : ''}</i>` : '').join('') : '<span class="cn-0">sin participación capturada</span>'}</div></td>
           <td>${cnSemPill(o.sem)}</td><td class="n">${o.conCx}/${o.obras.length}</td><td class="n">${o.vol ? cnK(o.fuga) : '—'}</td></tr>`).join('') || '<tr><td colspan="7" class="cn-nada">Sin holdings con estos filtros</td></tr>'}</tbody></table></div></div>
       <div class="cn-pdm-side">
-        <div class="cn-card"><h3>Volumen por competidor <small>k m³ · % del total</small></h3>
+        <div class="cn-card"><h3>Volumen por ${PDM_LENTE === 'cemento' ? 'marca de cemento' : 'competidor'} <small>k m³ · % del total</small></h3>
           ${compL.map(([k, v], i) => `<div class="cn-hb"><span>${esc(k)}</span><div><i style="width:${Math.max(2, v / mxC * 100)}%;background:${colC(k, i)}"></i></div><b>${cnK(v)}</b><em>${V ? Math.round(v / V * 100) : 0}%</em></div>`).join('') || '<p class="cn-nada">Captura en las obras el % de CEMEX y de cada competidor.</p>'}</div>
         <div class="cn-card"><h3>PDM por región</h3>
           ${regL.map(o => `<div class="cn-hb"><span>${esc(o.r)}</span><div><i style="width:${o.vol ? o.cx / o.vol * 100 : 0}%;background:${CN_REG_COL[o.r] || '#0003aa'}"></i></div><b>${o.vol ? Math.round(o.cx / o.vol * 100) + '%' : '—'}</b><em>${cnK(o.vol)}</em></div>`).join('') || '<p class="cn-nada">Sin datos.</p>'}</div>
@@ -17636,16 +17904,23 @@ function cnPdm(body) {
 const textoCompetenciaCorto = p => competidores(p).map((c, i) => `${nombreCompetidor(p, i)}${shareCompetidor(p, i) != null ? ' ' + Math.round(shareCompetidor(p, i)) + '%' : ''}`).filter(Boolean).join(', ');
 const estatusCorto = p => String(p.estatus || '').replace(/^\d+\s*-\s*/, '');
 
-// ---------- HOLDINGS: volumen por mes, contra el año pasado y su rentabilidad ----------
+// Ingreso y volumen reales por holding desde la BO (lo facturado): mes → { vol, venta }
+function cnBOHold() {
+  const M = new Map(); if (!BO) return M;
+  BO.porFrente.forEach((meses, fr) => { const inf = BO.info.get(fr) || {}, c = inf.holding && typeof resolverCliente === 'function' ? resolverCliente(inf.holding) : null;
+    const h = (c && c.c) || String(inf.holding || 'Sin holding').trim(), o = M.get(h) || new Map();
+    meses.forEach((x, ym) => { const a = o.get(ym) || { vol: 0, venta: 0 }; a.vol += x.vol || 0; a.venta += x.venta || 0; o.set(ym, a); }); M.set(h, o); });
+  return M;
+}
+// ---------- HOLDINGS: volumen por mes, contra el año pasado (y para CN, el ingreso real de la BO) ----------
 function cnHoldings(body) {
   const esc = escapeHtml, y = CN.anio, m0 = mesHoy(), seg = CN.segH;
   const lim = (BO && BO.corteMes) || mesSuma(m0, -1), corteY = lim.startsWith(String(y)) ? +lim.slice(5, 7) : (y < +m0.slice(0, 4) ? 12 : 0);
   const fila = (anio) => { const meses = cnMeses(anio), M = new Map();
     cnObras().filter(cnDelGer).filter(p => !seg || cnSeg(p) === seg).forEach(p => { const et = cnEtapa(p); if (!cnEnBE(et)) return; const b = cnB(p);
       const m = meses.map(ym => (ym <= lim && !CN_EJEC.includes(et)) ? 0 : ((b[ym] || {}).vol || 0)); const t = m.reduce((a, v) => a + v, 0); if (!t) return;
-      const h = cnHold(p), o = M.get(h) || { h, m: Array(12).fill(0), ing: 0, eb: 0, volE: 0, est: 0, ej: new Set(), xc: new Set(), obras: [] };
-      m.forEach((v, i) => { o.m[i] += v; }); meses.forEach((ym, i) => { const c = b[ym]; if (c && m[i]) { o.ing += c.ing || 0; o.eb += c.ebitda || 0; o.volE += m[i]; } });
-      if (num0(p.venta) === null) o.est += t; (CN_EJEC.includes(et) ? o.ej : o.xc).add(p.id); o.obras.push({ p, et, m }); M.set(h, o); });
+      const h = cnHold(p), o = M.get(h) || { h, m: Array(12).fill(0), ej: new Set(), xc: new Set(), obras: [] };
+      m.forEach((v, i) => { o.m[i] += v; }); (CN_EJEC.includes(et) ? o.ej : o.xc).add(p.id); o.obras.push({ p, et, m }); M.set(h, o); });
     return M; };
   const A = fila(y), B = fila(y - 1), ytd = (o, n) => o ? o.m.slice(0, n).reduce((a, v) => a + v, 0) : 0, totO = o => o ? o.m.reduce((a, v) => a + v, 0) : 0;
   const pdm = new Map(cnPdmDatos({ seg: seg, ger: true }).l.map(o => [o.h, o]));
@@ -17656,24 +17931,27 @@ function cnHoldings(body) {
   const nomYtd = corteY ? (corteY === 12 ? `${y}` : `YTD ${MES_ABR[corteY - 1]}`) : `${y}`;
   const cmp = top.map(o => ({ h: o.h, a: corteY ? o.lyYtd : o.ly, b: corteY ? o.ytd : o.tot })), mxC = Math.max(1, ...cmp.flatMap(o => [o.a, o.b]), corteY ? 0 : 0);
   const dPill = (a, b) => { const v = cnPct(b, a); return v == null ? '<span class="cn-0">nuevo</span>' : `<span class="cn-dp ${v >= 0 ? 'sube' : 'baja'}">${v > 200 ? '×' + (b / a).toLocaleString('es-MX', { maximumFractionDigits: b / a >= 10 ? 0 : 1 }) : cnSigno(v) + v + '%'}</span>`; };
-  const u = (num, vol) => vol ? Math.round(num * 1e6 / vol).toLocaleString('es-MX') : '—';
+  // Cuentas Nacionales: ingreso acumulado real (BO) contra el año pasado y precio promedio
+  const conIng = cnEsCN() && BO && corteY > 0, BH = conIng ? cnBOHold() : new Map();
+  const ingYtd = (h, anio) => { const o = BH.get(h); if (!o) return null; let v = 0, s = 0; for (let i = 1; i <= corteY; i++) { const x = o.get(`${anio}-${cnPad(i)}`); if (x) { v += x.vol; s += x.venta; } } return { vol: v, venta: s }; };
+  const mdp = v => v == null || !v ? '<span class="cn-0">—</span>' : (v / 1e6).toLocaleString('es-MX', { maximumFractionDigits: v >= 1e8 ? 0 : 1 });
   body.innerHTML = `
-    <div class="cn-cartbar"><div class="cn-chips">${['', ...CN_SEG].map(s => `<button type="button" class="${seg === s ? 'on' : ''}" data-cn-segh="${s}">${s ? `<i style="background:${CN_SEG_COL[s]}"></i>${s}` : 'Todos'}</button>`).join('')}</div><span class="cn-esp"></span>
+    <div class="cn-cartbar"><div class="cn-chips">${['', ...CN_SEG].map(s => `<button type="button" class="${seg === s ? 'on' : ''}" data-cn-segh="${s}">${s ? `<i style="background:${CN_SEG_COL[s]}"></i>${cnSegNom(s)}` : 'Todos'}</button>`).join('')}</div><span class="cn-esp"></span>
       <span class="cn-u">k m³ · BE${CN.pros ? ' con prospección' : ''} · meses cerrados con lo vendido</span></div>
     <div class="cn-hold">
-      <div class="cn-card"><div class="cn-tgraf-h"><h3>Volumen ${y} por holding <small>${seg || 'todos los segmentos'} · doble clic para ver las obras</small></h3><span class="cn-esp"></span><b class="cn-bigtot">${cnK(T.tot / 1000)} k m³</b></div>
+      <div class="cn-card"><div class="cn-tgraf-h"><h3>Volumen ${y} por ${cnEsCN() ? 'holding' : 'cliente'} <small>${seg ? cnSegNom(seg) : 'todos los segmentos'} · doble clic para ver las obras</small></h3><span class="cn-esp"></span><b class="cn-bigtot">${cnK(T.tot / 1000)} k m³</b></div>
         <div class="cn-leyenda">${series.map(s => `<span class="cn-ley"><i style="background:${s.c}"></i>${esc(s.g)}</span>`).join('')}</div><div class="cn-hold-c"><canvas id="cnHold"></canvas></div></div>
       <div class="cn-card cn-hcmp"><h3>${corteY ? `${nomYtd} ${y - 1} → ${y}` : `${y - 1} → ${y}`} <small>k m³</small></h3>
         <div class="cn-hcmp-tot"><span>${y - 1}</span><b>${cnK((corteY ? T.lyYtd : T.ly) / 1000)}</b><span>${y}</span><b>${cnK((corteY ? T.ytd : T.tot) / 1000)}</b>${dPill(corteY ? T.lyYtd : T.ly, corteY ? T.ytd : T.tot)}</div>
         ${cmp.map((o, i) => `<div class="cn-hc"><span title="${esc(o.h)}">${esc(o.h)}</span><div><i class="a" style="width:${o.a / mxC * 100}%"></i><i style="width:${o.b / mxC * 100}%;background:${CN_PAL[i % CN_PAL.length]}"></i></div><b>${cnK(o.b / 1000)}</b>${dPill(o.a, o.b)}</div>`).join('')}
         <p class="cn-nota"><i style="background:#c9cde3"></i>${y - 1} <i style="background:#0003aa"></i>${y}${corteY && corteY < 12 ? ` · enero a ${MES_LARGO[corteY - 1].toLowerCase()}, meses cerrados` : ''}</p></div>
     </div>
-    <div class="cn-card"><div class="cn-tgraf-h"><h3>Detalle por holding <small>rentabilidad con la venta y el EBITDA capturados en cada obra${lista.some(o => o.est > o.tot / 2) ? ' · ≈ usa el precio y margen promedio de la cartera' : ''}</small></h3></div>
-      <div class="cn-tabla-wrap"><table class="cn-tabla"><thead><tr><th class="cn-pn">Holding</th><th class="n">Obras</th><th class="n">${y - 1}</th>${corteY && corteY < 12 ? `<th class="n">${nomYtd} ${String(y - 1).slice(2)}</th><th class="n">${nomYtd} ${String(y).slice(2)}</th><th class="n">Δ</th>` : ''}<th class="n">Cierre ${y}</th><th class="n">vs ${y - 1}</th><th class="n">Precio $/m³</th><th class="n">EBITDA $/m³</th><th class="n">% EBITDA</th><th class="n">PDM</th></tr></thead><tbody>
-      ${lista.map(o => { const pd = pdm.get(o.h), est = o.est > o.tot / 2 ? '≈ ' : '';
+    <div class="cn-card"><div class="cn-tgraf-h"><h3>Detalle por ${cnEsCN() ? 'holding' : 'cliente'} <small>volumen en k m³${conIng ? ` · ingreso real de la BO en M MXN, enero a ${MES_LARGO[corteY - 1].toLowerCase()}` : ''}</small></h3></div>
+      <div class="cn-tabla-wrap"><table class="cn-tabla"><thead><tr><th class="cn-pn">Holding</th><th class="n">Obras</th><th class="n">${y - 1}</th>${corteY && corteY < 12 ? `<th class="n">${nomYtd} ${String(y - 1).slice(2)}</th><th class="n">${nomYtd} ${String(y).slice(2)}</th><th class="n">Δ</th>` : ''}<th class="n">Cierre ${y}</th><th class="n">vs ${y - 1}</th>${conIng ? `<th class="n">Ingreso ${String(y - 1).slice(2)}</th><th class="n">Ingreso ${String(y).slice(2)}</th><th class="n">Δ</th><th class="n">P.P. $/m³</th>` : ''}<th class="n">PDM</th></tr></thead><tbody>
+      ${lista.map(o => { const pd = pdm.get(o.h), iA = conIng ? ingYtd(o.h, y - 1) : null, iB = conIng ? ingYtd(o.h, y) : null;
         return `<tr data-h="${esc(o.h)}"><td class="cn-pn"><b>${esc(o.h)}</b></td><td class="n" title="en ejecución · por cerrar">${o.ej.size}<span class="cn-0"> · ${o.xc.size}</span></td><td class="n">${o.ly ? cnK(o.ly / 1000) : '<span class="cn-0">—</span>'}</td>
           ${corteY && corteY < 12 ? `<td class="n">${o.lyYtd ? cnK(o.lyYtd / 1000) : '<span class="cn-0">—</span>'}</td><td class="n">${cnK(o.ytd / 1000)}</td><td class="n">${o.lyYtd ? dPill(o.lyYtd, o.ytd) : ''}</td>` : ''}
-          <td class="n"><b>${cnK(o.tot / 1000)}</b></td><td class="n">${o.ly ? dPill(o.ly, o.tot) : ''}</td><td class="n">${est}${u(o.ing, o.volE)}</td><td class="n ${o.eb < 0 ? 'baja' : ''}">${est}${u(o.eb, o.volE)}</td><td class="n ${o.eb < 0 ? 'baja' : ''}">${o.ing ? (o.eb / o.ing * 100).toFixed(1) + '%' : '—'}</td>
+          <td class="n"><b>${cnK(o.tot / 1000)}</b></td><td class="n">${o.ly ? dPill(o.ly, o.tot) : ''}</td>${conIng ? `<td class="n">${mdp(iA && iA.venta)}</td><td class="n"><b>${mdp(iB && iB.venta)}</b></td><td class="n">${iA && iA.venta && iB ? dPill(iA.venta, iB.venta) : ''}</td><td class="n">${iB && iB.vol ? '$' + Math.round(iB.venta / iB.vol).toLocaleString('es-MX') : '<span class="cn-0">—</span>'}</td>` : ''}
           <td class="n">${pd && pd.pdm != null ? `${Math.round(pd.pdm * 100)}% ${cnSemPill(pd.sem)}` : '<span class="cn-0">—</span>'}</td></tr>`; }).join('') || '<tr><td colspan="12" class="cn-nada">Sin volumen en este año</td></tr>'}</tbody></table></div></div>`;
   body.querySelectorAll('[data-cn-segh]').forEach(b => b.onclick = () => { CN.segH = b.dataset.cnSegh; renderCN(); });
   const drill = (h, i) => { const o = A.get(h); if (!o) return; cnDrill(`${h}${i != null ? ' · ' + cnEtqMes(`${y}-${cnPad(i + 1)}`) : ' · ' + y}`, o.obras.map(x => ({ id: x.p.id, n: x.p.proyecto, hold: h, et: x.et, tot: i == null ? x.m.reduce((a, v) => a + v, 0) : x.m[i], m: [] }))); };
@@ -17688,6 +17966,800 @@ function cnHoldings(body) {
   document.getElementById('cnHold').ondblclick = e => { const h = ch.getElementsAtEventForMode(e, 'nearest', { intersect: true }, true)[0]; if (!h) return; const s = series[h.datasetIndex];
     if (s.otros) cnDrill(`${s.g} · ${cnEtqMes(`${y}-${cnPad(h.index + 1)}`)}`, s.otros.flatMap(n => A.get(n).obras.map(x => ({ id: x.p.id, n: x.p.proyecto, hold: n, et: x.et, tot: x.m[h.index], m: [] }))));
     else drill(s.g, h.index); };
+}
+
+// ==========================================================================
+// 15-dic · Cuentas Nacionales y Contratista General
+// Plaza → estado y región, unidad de medida, importador de RADAR al día
+// ==========================================================================
+// Plazas de Cuentas Nacionales (las de la presentación mensual) y su estado.
+// La región sale del catálogo de estados del pipeline, así siempre cuadra con los filtros.
+const CN_PLAZAS = {
+  'Monterrey': 'Nuevo Leon', 'Saltillo': 'Coahuila', 'Torreón': 'Coahuila', 'Chihuahua': 'Chihuahua', 'Ciudad Juárez': 'Chihuahua',
+  'Hermosillo': 'Sonora', 'Tijuana': 'Baja California', 'Mexicali': 'Baja California', 'Los Cabos': 'Baja California Sur', 'La Paz': 'Baja California Sur',
+  'Culiacán': 'Sinaloa', 'Mazatlán': 'Sinaloa', 'Tepic': 'Nayarit', 'Guadalajara': 'Jalisco', 'Puerto Vallarta': 'Jalisco', 'Colima': 'Colima',
+  'Morelia': 'Michoacan', 'Querétaro': 'Queretaro', 'Celaya': 'Guanajuato', 'Irapuato': 'Guanajuato', 'León': 'Guanajuato',
+  'Aguascalientes': 'Aguascalientes', 'San Luis Potosí': 'San Luis Potosi', 'Zacatecas': 'Zacatecas', 'Durango': 'Durango',
+  'Tampico': 'Tamaulipas', 'Reynosa': 'Tamaulipas', 'Nuevo Laredo': 'Tamaulipas', 'DF': 'Ciudad de Mexico', 'Toluca': 'Estado de Mexico',
+  'Pachuca': 'Hidalgo', 'Puebla': 'Puebla', 'Tlaxcala': 'Tlaxcala', 'Cuernavaca': 'Morelos', 'Acapulco': 'Guerrero', 'Oaxaca': 'Oaxaca',
+  'Veracruz': 'Veracruz', 'Xalapa': 'Veracruz', 'Coatzacoalcos': 'Veracruz', 'Villahermosa': 'Tabasco', 'Tuxtla Gutiérrez': 'Chiapas',
+  'Campeche': 'Campeche', 'Mérida': 'Yucatán', 'Cancún': 'Quintana Roo'
+};
+const CN_UNIDADES = [
+  { k: 'm3', t: 'm³ · concreto', corto: 'm³', vol: 'Volumen' },
+  { k: 'm2', t: 'm² · pavimento o piso', corto: 'm²', vol: 'Superficie' },
+  { k: 'ton', t: 'ton · cemento a granel', corto: 'ton', vol: 'Cemento' }
+];
+const cnUnidad = k => CN_UNIDADES.find(u => u.k === (k || 'm3')) || CN_UNIDADES[0];
+function cnEtiquetaVol(unidad, que) {
+  const u = cnUnidad(unidad);
+  return que === 'obra' ? `${u.vol} total de la obra (K ${u.corto})` : `${u.vol} CEMEX (K ${u.corto})`;
+}
+function cnRegionDe(estado) {
+  const cat = (state.catalogs && state.catalogs.estados) || {};
+  const n = normEq(estado || '');
+  const k = Object.keys(cat).find(e => normEq(e) === n);
+  return k ? cat[k] : null;
+}
+function cnPlazaDe(texto) {
+  const n = normEq(texto || ''); if (!n) return null;
+  return Object.keys(CN_PLAZAS).find(k => normEq(k) === n) || null;
+}
+// Al escribir la plaza se llenan solos el estado y la región; al cambiar la unidad cambian las etiquetas
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.id) return;
+  if (t.id === 'm-plaza') {
+    const pl = cnPlazaDe(t.value); if (!pl) return;
+    t.value = pl;
+    const edo = CN_PLAZAS[pl], selE = document.getElementById('m-estado'), selR = document.getElementById('m-region');
+    if (selE) { const o = [...selE.options].find(x => normEq(x.value) === normEq(edo)); if (o) { selE.value = o.value; selE.dispatchEvent(new Event('change', { bubbles: true })); } }
+    const reg = cnRegionDe(edo);
+    if (selR && reg) { const o = [...selR.options].find(x => x.value === reg); if (o) selR.value = reg; }
+    [selE, selR].forEach(x => { if (x) { x.classList.add('cn-auto-ok'); setTimeout(() => x.classList.remove('cn-auto-ok'), 1200); } });
+  }
+  if (t.id === 'm-unidad') {
+    const a = document.getElementById('m-concreto-lbl'), b = document.getElementById('m-voltotal-lbl');
+    if (a) a.textContent = cnEtiquetaVol(t.value, 'cemex');
+    if (b) b.textContent = cnEtiquetaVol(t.value, 'obra');
+  }
+});
+document.addEventListener('input', e => { if (e.target && e.target.id === 'm-plaza' && cnPlazaDe(e.target.value)) e.target.dispatchEvent(new Event('change', { bubbles: true })); });
+
+// --------------------------------------------------------------------------
+// Mapa: botones rápidos de estatus y segmento (los mismos filtros de arriba)
+// --------------------------------------------------------------------------
+(function () {
+  if (typeof renderMap !== 'function') return;
+  const orig = renderMap;
+  renderMap = function () {
+    orig.apply(this, arguments);
+    const card = document.querySelector('#view-map .map-card'), head = card && card.querySelector('.map-header');
+    if (!head) return;
+    let bar = document.getElementById('map-chips');
+    if (!bar) { bar = document.createElement('div'); bar.id = 'map-chips'; bar.className = 'map-chips'; head.after(bar); }
+    const f = state.filters;
+    const base = datosUnicos(state.projects.filter(deLaDireccion));
+    const estPres = ESTATUS.filter(e => base.some(p => p.estatus === e));
+    const segPres = SEGMENTOS.filter(sg => base.some(p => p.segmento === sg));
+    const n = (k, v) => base.filter(p => p[k] === v).length;
+    const chip = (key, val, txt, cuenta) => {
+      const on = val === '*' ? !(f[key] || []).length : (f[key] || []).includes(val);
+      return `<button type="button" class="mc ${on ? 'on' : ''}" data-mc-k="${key}" data-mc-v="${escapeHtml(val)}">${escapeHtml(txt)}${cuenta != null ? `<i>${cuenta}</i>` : ''}</button>`;
+    };
+    bar.innerHTML = `<div class="mc-g"><span>Estatus</span>${chip('estatusSel', '*', 'Todos')}${estPres.map(e => chip('estatusSel', e, statusShortName(e), n('estatus', e))).join('')}</div>
+      <div class="mc-g"><span>Segmento</span>${chip('segmentoSel', '*', 'Todos')}${segPres.map(sg => chip('segmentoSel', sg, typeof cnSegNom === 'function' ? cnSegNom(sg) : sg, n('segmento', sg))).join('')}</div>`;
+    bar.querySelectorAll('[data-mc-k]').forEach(b => b.onclick = () => {
+      const k = b.dataset.mcK, v = b.dataset.mcV;
+      if (v === '*') f[k] = [];
+      else { const l = new Set(f[k] || []); l.has(v) ? l.delete(v) : l.add(v); f[k] = [...l]; }
+      try { pintarFiltros(); } catch (e) { /* sin acción */ }
+      refrescarVistas();
+    });
+  };
+})();
+
+// ==========================================================================
+// COMPLETAR · el asesor llena lo que le falta a sus obras, una tras otra
+// Solo se piden los campos que aplican a la etapa de la obra; todo se elige
+// con un clic (chips) y Enter guarda y pasa a la siguiente.
+// ==========================================================================
+const CMP = { filtro: null, soloFalta: true, idx: 0, id: null, verTodo: false, cola: [], hechos: 0, pend: false, t: null };
+const CMP_ET = {
+  estatus: 'Etapa', segmento: 'Segmento', plaza: 'Plaza', estado: 'Estado', modalidad: 'Modalidad', volumen: 'Volumen CEMEX',
+  arranque: 'Arranque', duracion: 'Duración', competencia: 'Competencia', voltotal: 'Volumen total de la obra',
+  ganador: 'Quién la ganó', motivo: 'Motivo de pérdida'
+};
+// Qué se pide según la etapa (lo de ejecución en Cuentas Nacionales sale de la BO: solo se pide la duración)
+function cmpCampos(p) {
+  const e = String(p.estatus || '').slice(0, 2), cn = esCN(p);
+  const l = ['segmento', cn ? 'plaza' : 'estado', 'modalidad'];
+  if (e === '01') l.push('volumen', 'arranque');
+  if (e === '02' || e === '03') l.push('volumen', 'arranque', 'duracion', 'competencia');
+  if (e === '04') l.push('volumen', 'arranque', 'duracion');
+  if (e === '05') l.push('volumen', 'duracion');
+  if ((e === '04' || e === '05') && (cn || p.detalle_bpr)) l.push('competencia');
+  if (e === '07') l.push('ganador', 'motivo');
+  // El volumen total de la obra es lo que permite medir la PDM: en Cuentas Nacionales se pide siempre
+  if ((cn || p.detalle_bpr) && /^0[2-5]/.test(e)) l.push('voltotal');
+  return l;
+}
+function cmpOk(p, k) {
+  switch (k) {
+    case 'segmento': return !!(p.segmento && p.subsegmento);
+    case 'plaza': return !!p.plaza;
+    case 'estado': return !!p.estado;
+    case 'modalidad': return !!p.modalidad;
+    case 'volumen': return Number(p.concreto_total) > 0;
+    case 'arranque': return !!p.fecha_arranque;
+    case 'duracion': return Number(p.duracion_meses) > 0;
+    case 'competencia': return competidores(p).length > 0 || !!p.proveedor_unico;
+    case 'voltotal': return Number(p.volumen_total) > 0 || !!p.proveedor_unico;
+    case 'ganador': return !!p.ganador;
+    case 'motivo': return !!p.motivo_perdida;
+  }
+  return true;
+}
+const cmpFalta = p => cmpCampos(p).filter(k => !cmpOk(p, k));
+function cmpPersona(p, rol) {
+  if (rol === 'gerente') return nombrePersona(gerenteACargo(p)) || 'Sin gerente';
+  if (rol === 'jefatura') return nombrePersona(p.jefatura) || 'Sin jefatura';
+  return nombrePersona(asesorACargo(p)) || 'Sin asesor asignado';
+}
+function cmpBase() {
+  return state.projects.filter(p => deLaDireccion(p) && !p.obra_madre && !/^0[68]/.test(p.estatus || ''));
+}
+function cmpArmarCola() {
+  const ord = { '02': 0, '03': 1, '01': 2, '04': 3, '05': 4, '07': 5 };
+  let l = cmpBase();
+  const f = CMP.filtro;
+  if (f && f.gerente) l = l.filter(p => cnGer(p) === f.gerente);
+  if (f && f.persona) l = l.filter(p => cmpPersona(p, f.rol) === f.persona);
+  if (CMP.soloFalta) l = l.filter(p => cmpFalta(p).length);
+  l.sort((a, b) => (ord[String(a.estatus).slice(0, 2)] ?? 9) - (ord[String(b.estatus).slice(0, 2)] ?? 9) || (Number(b.concreto_total) || 0) - (Number(a.concreto_total) || 0));
+  CMP.cola = l.map(p => p.id);
+}
+function abrirCompletar(filtro) {
+  CMP.filtro = filtro || null; CMP.soloFalta = true; CMP.verTodo = false; CMP.hechos = 0;
+  // Si quien entra es asesor o gerente, arranca con sus obras
+  if (!filtro) {
+    const mio = yo(), p = cmpBase().find(x => [x.responsable, x.asesor].includes(mio));
+    const g = cmpBase().find(x => [x.gerente_comercial, x.gerente].includes(mio));
+    if (p) CMP.filtro = { rol: 'asesor', persona: cmpPersona(p, 'asesor') };
+    else if (g) CMP.filtro = { rol: 'gerente', persona: cmpPersona(g, 'gerente') };
+  }
+  cmpArmarCola(); CMP.id = CMP.cola[0] || null;
+  let ov = document.getElementById('cmp-ov');
+  if (!ov) {
+    ov = document.createElement('div'); ov.id = 'cmp-ov'; ov.className = 'cmp-ov'; document.body.appendChild(ov);
+    ov.addEventListener('click', e => { if (e.target === ov) cmpCerrar(); });
+    document.addEventListener('keydown', e => {
+      if (!ov.classList.contains('on')) return;
+      if (e.key === 'Escape') { e.preventDefault(); cmpCerrar(); }
+      if (e.key === 'Enter' && !e.shiftKey && e.target.tagName !== 'TEXTAREA') { e.preventDefault(); cmpGuardar(true); }
+    });
+  }
+  ov.classList.add('on'); cmpPintar();
+}
+function cmpCerrar() {
+  const ov = document.getElementById('cmp-ov'); if (!ov) return;
+  if (CMP.pend) { clearTimeout(CMP.t); CMP.pend = false; saveState(`Completó ${CMP.hechos} obra${CMP.hechos === 1 ? '' : 's'} desde Completar`); }
+  ov.classList.remove('on'); try { refrescarVistas(); } catch (e) { /* sin acción */ }
+}
+// Opciones de quién: los asesores y gerentes de este pipeline con sus faltantes
+function cmpOpciones() {
+  const base = cmpBase(), m = new Map();
+  base.forEach(p => ['asesor', 'gerente'].forEach(rol => {
+    const k = rol + '|' + cmpPersona(p, rol), o = m.get(k) || { rol, persona: cmpPersona(p, rol), n: 0, f: 0 };
+    o.n++; if (cmpFalta(p).length) o.f++; m.set(k, o);
+  }));
+  return [...m.values()].sort((a, b) => a.rol.localeCompare(b.rol) || /^Sin /.test(a.persona) - /^Sin /.test(b.persona) || a.persona.localeCompare(b.persona, 'es'));
+}
+function cmpPintar() {
+  const ov = document.getElementById('cmp-ov'), esc = escapeHtml;
+  const base = cmpBase().filter(p => {
+    const f = CMP.filtro; if (!f) return true;
+    if (f.gerente) return cnGer(p) === f.gerente;
+    return cmpPersona(p, f.rol) === f.persona;
+  });
+  const completas = base.filter(p => !cmpFalta(p).length).length;
+  const pc = base.length ? Math.round(completas / base.length * 100) : 100;
+  const ops = cmpOpciones(), fKey = CMP.filtro ? (CMP.filtro.gerente ? 'g|' + CMP.filtro.gerente : CMP.filtro.rol + '|' + CMP.filtro.persona) : '';
+  const p = CMP.id ? state.projects.find(x => x.id === CMP.id) : null;
+  ov.innerHTML = `<div class="cmp">
+    <header class="cmp-h">
+      <div><h2>Completar obras</h2><p>Solo lo que le falta a cada obra según su etapa. <b>Enter</b> guarda y pasa a la siguiente · <b>Esc</b> cierra.</p></div>
+      <div class="cmp-quien"><label>De quién</label><select id="cmp-quien"><option value="">Todas las obras de ${esc(cnNomDir())}</option>
+        ${CMP.filtro && CMP.filtro.gerente ? `<option value="g|${esc(CMP.filtro.gerente)}" selected>Gerente · ${esc(CMP.filtro.gerente)}</option>` : ''}
+        ${['asesor', 'gerente'].map(rol => `<optgroup label="${rol === 'asesor' ? (cnEsCN() ? 'Asesores comerciales' : 'Asesores') : (cnEsCN() ? 'Gerentes comerciales' : 'Gerentes')}">${ops.filter(o => o.rol === rol).map(o => `<option value="${rol}|${esc(o.persona)}" ${fKey === rol + '|' + o.persona ? 'selected' : ''}>${esc(o.persona)} · ${o.f ? o.f + ' por completar' : 'al día'}</option>`).join('')}</optgroup>`).join('')}
+      </select></div>
+      <div class="cmp-prog"><div class="cmp-prog-t"><span><b>${completas}</b> de ${base.length} obras completas</span><em>${pc}%</em></div><div class="cmp-bar"><i style="width:${pc}%"></i></div></div>
+      <button type="button" class="cmp-x" data-cmp="cerrar" title="Cerrar (Esc)">×</button>
+    </header>
+    <div class="cmp-cuerpo">
+      <aside class="cmp-lista">
+        <div class="cmp-lista-h"><span>${CMP.cola.length} ${CMP.soloFalta ? 'por completar' : 'obras'}</span>
+          <label><input type="checkbox" id="cmp-solo" ${CMP.soloFalta ? 'checked' : ''}> Solo con faltantes</label></div>
+        <div class="cmp-items">${CMP.cola.map(id => { const o = state.projects.find(x => x.id === id); if (!o) return ''; const f = cmpFalta(o);
+          return `<button type="button" class="cmp-it ${id === CMP.id ? 'on' : ''}" data-cmp-id="${esc(id)}"><span class="cmp-dot" style="--c:${cmpColEst(o.estatus)}"></span>
+            <span class="cmp-it-t"><b>${esc(o.proyecto || '—')}</b><small>${esc(statusShortName(o.estatus))} · ${esc(o.cliente || 'sin cliente')}</small></span>
+            ${f.length ? `<em>${f.length}</em>` : '<em class="ok">✓</em>'}</button>`; }).join('') || '<p class="cmp-vacio">Nada pendiente aquí 🎉</p>'}</div>
+      </aside>
+      <section class="cmp-ed">${p ? cmpEditor(p) : `<div class="cmp-fin"><b>Todo al día</b><p>${base.length ? 'Las obras de esta selección ya tienen lo que su etapa pide.' : 'No hay obras en esta selección.'}</p></div>`}</section>
+    </div>
+  </div>`;
+  cmpLigar(ov, p);
+}
+const cmpColEst = e => ({ '01': '#8a8fb0', '02': '#e0565b', '03': '#f2a13a', '04': '#2a9d5c', '05': '#1f7a47', '06': '#6c7a89', '07': '#b0b3c6', '08': '#b0b3c6' }[String(e || '').slice(0, 2)] || '#8a8fb0');
+// --------------------------------------------------------------------------
+function cmpEditor(p) {
+  const esc = escapeHtml, falta = cmpFalta(p), campos = cmpCampos(p);
+  const ver = CMP.verTodo ? campos : falta;
+  const chips = (k, ops, actual, etq) => `<div class="cmp-chips" data-k="${k}">${ops.map(o => { const v = typeof o === 'object' ? o.v : o, t = typeof o === 'object' ? o.t : (etq ? etq(o) : o);
+    return `<button type="button" class="cmp-chip ${String(actual) === String(v) ? 'on' : ''}" data-v="${esc(v)}">${esc(t)}</button>`; }).join('')}</div>`;
+  const bloque = (k, cuerpo, ayuda) => `<div class="cmp-f ${cmpOk(p, k) ? 'ok' : 'falta'}" data-f="${k}"><div class="cmp-f-h"><b>${CMP_ET[k]}</b>${cmpOk(p, k) ? '<span class="cmp-okm">✓</span>' : '<span class="cmp-fm">falta</span>'}${ayuda ? `<small>${ayuda}</small>` : ''}</div>${cuerpo}</div>`;
+  const uni = cnUnidad(p.unidad), hoy = new Date();
+  const meses = Array.from({ length: 15 }, (_, i) => { const d = new Date(hoy.getFullYear(), hoy.getMonth() - 2 + i, 1); return { v: `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`, t: `${MES_LARGO[d.getMonth()].slice(0, 3)} ${String(d.getFullYear()).slice(2)}` }; });
+  const html = ver.map(k => {
+    switch (k) {
+      case 'segmento': return bloque(k, chips('segmento', SEGMENTOS.map(s => ({ v: s, t: cnSegNom(s) })), p.segmento) +
+        (p.segmento ? chips('subsegmento', subsegmentosDe(p.segmento), p.subsegmento) : '<p class="cmp-nota">Elige el segmento y aparecen los subsegmentos.</p>'));
+      case 'plaza': return bloque(k, `<input class="cmp-in" data-in="plaza" list="cmp-plazas" value="${esc(p.plaza || '')}" placeholder="Escribe la plaza"><datalist id="cmp-plazas">${Object.keys(CN_PLAZAS).map(x => `<option value="${esc(x)}">`).join('')}</datalist>
+        <span class="cmp-deriv" id="cmp-plaza-d">${p.estado ? esc(p.estado + ' · ' + (p.region || cnRegionDe(p.estado) || '')) : 'Llena estado y región'}</span>`);
+      case 'estado': return bloque(k, `<select class="cmp-in" data-in="estado"><option value="">—</option>${Object.keys(state.catalogs.estados || {}).sort().map(e => `<option ${p.estado === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select>`);
+      case 'modalidad': return bloque(k, chips('modalidad', modalidadesPara(p.direccion, p.modalidad), p.modalidad));
+      case 'volumen': return bloque(k, `${cnEsCN() ? chips('unidad', CN_UNIDADES.map(u => ({ v: u.k, t: u.corto })), p.unidad || 'm3') : ''}
+        <div class="cmp-num"><input class="cmp-in" data-in="volumen" type="number" min="0" step="1" value="${Number(p.concreto_total) ? Math.round(p.concreto_total * 1000) : ''}" placeholder="0"><span>${uni.corto}</span></div>`,
+        'Lo que surte CEMEX en toda la obra');
+      case 'arranque': return bloque(k, chips('fecha_arranque', meses, (p.fecha_arranque || '').slice(0, 7)) + `<input class="cmp-in cmp-mes" data-in="arranque" type="month" value="${esc((p.fecha_arranque || '').slice(0, 7))}" title="Otro mes">`, 'Mes en que empieza a salir concreto');
+      case 'duracion': return bloque(k, chips('duracion_meses', [1, 3, 6, 9, 12, 18, 24, 36].map(n => ({ v: n, t: n + (n === 1 ? ' mes' : ' m') })), p.duracion_meses) +
+        `<div class="cmp-num"><input class="cmp-in" data-in="duracion" type="number" min="1" max="120" value="${esc(p.duracion_meses || '')}"><span>meses</span></div>`);
+      case 'competencia': return bloque(k, cmpCompsHtml(p), 'Quién más cotiza: concretera, el cemento que usa y su %');
+      case 'voltotal': return bloque(k, `<div class="cmp-num"><input class="cmp-in" data-in="voltotal" type="number" min="0" step="1" value="${Number(p.volumen_total) ? Math.round(p.volumen_total * 1000) : ''}"><span>${uni.corto}</span></div>`, 'Todo el concreto de la obra, de CEMEX y de la competencia');
+      case 'ganador': return bloque(k, chips('ganador', COMPETIDORES_SUGERIDOS.filter(c => !['Otros', 'Prefabricador'].includes(c)), p.ganador) + `<input class="cmp-in" data-in="ganador" list="lista-competidores-cmp" value="${esc(p.ganador || '')}" placeholder="Otra concretera"><datalist id="lista-competidores-cmp">${competidoresConocidos().map(c => `<option value="${esc(c)}">`).join('')}</datalist>`);
+      case 'motivo': return bloque(k, chips('motivo_perdida', MOTIVOS_PERDIDA, p.motivo_perdida));
+    }
+    return '';
+  }).join('');
+  const resp = esCN(p) ? [gerenteComercialDe(p), p.responsable] : [p.gerente, p.asesor];
+  return `<div class="cmp-card">
+    <div class="cmp-card-h">
+      <div><h3>${esc(p.proyecto || '—')}</h3><p>${esc([p.cliente, p.estado, resp.filter(Boolean).map(r => nombreCorto(nombrePersona(r) || r)).join(' · ')].filter(Boolean).join(' · '))}</p></div>
+      <button type="button" class="cmp-link" data-cmp="ficha">Abrir ficha completa</button>
+    </div>
+    <div class="cmp-f cmp-est"><div class="cmp-f-h"><b>Etapa</b><small>Al cambiarla cambian los datos que se piden</small></div>
+      ${chips('estatus', ESTATUS.filter(e => !/^06|^08/.test(e) || p.estatus === e), p.estatus, e => statusShortName(e))}</div>
+    ${html || '<div class="cmp-fin mini"><b>Esta obra ya tiene todo lo de su etapa</b></div>'}
+    <div class="cmp-f"><div class="cmp-f-h"><b>Comentario</b><small>Opcional · queda en la bitácora</small></div><textarea class="cmp-in" data-in="comentario" rows="2" placeholder="¿Qué cambió esta semana?"></textarea></div>
+    <div class="cmp-pie">
+      <button type="button" class="cmp-todo" data-cmp="todo">${CMP.verTodo ? 'Ver solo lo que falta' : `Ver todos los campos de la etapa (${campos.length})`}</button>
+      <span style="flex:1"></span>
+      <button type="button" class="btn btn-ghost" data-cmp="saltar">Saltar</button>
+      <button type="button" class="btn btn-primary" data-cmp="guardar">Guardar y siguiente ⏎</button>
+    </div></div>`;
+}
+function cmpCompsHtml(p) {
+  const esc = escapeHtml, l = competidores(p);
+  const fila = (c, i) => `<div class="cmp-comp" data-i="${i}"><input class="cmp-c-n" list="lista-competidores-cmp2" value="${esc(c.nombre || '')}" placeholder="Concretera">
+    <select class="cmp-c-c"><option value="">Cemento…</option>${MARCAS_CEMENTO.map(m => `<option ${c.cemento === m ? 'selected' : ''}>${m}</option>`).join('')}</select>
+    <div class="cmp-num"><input class="cmp-c-s" type="number" min="0" max="100" step="1" value="${c.share ?? ''}" placeholder="%"><span>%</span></div>
+    <button type="button" class="cmp-c-x" title="Quitar">×</button></div>`;
+  return `<div class="cmp-comps">${(l.length ? l : [{ nombre: '', cemento: '', share: null }]).map(fila).join('')}</div>
+    <datalist id="lista-competidores-cmp2">${[...new Set(COMPETIDORES_SUGERIDOS.concat(competidoresConocidos()))].map(c => `<option value="${esc(c)}">`).join('')}</datalist>
+    <div class="cmp-comp-pie"><button type="button" class="cmp-link" data-cmp="comp-mas">+ Otro competidor</button>
+    <label><input type="checkbox" class="cmp-unico" ${p.proveedor_unico ? 'checked' : ''}> CEMEX es el único proveedor</label></div>`;
+}
+// --------------------------------------------------------------------------
+// Lo editado vive en un borrador hasta que se guarda
+let cmpBorr = {};
+function cmpLigar(ov, p) {
+  cmpBorr = {};
+  ov.querySelector('[data-cmp="cerrar"]').onclick = cmpCerrar;
+  ov.querySelector('#cmp-quien').onchange = e => {
+    const v = e.target.value; if (!v) CMP.filtro = null; else { const [rol, ...n] = v.split('|'); CMP.filtro = rol === 'g' ? { gerente: n.join('|') } : { rol, persona: n.join('|') }; }
+    cmpArmarCola(); CMP.id = CMP.cola[0] || null; cmpPintar();
+  };
+  ov.querySelector('#cmp-solo').onchange = e => { CMP.soloFalta = e.target.checked; cmpArmarCola(); if (!CMP.cola.includes(CMP.id)) CMP.id = CMP.cola[0] || null; cmpPintar(); };
+  ov.querySelectorAll('[data-cmp-id]').forEach(b => b.onclick = () => { CMP.id = b.dataset.cmpId; CMP.verTodo = false; cmpPintar(); });
+  if (!p) return;
+  const ed = ov.querySelector('.cmp-ed');
+  ed.querySelectorAll('.cmp-chips').forEach(g => g.querySelectorAll('.cmp-chip').forEach(b => b.onclick = () => {
+    // Se comportan como opciones únicas: un clic elige (para corregir, se elige otra)
+    const k = g.dataset.k, v = b.dataset.v;
+    g.querySelectorAll('.cmp-chip').forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    const val = k === 'duracion_meses' ? +v : v;
+    cmpBorr[k] = val;
+    if (k === 'fecha_arranque') { const i = ed.querySelector('[data-in="arranque"]'); if (i) i.value = val || ''; }
+    if (k === 'duracion_meses') { const i = ed.querySelector('[data-in="duracion"]'); if (i) i.value = val || ''; }
+    if (k === 'ganador') { const i = ed.querySelector('[data-in="ganador"]'); if (i) i.value = val || ''; }
+    if (k === 'unidad') ed.querySelectorAll('.cmp-num span').forEach(s => { if (s.textContent !== '%' && s.textContent !== 'meses') s.textContent = cnUnidad(val).corto; });
+    // Etapa y segmento cambian lo que se pide: se vuelve a pintar con lo que ya se eligió
+    if (k === 'estatus' || k === 'segmento') { cmpAplicar(p, true); cmpPintar(); const o = document.querySelector('#cmp-ov .cmp-ed'); if (o) o.scrollTop = 0; return; }
+    cmpMarcar(b.closest('.cmp-f'));
+  }));
+  ed.querySelectorAll('.cmp-in').forEach(i => i.addEventListener('input', () => {
+    const k = i.dataset.in;
+    if (k === 'arranque') { cmpBorr.fecha_arranque = i.value || null; ed.querySelectorAll('[data-k="fecha_arranque"] .cmp-chip').forEach(b => b.classList.toggle('on', b.dataset.v === i.value)); }
+    else if (k === 'duracion') { cmpBorr.duracion_meses = i.value ? +i.value : null; ed.querySelectorAll('[data-k="duracion_meses"] .cmp-chip').forEach(b => b.classList.toggle('on', b.dataset.v === i.value)); }
+    else if (k === 'volumen') cmpBorr.concreto_total = i.value === '' ? null : +i.value / 1000;
+    else if (k === 'voltotal') cmpBorr.volumen_total = i.value === '' ? null : +i.value / 1000;
+    else if (k === 'ganador') cmpBorr.ganador = i.value.trim() || null;
+    else if (k === 'estado') cmpBorr.estado = i.value || null;
+    else if (k === 'comentario') cmpBorr._coment = i.value.trim();
+    else if (k === 'plaza') {
+      const pl = cnPlazaDe(i.value); cmpBorr.plaza = pl || i.value.trim() || null;
+      if (pl) { cmpBorr.estado = Object.keys(state.catalogs.estados || {}).find(e => normEq(e) === normEq(CN_PLAZAS[pl])) || CN_PLAZAS[pl]; cmpBorr.region = cnRegionDe(cmpBorr.estado); }
+      const d = ed.querySelector('#cmp-plaza-d'); if (d) d.textContent = pl ? `${cmpBorr.estado} · ${cmpBorr.region || ''}` : 'Escoge una plaza de la lista';
+    }
+    cmpMarcar(i.closest('.cmp-f'));
+  }));
+  // competencia
+  const comps = ed.querySelector('.cmp-comps');
+  if (comps) {
+    const leer = () => { cmpBorr.competidores = [...comps.querySelectorAll('.cmp-comp')].map(r => ({ nombre: r.querySelector('.cmp-c-n').value.trim(), cemento: r.querySelector('.cmp-c-c').value || null,
+      share: r.querySelector('.cmp-c-s').value === '' ? null : +r.querySelector('.cmp-c-s').value })).filter(c => c.nombre || c.share !== null); cmpMarcar(comps.closest('.cmp-f')); };
+    const ligarFila = r => {
+      r.querySelectorAll('input,select').forEach(x => x.addEventListener('input', leer));
+      r.querySelector('.cmp-c-n').addEventListener('change', () => { const c = r.querySelector('.cmp-c-c'), m = cementoDeConcretera(r.querySelector('.cmp-c-n').value); if (!c.value && m) { c.value = m; leer(); } });
+      r.querySelector('.cmp-c-x').onclick = () => { r.remove(); leer(); };
+    };
+    comps.querySelectorAll('.cmp-comp').forEach(ligarFila);
+    ed.querySelector('[data-cmp="comp-mas"]').onclick = () => {
+      if (comps.querySelectorAll('.cmp-comp').length >= MAX_COMPETIDORES) return;
+      const t = document.createElement('div'); t.innerHTML = cmpCompsHtml({ competidores: [] }).match(/<div class="cmp-comp"[\s\S]*?<\/button><\/div>/)[0];
+      const r = t.firstElementChild; comps.appendChild(r); ligarFila(r); r.querySelector('.cmp-c-n').focus();
+    };
+    ed.querySelector('.cmp-unico').onchange = e => { cmpBorr.proveedor_unico = e.target.checked; cmpMarcar(comps.closest('.cmp-f')); };
+  }
+  ed.querySelector('[data-cmp="todo"]').onclick = () => { cmpAplicar(p, true); CMP.verTodo = !CMP.verTodo; cmpPintar(); };
+  ed.querySelector('[data-cmp="saltar"]').onclick = () => cmpSiguiente();
+  ed.querySelector('[data-cmp="guardar"]').onclick = () => cmpGuardar(true);
+  ed.querySelector('[data-cmp="ficha"]').onclick = () => { const id = p.id; cmpGuardar(false); cmpCerrar(); openModal(id); };
+  const prim = ed.querySelector('.cmp-f.falta input:not([type=checkbox]), .cmp-f.falta select');
+  if (prim && prim.type !== 'month') setTimeout(() => prim.focus(), 30);
+}
+// La palomita de cada bloque se actualiza mientras capturas
+function cmpMarcar(f) {
+  if (!f || !f.dataset.f) return;
+  const p = state.projects.find(x => x.id === CMP.id); if (!p) return;
+  const ok = cmpOk({ ...p, ...cmpBorr }, f.dataset.f);
+  f.classList.toggle('ok', ok); f.classList.toggle('falta', !ok);
+  const m = f.querySelector('.cmp-okm, .cmp-fm'); if (m) { m.className = ok ? 'cmp-okm' : 'cmp-fm'; m.textContent = ok ? '✓' : 'falta'; }
+}
+// Pasa el borrador a la obra (sin guardar todavía en GitHub)
+function cmpAplicar(p, parcial) {
+  const b = cmpBorr, cambios = [];
+  const pon = (k, v, et) => { if (v === undefined) return; if (JSON.stringify(p[k] ?? null) === JSON.stringify(v ?? null)) return; p[k] = v; cambios.push(et); };
+  if (b.estatus !== undefined && b.estatus && b.estatus !== p.estatus) {
+    (p.bitacora = p.bitacora || []).push({ ts: new Date().toISOString(), tipo: 'estatus', de: p.estatus, a: b.estatus });
+    (p.history = p.history || []).push({ ts: new Date().toISOString().slice(0, 10), text: `${statusShortName(p.estatus)} → ${statusShortName(b.estatus)}`, author: yo() });
+    p.estatus = b.estatus; cambios.push('etapa');
+  }
+  if (b.segmento !== undefined && b.segmento !== p.segmento) { p.segmento = b.segmento; p.subsegmento = null; cambios.push('segmento'); }
+  pon('subsegmento', b.subsegmento, 'subsegmento'); pon('plaza', b.plaza, 'plaza'); pon('estado', b.estado, 'estado'); pon('region', b.region, 'región');
+  pon('modalidad', b.modalidad, 'modalidad'); pon('unidad', b.unidad, 'unidad'); pon('concreto_total', b.concreto_total, 'volumen');
+  pon('fecha_arranque', b.fecha_arranque, 'arranque'); pon('duracion_meses', b.duracion_meses, 'duración'); pon('volumen_total', b.volumen_total, 'volumen total');
+  pon('competidores', b.competidores, 'competencia'); pon('proveedor_unico', b.proveedor_unico, 'único proveedor'); pon('ganador', b.ganador, 'ganador'); pon('motivo_perdida', b.motivo_perdida, 'motivo');
+  if (b._coment && !parcial) { (p.history = p.history || []).push({ ts: new Date().toISOString().slice(0, 10), text: b._coment, author: yo() }); cambios.push('comentario'); }
+  if (cambios.length) {
+    p.fecha_update = new Date().toISOString().slice(0, 10);
+    // Lo que mueve el pronóstico cuenta como actualización del mensualizado
+    if (cambios.some(c => ['volumen', 'arranque', 'duración', 'etapa'].includes(c))) { const m = mensualizado(); m.captura_log = m.captura_log || {}; m.captura_log[p.id] = { fecha: p.fecha_update, por: yo() }; }
+    if (!parcial) (p.history = p.history || []).push({ ts: p.fecha_update, text: 'Completó: ' + cambios.filter(c => !['comentario', 'etapa'].includes(c)).join(', '), author: yo() });
+    CMP.pend = true;
+  }
+  cmpBorr = parcial ? {} : {};
+  return cambios;
+}
+function cmpGuardar(avanza) {
+  const p = state.projects.find(x => x.id === CMP.id); if (!p) return;
+  const c = cmpAplicar(p, false);
+  if (c.length) {
+    CMP.hechos++;
+    clearTimeout(CMP.t); CMP.t = setTimeout(() => { CMP.pend = false; saveState(`Completó ${CMP.hechos} obra${CMP.hechos === 1 ? '' : 's'} desde Completar`); }, 4000);
+    toast(cmpFalta(p).length ? `Guardado · a ${p.proyecto} le falta ${cmpFalta(p).map(k => CMP_ET[k].toLowerCase()).join(', ')}` : `${p.proyecto} quedó completa`);
+  }
+  if (avanza) cmpSiguiente();
+}
+function cmpSiguiente() {
+  const i = CMP.cola.indexOf(CMP.id);
+  const resto = CMP.cola.slice(i + 1).concat(CMP.cola.slice(0, Math.max(0, i)));
+  cmpArmarCola();
+  CMP.id = resto.find(id => CMP.cola.includes(id) && id !== CMP.id) || (CMP.cola.includes(CMP.id) && !CMP.soloFalta ? CMP.cola[(CMP.cola.indexOf(CMP.id) + 1) % CMP.cola.length] : CMP.cola.find(id => id !== CMP.id)) || null;
+  CMP.verTodo = false; cmpPintar();
+  const it = document.querySelector('#cmp-ov .cmp-it.on'); if (it) it.scrollIntoView({ block: 'nearest' });
+}
+// Entradas a Completar: botón en Captura y en el encabezado, clic en cada persona de Captura
+(function () {
+  if (typeof renderCapturaTab !== 'function') return;
+  const orig = renderCapturaTab;
+  renderCapturaTab = function () {
+    orig.apply(this, arguments);
+    const root = document.querySelector('#cap2-cont .cap2'); if (!root) return;
+    const acc = root.querySelector('.c2-acciones');
+    if (acc && !acc.querySelector('.c2-completar')) {
+      const n = cmpBase().filter(p => cmpFalta(p).length).length;
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'c2-completar'; b.innerHTML = `Completar obras <i>${n}</i>`; b.onclick = () => abrirCompletar();
+      acc.prepend(b);
+    }
+    root.querySelectorAll('.c2-rank tr[data-grupo]').forEach(tr => {
+      const rol = tr.closest('.c2-rank').dataset.rank; if (rol === 'jefatura' && cnEsCN()) return;
+      tr.classList.add('c2-click'); tr.title = 'Clic: completar sus obras';
+      tr.onclick = () => abrirCompletar({ rol, persona: tr.dataset.grupo });
+    });
+  };
+})();
+
+// Botón en el encabezado con lo que falta (los dos pipelines)
+(function () {
+  const acc = document.querySelector('.header-actions'); if (!acc) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'btn cmp-hbtn'; b.id = 'cmp-hbtn'; b.title = 'Completar lo que les falta a las obras';
+  b.innerHTML = '✎ Completar <i></i>'; b.onclick = () => abrirCompletar();
+  const ultimo = acc.querySelector('.btn-primary'); (ultimo ? ultimo.parentElement : acc).insertBefore(b, ultimo || null);
+  const pinta = () => { try { const n = cmpBase().filter(p => cmpFalta(p).length).length; b.querySelector('i').textContent = n || ''; b.classList.toggle('cero', !n); } catch (e) { /* sin acción */ } };
+  setInterval(pinta, 5000); setTimeout(pinta, 1500);
+})();
+
+// ==========================================================================
+// RESULTADOS · lo vendido según la BO (lo que presenta Cuentas Nacionales cada mes)
+// Volumen y precio contra el mes anterior y el año anterior, segmentos, holdings con
+// la causa de su variación, principales obras, precio por plaza y participación.
+// ==========================================================================
+const RS = { mes: null, hold: 'var', todos: false };
+const rsSegNorm = t => { const n = normEq(t || ''); if (!n) return null; if (/infra/.test(n)) return 'Infraestructura'; if (/indus/.test(n)) return 'Industrial'; if (/vivi/.test(n)) return 'Vivienda'; if (/comer|edif/.test(n)) return 'Comercial'; return null; };
+function rsDatos() {
+  if (!BO || !BO.porFrente || !BO.porFrente.size) return null;
+  // frente → obra del pipeline (para el segmento y el gerente cuando la BO no los trae)
+  const obraDe = new Map(); state.projects.forEach(p => (p.bo_frentes || []).forEach(fr => obraDe.set(String(fr), p)));
+  const f = state.filters, reg = f.regionSel || [], segSel = (f.segmentoSel || []).map(s => cnSegNom(s)), q = normEq(f.search || '');
+  const frentes = [];
+  BO.porFrente.forEach((meses, fr) => {
+    const inf = BO.info.get(fr) || {}, p = obraDe.get(fr);
+    const seg = rsSegNorm(inf.segmento) || (p ? cnSegNom(p.segmento) : null) || 'Sin segmento';
+    const ger = inf.gerencia ? nombreCorto(inf.gerencia) : (p ? cnGer(p) : '');
+    const hold = (() => { const c = typeof resolverCliente === 'function' ? resolverCliente(inf.holding) : null; return (c && c.c) || String(inf.holding || '').trim() || 'Sin holding'; })();
+    const o = { fr, obra: inf.obra || fr, hold, plaza: inf.plaza || 'Sin plaza', region: inf.region || (p && p.region) || 'Sin región', seg, ger, p, meses };
+    if (CN.ger && ger !== CN.ger) return;
+    if (reg.length && !reg.includes(o.region)) return;
+    if (segSel.length && !segSel.includes(seg)) return;
+    if (q && !normEq([o.obra, o.hold, o.plaza, ger].join(' ')).includes(q)) return;
+    frentes.push(o);
+  });
+  return frentes;
+}
+function cnResultados(body) {
+  const esc = escapeHtml, F = rsDatos();
+  if (!F) { body.innerHTML = `<div class="rs-vacio"><b>Resultados se llena con la BO</b><p>Cuando la BO quede conectada al pipeline (⋯ → Cargar BO), aquí aparece lo vendido cada mes: volumen y precio contra el mes y el año anterior, segmentos, holdings con la causa de su variación, principales obras y precio por plaza.</p></div>`; return; }
+  const ult = BO.corteMes, meses = []; for (let ym = ult, i = 0; i < 14 && ym >= BO.primerMes; i++, ym = mesSuma(ym, -1)) meses.push(ym);
+  const M = RS.mes && meses.includes(RS.mes) ? RS.mes : ult, [Y, MM] = M.split('-').map(Number), MA = mesSuma(M, -1), AA = `${Y - 1}-${cnPad(MM)}`;
+  const g = (o, ym) => o.meses.get(ym) || { vol: 0, venta: 0 };
+  const sum = (L, ym, k = 'vol') => L.reduce((a, o) => a + (g(o, ym)[k] || 0), 0);
+  const acum = (L, y, hasta, k = 'vol') => { let t = 0; for (let m = 1; m <= hasta; m++) t += sum(L, `${y}-${cnPad(m)}`, k); return t; };
+  const vM = sum(F, M), vMA = sum(F, MA), vAA = sum(F, AA), aY = acum(F, Y, MM), aAA = acum(F, Y - 1, MM);
+  const pp = (v, s) => v ? s / v : null;
+  const ppM = pp(vM, sum(F, M, 'venta')), ppAA = pp(vAA, sum(F, AA, 'venta')), ppAc = pp(aY, acum(F, Y, MM, 'venta')), ppAcAA = pp(aAA, acum(F, Y - 1, MM, 'venta'));
+  const activos = F.filter(o => g(o, M).vol > 0), nuevos = activos.filter(o => !(g(o, MA).vol > 0) && !(g(o, mesSuma(M, -2)).vol > 0));
+  const top = activos.slice().sort((a, b) => g(b, M).vol - g(a, M).vol), top10 = top.slice(0, 10), conc = vM ? top10.reduce((a, o) => a + g(o, M).vol, 0) / vM : 0;
+  const nomM = ym => `${MES_LARGO[+ym.slice(5) - 1]} ${ym.slice(0, 4)}`, corto = ym => `${MES_LARGO[+ym.slice(5) - 1].slice(0, 3)} ${ym.slice(2, 4)}`;
+  const pill = (a, b) => { const v = cnPct(a, b); return v == null ? '<span class="rs-d">—</span>' : `<span class="rs-d ${v > 0 ? 'up' : v < 0 ? 'dn' : ''}">${v > 0 ? '▲' : v < 0 ? '▼' : ''} ${Math.abs(v)}%</span>`; };
+  const k = v => cnK(v / 1000), $ = v => v == null ? '—' : '$' + Math.round(v).toLocaleString('es-MX');
+  const kpi = (t, v, u, sub) => `<div class="rs-kpi"><span>${t}</span><b>${v}<small>${u || ''}</small></b><p>${sub}</p></div>`;
+
+  // --- holdings: mes contra mes anterior, con la obra que explica la diferencia
+  const H = new Map(); F.forEach(o => { const h = H.get(o.hold) || { h: o.hold, L: [] }; h.L.push(o); H.set(o.hold, h); });
+  const hold = [...H.values()].map(h => {
+    const m = sum(h.L, M), ma = sum(h.L, MA), ac = acum(h.L, Y, MM), acA = acum(h.L, Y - 1, MM);
+    const deltas = h.L.map(o => ({ o, d: g(o, M).vol - g(o, MA).vol })).filter(x => Math.abs(x.d) >= 50).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const misma = deltas.filter(x => Math.sign(x.d) === Math.sign(m - ma)).slice(0, 2);
+    return { h: h.h, m, ma, d: m - ma, ac, acA, causa: misma, n: h.L.filter(o => g(o, M).vol > 0).length };
+  }).filter(x => x.m || x.ma || x.ac);
+  const holdOrd = RS.hold === 'vol' ? hold.slice().sort((a, b) => b.m - a.m) : hold.slice().sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+  const causaTxt = x => x.causa.length ? x.causa.map(c => `<span class="rs-c ${c.d > 0 ? 'up' : 'dn'}">${c.d > 0 ? '+' : '−'}${k(Math.abs(c.d))}k ${esc(c.o.obra)}<i>${esc(c.o.plaza)}</i></span>`).join('') : '<span class="rs-c0">Sin cambios relevantes por obra</span>';
+
+  // --- precio por plaza: P.P. del año contra el año anterior
+  const P = new Map(); F.forEach(o => { const x = P.get(o.plaza) || { pl: o.plaza, L: [] }; x.L.push(o); P.set(o.plaza, x); });
+  const plazas = [...P.values()].map(x => { const v = acum(x.L, Y, MM), s = acum(x.L, Y, MM, 'venta'), vA = acum(x.L, Y - 1, MM), sA = acum(x.L, Y - 1, MM, 'venta');
+    return { pl: x.pl, v, pp: pp(v, s), ppA: pp(vA, sA), part: aY ? v / aY : 0 }; }).filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  // la barra arranca en 80% del precio más bajo: así se ven las diferencias entre plazas
+  const ppMax = Math.max(...plazas.map(x => Math.max(x.pp || 0, x.ppA || 0)), 1), ppMin = Math.min(...plazas.map(x => Math.min(x.pp || ppMax, x.ppA || ppMax))) * 0.8;
+  const ppW = v => v ? Math.max(2, (v - ppMin) / (ppMax - ppMin) * 100) : 0;
+  // --- región: participación del volumen acumulado
+  const R = new Map(); F.forEach(o => { const x = R.get(o.region) || { r: o.region, v: 0, pl: new Map() }; const v = acum([o], Y, MM); x.v += v; x.pl.set(o.plaza, (x.pl.get(o.plaza) || 0) + v); R.set(o.region, x); });
+  const regiones = [...R.values()].filter(x => x.v > 0).sort((a, b) => b.v - a.v);
+  const colR = ['#1414B8', '#3d5afe', '#7b8cff', '#b3bcff', '#d6dbff'];
+  // --- segmentos
+  const SEG = ['Infraestructura', 'Industrial', 'Comercial', 'Vivienda', 'Sin segmento'];
+  const segs = SEG.map(sg => { const L = F.filter(o => o.seg === sg); return { sg, a: acum(L, Y, MM), aa: acum(L, Y - 1, MM), m: sum(L, M), pp: pp(acum(L, Y, MM), acum(L, Y, MM, 'venta')) }; }).filter(x => x.a || x.aa);
+
+  body.innerHTML = `<div class="rs">
+    <div class="rs-h"><div><h3>Resultados de ${esc(nomM(M))}</h3><p>Lo vendido según la BO (corte ${esc(BO.corte || '')}) · ${F.length} frentes${CN.ger ? ' · ' + esc(CN.ger) : ''}. Los filtros de región, segmento, búsqueda y gerente también aplican.</p></div>
+      <div class="rs-mes">${meses.slice(0, 6).reverse().map(ym => `<button type="button" class="${ym === M ? 'on' : ''}" data-rs-mes="${ym}">${corto(ym)}</button>`).join('')}</div></div>
+    <div class="rs-kpis">
+      ${kpi('Volumen del mes', k(vM), 'k m³', `${pill(vM, vMA)} vs ${corto(MA)} · ${pill(vM, vAA)} vs ${corto(AA)}`)}
+      ${kpi(`Acumulado ene–${MES_LARGO[MM - 1].slice(0, 3).toLowerCase()}`, k(aY), 'k m³', `${pill(aY, aAA)} vs ${Y - 1} (${k(aAA)}k)`)}
+      ${kpi('Precio promedio', $(ppM), '/m³', `${pill(ppM, ppAA)} vs ${corto(AA)} · acumulado ${$(ppAc)} ${pill(ppAc, ppAcAA)}`)}
+      ${kpi('Obras con consumo', activos.length, '', `${nuevos.length} arrancaron este mes`)}
+      ${kpi('Top 10 obras', Math.round(conc * 100) + '%', '', 'del volumen del mes')}
+    </div>
+    <div class="rs-g2">
+      <div class="rs-card"><div class="rs-ch"><b>Volumen mensual y precio</b><small>k m³ · ${Y} contra ${Y - 1} · precio promedio $/m³</small></div><div class="rs-cv"><canvas id="rs-c1"></canvas></div></div>
+      <div class="rs-card"><div class="rs-ch"><b>Por segmento</b><small>Acumulado ene–${MES_LARGO[MM - 1].slice(0, 3).toLowerCase()} · k m³</small></div>
+        <div class="rs-segs">${segs.map(x => { const mx = Math.max(...segs.map(s => Math.max(s.a, s.aa)), 1); return `<div class="rs-seg"><div class="rs-seg-t"><b>${esc(x.sg)}</b><span>${pill(x.a, x.aa)}</span></div>
+          <div class="rs-seg-b"><i class="aa" style="width:${x.aa / mx * 100}%"></i><em>${k(x.aa)}</em></div><div class="rs-seg-b"><i style="width:${x.a / mx * 100}%"></i><em><b>${k(x.a)}</b></em></div>
+          <small>${aY ? Math.round(x.a / aY * 100) : 0}% del volumen · ${$(x.pp)}/m³</small></div>`; }).join('')}
+          <p class="rs-ley"><i class="aa"></i>${Y - 1} <i></i>${Y}</p></div></div>
+    </div>
+    <div class="rs-card"><div class="rs-ch"><b>Holdings · qué cambió contra ${esc(nomM(MA).toLowerCase())}</b><small>k m³ · la causa son las obras que más movieron al holding</small>
+      <div class="men-seg rs-ord"><button type="button" class="${RS.hold !== 'vol' ? 'on' : ''}" data-rs-hold="var">Más variación</button><button type="button" class="${RS.hold === 'vol' ? 'on' : ''}" data-rs-hold="vol">Más volumen</button></div></div>
+      <div class="rs-tw"><table class="rs-t"><thead><tr><th>Holding</th><th class="n">${corto(MA)}</th><th class="n">${corto(M)}</th><th class="n">Diferencia</th><th>Causa</th><th class="n">Acum ${Y}</th><th class="n">vs ${Y - 1}</th></tr></thead><tbody>
+        ${holdOrd.slice(0, RS.todos ? 999 : 8).map(x => `<tr><td><b>${esc(x.h)}</b><small>${x.n} obra${x.n === 1 ? '' : 's'} con consumo</small></td><td class="n">${k(x.ma)}</td><td class="n"><b>${k(x.m)}</b></td>
+          <td class="n"><span class="rs-dd ${x.d > 0 ? 'up' : x.d < 0 ? 'dn' : ''}">${x.d > 0 ? '+' : x.d < 0 ? '−' : ''}${k(Math.abs(x.d))}</span></td><td><div class="rs-causa">${causaTxt(x)}</div></td><td class="n">${k(x.ac)}</td><td class="n">${pill(x.ac, x.acA)}</td></tr>`).join('')}
+      </tbody></table>${holdOrd.length > 8 ? `<button type="button" class="rs-mas" data-rs-todos>${RS.todos ? 'Ver menos' : `Ver los ${holdOrd.length} holdings`}</button>` : ''}</div></div>
+    <div class="rs-g2">
+      <div class="rs-card"><div class="rs-ch"><b>Principales obras de ${esc(MES_LARGO[MM - 1].toLowerCase())}</b><small>Las 10 obras hacen el <b>${Math.round(conc * 100)}%</b> del volumen del mes</small></div>
+        <div class="rs-conc"><i style="width:${conc * 100}%"></i></div>
+        <table class="rs-t"><thead><tr><th>Obra</th><th>Plaza</th><th class="n">Mes</th><th class="n">Acum</th><th class="n">$/m³</th></tr></thead><tbody>
+        ${top10.map(o => { const x = g(o, M); return `<tr ${o.p ? `data-id="${esc(o.p.id)}"` : ''}><td><b>${esc(o.obra)}</b><small>${esc(o.hold)} · ${esc(o.seg)}</small></td><td>${esc(o.plaza)}</td><td class="n"><b>${k(x.vol)}</b></td><td class="n">${k(acum([o], Y, MM))}</td><td class="n">${$(pp(x.vol, x.venta))}</td></tr>`; }).join('')}
+        </tbody></table></div>
+      <div class="rs-card"><div class="rs-ch"><b>Precio por plaza</b><small>$/m³ acumulado ${Y} contra ${Y - 1} · ordenadas por volumen</small></div>
+        <div class="rs-pls">${plazas.slice(0, 12).map(x => `<div class="rs-pl"><span class="rs-pl-n">${esc(x.pl)}<small>${Math.round(x.part * 100)}% del vol.</small></span>
+          <span class="rs-pl-b"><i class="aa" style="width:${ppW(x.ppA)}%"></i><i style="width:${ppW(x.pp)}%"></i></span><b>${$(x.pp)}</b>${pill(x.pp, x.ppA)}</div>`).join('')}</div>
+        <p class="rs-ley"><i class="aa"></i>${Y - 1} <i></i>${Y}</p></div>
+    </div>
+    <div class="rs-card"><div class="rs-ch"><b>Participación por región y plaza</b><small>Del volumen acumulado ${Y}</small></div>
+      <div class="rs-regs">${regiones.map(r => `<div class="rs-reg"><div class="rs-reg-t"><b>${esc(r.r)}</b><span>${aY ? Math.round(r.v / aY * 100) : 0}% · ${k(r.v)}k m³</span></div>
+        <div class="rs-reg-b">${[...r.pl.entries()].sort((a, b) => b[1] - a[1]).map(([pl, v], i) => `<i style="flex:${v};background:${colR[Math.min(i, 4)]}" title="${esc(pl)} · ${k(v)}k m³ · ${Math.round(v / r.v * 100)}% de la región"><span>${v / r.v > .12 ? esc(pl) : ''}</span></i>`).join('')}</div></div>`).join('')}</div></div>
+  </div>`;
+  body.querySelectorAll('[data-rs-mes]').forEach(b => b.onclick = () => { RS.mes = b.dataset.rsMes; renderCN(); });
+  const bt = body.querySelector('[data-rs-todos]'); if (bt) bt.onclick = () => { RS.todos = !RS.todos; renderCN(); };
+  body.querySelectorAll('[data-rs-hold]').forEach(b => b.onclick = () => { RS.hold = b.dataset.rsHold; renderCN(); });
+  body.querySelectorAll('tr[data-id]').forEach(tr => tr.ondblclick = () => openModal(tr.dataset.id));
+  // gráfica: volumen por mes del año contra el anterior, con el precio
+  const cv = document.getElementById('rs-c1');
+  if (cv && typeof Chart !== 'undefined') {
+    const lab = MES_LARGO.map(m => m.slice(0, 3));
+    const vy = lab.map((_, i) => { const ym = `${Y}-${cnPad(i + 1)}`; return ym <= ult ? sum(F, ym) / 1000 : null; });
+    const va = lab.map((_, i) => sum(F, `${Y - 1}-${cnPad(i + 1)}`) / 1000 || null);
+    const pr = lab.map((_, i) => { const ym = `${Y}-${cnPad(i + 1)}`; const v = sum(F, ym); return ym <= ult && v ? sum(F, ym, 'venta') / v : null; });
+    CN.charts.push(new Chart(cv, { data: { labels: lab, datasets: [
+      { type: 'bar', label: String(Y - 1), data: va, backgroundColor: '#d6dbf5', borderRadius: 3, order: 3 },
+      { type: 'bar', label: String(Y), data: vy, backgroundColor: lab.map((_, i) => i === MM - 1 ? '#1414B8' : '#5c6bff'), borderRadius: 3, order: 2 },
+      { type: 'line', label: 'Precio $/m³', data: pr, yAxisID: 'y2', borderColor: '#e0565b', backgroundColor: '#e0565b', pointRadius: 2.5, tension: .3, order: 1 }] },
+      options: { maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { family: 'Outfit', size: 11 } } },
+        tooltip: { callbacks: { label: c => c.dataset.yAxisID === 'y2' ? ` Precio $${Math.round(c.raw).toLocaleString('es-MX')}/m³` : ` ${c.dataset.label}: ${cnK(c.raw)}k m³` } } },
+        scales: { x: { grid: { display: false }, ticks: { font: { family: 'Outfit', size: 11 } } }, y: { beginAtZero: true, grid: { color: '#eef0f8' }, ticks: { font: { family: 'Outfit', size: 10 } } },
+          y2: { position: 'right', grid: { display: false }, suggestedMin: Math.min(...pr.filter(Boolean)) * 0.85, suggestedMax: Math.max(...pr.filter(Boolean)) * 1.05, ticks: { font: { family: 'Outfit', size: 10 }, callback: v => '$' + Math.round(v).toLocaleString('es-MX') } } } } }));
+  }
+}
+
+// ==========================================================================
+// PRESENTACIÓN AL VP · mensajes clave con su número, el puente del BE,
+// ganadas contra perdidas y las obras destacadas. No repite tablas de otras pestañas.
+// ==========================================================================
+const VP = { charts: [] };
+renderVP = async function () {
+  const cont = document.getElementById('vp2'); if (!cont) return;
+  VP.charts.forEach(c => { try { c.destroy(); } catch (e) { /* sin acción */ } }); VP.charts = [];
+  if (!BO && boEstado === 'sin cargar') { cont.innerHTML = '<div class="men-vacio">Preparando…</div>'; await cargarBO(); }
+  if (!FOTOS && userAuth && !fotosCargando) { cargarFotos().then(() => { if (document.getElementById('view-vp').classList.contains('active')) renderVP(); }); }
+  const esc = escapeHtml, y = new Date().getFullYear(), gerAntes = CN.ger; CN.ger = '';
+  let R; try { R = cnCalc(y); } finally { CN.ger = gerAntes; }
+  const k = v => cnK(v / 1000), pct = (a, b) => { const v = cnPct(a, b); return v == null ? null : v; };
+  const sg = v => v == null ? '' : (v > 0 ? '+' : '') + v + '%';
+  const set = state.projects.filter(p => cnDelSet(p));
+  // --- puente del BE: foto de inicio de año contra hoy
+  // "hoy" sale del mismo cálculo que el BE del Resumen, así el puente cierra exacto con el número de arriba
+  const fIni = cnFotoIni(y), sI = cnSumaFoto(fIni, y), sH = new Map();
+  R.filas.forEach(f => { if (CN_BE.includes(f.et) && f.tot > 0.5) sH.set(f.id, { id: f.id, n: f.n, v: f.tot }); });
+  const pu = { nuevas: [], suben: [], bajan: [], salen: [] };
+  new Set([...sI.keys(), ...sH.keys()]).forEach(id => {
+    const a = (sI.get(id) || {}).v || 0, b = (sH.get(id) || {}).v || 0, d = b - a, p = cnP(id); if (Math.abs(d) < 1) return;
+    const o = { id, n: (p && p.proyecto) || (sH.get(id) || sI.get(id)).n, d, h: p ? cnHold(p) : '' };
+    if (!sI.has(id)) pu.nuevas.push(o); else if (!sH.has(id)) pu.salen.push(o); else (d > 0 ? pu.suben : pu.bajan).push(o);
+  });
+  const tot = l => l.reduce((a, o) => a + o.d, 0), beIni = [...sI.values()].reduce((a, o) => a + o.v, 0);
+  // --- ganadas y perdidas: cambios de etapa de los últimos 6 meses
+  const hoy = new Date(), mesesGP = Array.from({ length: 6 }, (_, i) => { const d = new Date(hoy.getFullYear(), hoy.getMonth() - 5 + i, 1); return `${d.getFullYear()}-${cnPad(d.getMonth() + 1)}`; });
+  const gp = mesesGP.map(() => ({ g: 0, p: 0, ng: 0, np: 0 })), hace90 = new Date(Date.now() - 90 * 864e5).toISOString().slice(0, 10), u90 = { g: [], p: [] };
+  set.forEach(p => (p.bitacora || []).filter(e => e.tipo === 'estatus').forEach(e => {
+    const ym = String(e.ts || '').slice(0, 7), i = mesesGP.indexOf(ym), gana = /^0[45]/.test(e.a || '') && !/^0[456]/.test(e.de || ''), pierde = /^07/.test(e.a || '');
+    const v = volCemex(p) || 0;
+    if (i >= 0 && gana) { gp[i].g += v; gp[i].ng++; } if (i >= 0 && pierde) { gp[i].p += v; gp[i].np++; }
+    if (String(e.ts || '') >= hace90) { if (gana) u90.g.push(p); if (pierde) u90.p.push(p); }
+  }));
+  const mot = {}; u90.p.forEach(p => { if (p.motivo_perdida) mot[p.motivo_perdida] = (mot[p.motivo_perdida] || 0) + 1; });
+  const motTop = Object.entries(mot).sort((a, b) => b[1] - a[1])[0];
+  const vG = u90.g.reduce((a, p) => a + (volCemex(p) || 0), 0), vP = u90.p.reduce((a, p) => a + (volCemex(p) || 0), 0);
+  const tasa = (vG + vP) ? Math.round(vG / (vG + vP) * 100) : null;
+  // --- por cerrar
+  const xc = set.filter(p => /^0[23]/.test(p.estatus || '')), vXc = xc.reduce((a, p) => a + (volCemex(p) || 0), 0);
+  const pronto = xc.filter(p => p.fecha_arranque && p.fecha_arranque.slice(0, 7) <= mesSuma(hoy.toISOString().slice(0, 7), 3)).sort((a, b) => (volCemex(b) || 0) - (volCemex(a) || 0));
+  // --- PDM (mercado mapeado) y por marca de cemento
+  const conT = set.filter(p => Number(p.volumen_total) > 0 && !/^0[78]/.test(p.estatus || '')), merc = conT.reduce((a, p) => a + Number(p.volumen_total), 0);
+  const cx = conT.reduce((a, p) => a + (volCemex(p) || 0), 0);
+  const cemCx = conT.reduce((a, p) => a + (volCemex(p) || 0) + competidores(p).filter(c => c.cemento === 'CEMEX').reduce((s, c) => s + (Number(c.share) || 0) / 100 * Number(p.volumen_total), 0), 0);
+  const conCem = conT.filter(p => competidores(p).some(c => c.cemento)).length;
+  // --- BO
+  let bo = null; const F = rsDatos();
+  if (F && F.length) { const M = BO.corteMes, AA = `${+M.slice(0, 4) - 1}-${M.slice(5)}`, s = (ym) => F.reduce((a, o) => a + ((o.meses.get(ym) || {}).vol || 0), 0); bo = { M, v: s(M), aa: s(AA) }; }
+  const nomMes = ym => MES_LARGO[+ym.slice(5) - 1].toLowerCase();
+  const top2 = (l, signo) => l.slice().sort((a, b) => signo * (b.d - a.d)).slice(0, 2).map(o => `<b>${esc(o.n)}</b> (${o.d > 0 ? '+' : '−'}${k(Math.abs(o.d))}k)`).join(' y ');
+  const msgs = [
+    { c: '#1414B8', t: `BE ${y}`, v: k(R.be) + 'k m³', s: `${R.previo ? `${sg(pct(R.be, R.previo))} contra ${y - 1}` : ''}${R.pptoT ? `${R.previo ? ' · ' : ''}${sg(pct(R.be, R.pptoT))} contra el presupuesto` : ''}. <b>${R.be ? Math.round(R.porEt.ejec / R.be * 100) : 0}%</b> ya está en ejecución.` },
+    fIni ? { c: tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)) >= 0 ? '#1f8a52' : '#d0393f', t: 'Desde el BE inicial', v: (tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)) >= 0 ? '+' : '−') + k(Math.abs(tot([].concat(pu.nuevas, pu.suben, pu.bajan, pu.salen)))) + 'k m³',
+      s: `${pu.nuevas.length} obras nuevas suman ${k(tot(pu.nuevas))}k. ${pu.bajan.length + pu.salen.length ? 'Lo que más bajó: ' + top2(pu.bajan.concat(pu.salen), -1) + '.' : ''}` } : null,
+    { c: tasa == null ? '#8a8fb0' : tasa >= 50 ? '#1f8a52' : '#d0393f', t: 'Tasa de éxito · 90 días', v: tasa == null ? '—' : tasa + '%',
+      s: `${u90.g.length} ganadas (${k(vG * 1000)}k m³) contra ${u90.p.length} perdidas (${k(vP * 1000)}k m³)${motTop ? `. Se pierde sobre todo por <b>${esc(motTop[0].toLowerCase())}</b>` : ''}.` },
+    { c: '#f2a13a', t: 'Por cerrar', v: k(vXc * 1000) + 'k m³', s: `${xc.length} obras en licitación y negociación. ${pronto.length ? `${pronto.length} arrancan en los próximos 3 meses: ${pronto.slice(0, 2).map(p => '<b>' + esc(p.proyecto) + '</b>').join(' y ')}.` : 'Ninguna arranca en los próximos 3 meses.'}` },
+    merc ? { c: '#3d5afe', t: 'Participación de mercado', v: Math.round(cx / merc * 100) + '%', s: `de ${k(merc * 1000)}k m³ mapeados en ${conT.length} obras.${conCem ? ` Medida por cemento, CEMEX llega a <b>${Math.round(cemCx / merc * 100)}%</b> (concreteras que usan cemento CEMEX).` : ' Captura el cemento de la competencia para medirla por marca.'}` } : null,
+    bo ? { c: '#14173d', t: `Vendido en ${nomMes(bo.M)}`, v: k(bo.v) + 'k m³', s: `${sg(pct(bo.v, bo.aa))} contra ${nomMes(bo.M)} de ${+bo.M.slice(0, 4) - 1}, según la BO.` } : null
+  ].filter(Boolean);
+  const dest = set.filter(p => p.highlight).sort((a, b) => (volCemex(b) || 0) - (volCemex(a) || 0));
+  document.getElementById('vp-sub').textContent = `${cnNomDir()} · ${new Date().toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' })} · con los filtros de arriba`;
+  cont.innerHTML = `<div class="vp2">
+    <div class="vp2-msgs">${msgs.map(m => `<div class="vp2-m" style="--c:${m.c}"><span>${m.t}</span><b>${m.v}</b><p>${m.s}</p></div>`).join('')}</div>
+    <div class="vp2-g">
+      <div class="rs-card"><div class="rs-ch"><b>Del BE inicial al de hoy</b><small>${fIni ? `k m³ ${y} · foto del ${esc(fIni.semana)} contra hoy` : 'Aparece cuando haya fotos semanales'}</small></div><div class="vp2-cv"><canvas id="vp-puente"></canvas></div></div>
+      <div class="rs-card"><div class="rs-ch"><b>Ganadas y perdidas por mes</b><small>k m³ de las obras que cambiaron de etapa · tasa de éxito en volumen</small></div><div class="vp2-cv"><canvas id="vp-gp"></canvas></div></div>
+    </div>
+    <div class="rs-card"><div class="rs-ch"><b>Obras destacadas</b><small>${dest.length ? `${dest.length} marcadas con ★ en la lista` : 'Marca con ★ en la lista las obras que quieres presentar'}</small></div>
+      <div class="vp2-obras">${dest.slice(0, 9).map(p => { const last = (p.history || []).slice().reverse().find(h => h.text && !/^Completó/.test(h.text));
+        return `<div class="vp2-o" data-id="${esc(p.id)}"><div class="vp2-o-h"><span class="cn-pill" style="--c:${cmpColEst(p.estatus)}">${esc(statusShortName(p.estatus))}</span><b>${volCemex(p) ? k(volCemex(p) * 1000) + 'k m³' : ''}</b></div>
+          <h4>${esc(p.proyecto)}</h4><p>${esc([cnHold(p), p.plaza || p.estado, p.fecha_arranque ? 'arranca ' + p.fecha_arranque.slice(0, 7) : ''].filter(Boolean).join(' · '))}</p>
+          ${marketShare(p) !== null ? `<div class="vp2-sh"><i style="width:${marketShare(p)}%"></i></div><small>${Math.round(marketShare(p))}% CEMEX de la obra</small>` : ''}
+          ${last ? `<em>“${esc(String(last.text).slice(0, 110))}”</em>` : ''}</div>`; }).join('')}</div></div>
+  </div>`;
+  cont.querySelectorAll('.vp2-o[data-id]').forEach(d => d.ondblclick = () => openModal(d.dataset.id));
+  if (typeof Chart === 'undefined') return;
+  const fuente = { family: 'Outfit', size: 11 };
+  if (fIni) {
+    const pasos = [['BE inicial', beIni, 'b'], ['Nuevas', tot(pu.nuevas)], ['Subieron', tot(pu.suben)], ['Bajaron', tot(pu.bajan)], ['Salieron', tot(pu.salen)]];
+    let acc = 0; const data = [], col = [];
+    pasos.forEach(([n, v, b]) => { if (b) { data.push([0, v / 1000]); acc = v; col.push('#1414B8'); } else { data.push([acc / 1000, (acc + v) / 1000]); acc += v; col.push(v >= 0 ? '#2a9d5c' : '#e0565b'); } });
+    data.push([0, acc / 1000]); col.push('#14173d');
+    VP.charts.push(new Chart(document.getElementById('vp-puente'), { type: 'bar', data: { labels: pasos.map(p => p[0]).concat('BE hoy'), datasets: [{ data, backgroundColor: col, borderRadius: 4, barPercentage: .62 }] },
+      options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => { const [a, b] = c.raw; return ` ${c.dataIndex && c.dataIndex < pasos.length ? (b - a >= 0 ? '+' : '') + cnK(b - a) : cnK(b)}k m³`; } } } },
+        scales: { x: { grid: { display: false }, ticks: { font: fuente } }, y: { beginAtZero: true, grid: { color: '#eef0f8' }, ticks: { font: fuente } } } },
+      plugins: [{ id: 'etq', afterDatasetsDraw(ch) { const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.font = '600 11px Outfit'; c.textAlign = 'center'; c.fillStyle = '#14173d';
+        m.data.forEach((b, i) => { const [a, z] = data[i], v = (i === 0 || i === data.length - 1) ? z : z - a; c.fillText((i && i < data.length - 1 && v > 0 ? '+' : '') + cnK(v), b.x, Math.min(b.y, b.base) - 5); }); c.restore(); } }] }));
+  }
+  VP.charts.push(new Chart(document.getElementById('vp-gp'), { data: { labels: mesesGP.map(ym => MES_LARGO[+ym.slice(5) - 1].slice(0, 3)), datasets: [
+    { type: 'bar', label: 'Ganadas', data: gp.map(x => x.g), backgroundColor: '#2a9d5c', borderRadius: 3, stack: 's' },
+    { type: 'bar', label: 'Perdidas', data: gp.map(x => -x.p), backgroundColor: '#e0565b', borderRadius: 3, stack: 's' },
+    { type: 'line', label: 'Tasa de éxito', data: gp.map(x => (x.g + x.p) ? Math.round(x.g / (x.g + x.p) * 100) : null), yAxisID: 'y2', borderColor: '#1414B8', backgroundColor: '#1414B8', pointRadius: 3, spanGaps: true, tension: 0, clip: 8 }] },
+    options: { maintainAspectRatio: false, animation: false, plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: fuente } },
+      tooltip: { callbacks: { label: c => c.dataset.yAxisID === 'y2' ? ` Tasa de éxito ${c.raw}%` : ` ${c.dataset.label}: ${cnK(Math.abs(c.raw))}k m³ · ${c.datasetIndex ? gp[c.dataIndex].np : gp[c.dataIndex].ng} obras` } } },
+      scales: { x: { stacked: true, grid: { display: false }, ticks: { font: fuente } }, y: { stacked: true, grid: { color: '#eef0f8' }, ticks: { font: fuente, callback: v => cnK(Math.abs(v)) } },
+        y2: { position: 'right', min: 0, max: 100, grid: { display: false }, ticks: { font: fuente, callback: v => v + '%' } } } } }));
+};
+
+// ==========================================================================
+// PDM · por concretera o por marca de cemento (así la mide Dirección)
+// Cemento: lo de CEMEX + lo de las concreteras que usan cemento CEMEX.
+// ==========================================================================
+let PDM_LENTE = (() => { try { return localStorage.getItem('pdm_lente') || 'concretera'; } catch (e) { return 'concretera'; } })();
+const PDM_SIN = 'Sin identificar';
+function pdmReparto(p, lente) {
+  lente = lente || PDM_LENTE;
+  const tot = num0(p.volumen_total), sh = marketShare(p);
+  if (!tot || sh == null) return null;
+  let cx = tot * Math.min(sh, 100) / 100, resto = tot - cx; const comp = new Map();
+  competidores(p).forEach((c, i) => {
+    const v = volCompetidor(p, i); if (!v) return; resto -= v;
+    if (lente === 'cemento') { const m = c.cemento || cementoDeConcretera(c.nombre) || 'Cemento sin identificar'; if (m === 'CEMEX') cx += v; else comp.set(m, (comp.get(m) || 0) + v); }
+    else { const k = nombreCompetidor(p, i) || 'Otros'; comp.set(k, (comp.get(k) || 0) + v); }
+  });
+  if (resto > 0.01) comp.set(PDM_SIN, (comp.get(PDM_SIN) || 0) + resto);
+  return { tot, cx, comp: [...comp.entries()] };
+}
+const PDM_COL = k => (typeof CN_COMP_COL !== 'undefined' && CN_COMP_COL[k]) || ({ 'Cemento sin identificar': '#c9ccdf' })[k] || '#a1a6c4';
+// Lente en la barra de vistas de la PDM, y la vista Panorama
+(function () {
+  if (typeof renderPdmTab !== 'function') return;
+  const orig = renderPdmTab;
+  renderPdmTab = function () {
+    const bar = document.querySelector('#view-bpr .pdm-vistas');
+    if (bar && !bar.querySelector('.pdm-lente')) {
+      const pan = document.createElement('button'); pan.type = 'button'; pan.className = 'pdm-vista'; pan.dataset.pdmv = 'pan'; pan.textContent = 'Panorama';
+      pan.onclick = () => { state.pdmVista = 'pan'; renderPdmTab(); };
+      bar.prepend(pan);
+      const l = document.createElement('div'); l.className = 'pdm-lente';
+      bar.appendChild(l);
+      const div = document.createElement('div'); div.id = 'pdmv-pan'; div.hidden = true; bar.after(div);
+    }
+    const l = bar && bar.querySelector('.pdm-lente');
+    if (l) {
+      l.innerHTML = `<span>Medir por</span><button type="button" class="${PDM_LENTE === 'concretera' ? 'on' : ''}" data-lente="concretera">Concretera</button><button type="button" class="${PDM_LENTE === 'cemento' ? 'on' : ''}" data-lente="cemento">Marca de cemento</button>`;
+      l.querySelectorAll('[data-lente]').forEach(b => b.onclick = () => { PDM_LENTE = b.dataset.lente; try { localStorage.setItem('pdm_lente', PDM_LENTE); } catch (e) { /* sin acción */ } renderPdmTab(); });
+    }
+    const pan = state.pdmVista === 'pan' || !state.pdmVista;
+    // el lente solo aplica en Panorama y Por holding
+    if (l) l.style.visibility = (pan || state.pdmVista === 'hold') ? 'visible' : 'hidden';
+    const div = document.getElementById('pdmv-pan');
+    if (pan) {
+      ['pdmv-hold', 'pdmv-fichas', 'pdmv-comp'].forEach(id => { const e = document.getElementById(id); if (e) e.hidden = true; });
+      const hb = document.getElementById('pdmv-hold-btn'); if (hb) hb.hidden = !cnEsCN();
+      document.querySelectorAll('[data-pdmv]').forEach(b => b.classList.toggle('on', b.dataset.pdmv === 'pan'));
+      if (div) { div.hidden = false; pdmPanorama(div); }
+      return;
+    }
+    if (div) div.hidden = true;
+    return orig.apply(this, arguments);
+  };
+})();
+const PDMP = { charts: [] };
+function pdmPanorama(body) {
+  PDMP.charts.forEach(c => { try { c.destroy(); } catch (e) { /* sin acción */ } }); PDMP.charts = [];
+  const esc = escapeHtml, cem = PDM_LENTE === 'cemento', y = new Date().getFullYear();
+  const D = cnPdmDatos({}), obras = D.obras, filas = D.l.filter(o => o.vol > 0);
+  const V = filas.reduce((a, o) => a + o.vol, 0), CX = filas.reduce((a, o) => a + o.cx, 0);
+  // las dos medidas, para mostrar cuánto suma el cemento CEMEX en concreteras de terceros
+  const med = l => { let v = 0, c = 0; obras.forEach(p => { const r = pdmReparto(p, l); if (r) { v += r.tot; c += r.cx; } }); return v ? c / v : null; };
+  const pdmConc = med('concretera'), pdmCem = med('cemento');
+  const conDato = obras.filter(p => pdmReparto(p)).length, comps = obras.flatMap(p => competidores(p)), conCem = comps.filter(c => c.cemento || cementoDeConcretera(c.nombre)).length;
+  const comp = new Map([['CEMEX', CX]]); filas.forEach(o => Object.entries(o.comp).forEach(([k, v]) => comp.set(k, (comp.get(k) || 0) + v)));
+  const compL = [...comp.entries()].filter(x => x[1] > 0).sort((a, b) => (a[0] === 'CEMEX' ? -1 : b[0] === 'CEMEX' ? 1 : b[1] - a[1]));
+  // por segmento: 100% apilado por marca
+  const SEG = {}; obras.forEach(p => { const r = pdmReparto(p); if (!r) return; const s = cnSegNom(cnSeg(p)); const o = SEG[s] || (SEG[s] = { s, v: 0, m: new Map() });
+    o.v += r.tot; o.m.set('CEMEX', (o.m.get('CEMEX') || 0) + r.cx); r.comp.forEach(([k, v]) => o.m.set(k, (o.m.get(k) || 0) + v)); });
+  const segL = Object.values(SEG).sort((a, b) => b.v - a.v);
+  // perdidas del año por quien ganó (con su cemento) y por qué
+  const perd = state.projects.filter(p => cnDelSet(p) && cnCod(p) === '07').filter(p => { const e = (p.bitacora || []).filter(x => x && x.tipo === 'estatus' && String(x.a || '').startsWith('07')).pop(); return String((e && e.ts) || p.fecha_update || '').startsWith(String(y)); });
+  const PG = new Map(), MOT = new Map(); perd.forEach(p => { const v = cnVolObra(p) || volCemex(p) || 0; const g = p.ganador ? (cem ? (cementoDeConcretera(p.ganador) || (competidores(p).find(c => normEq(c.nombre) === normEq(p.ganador)) || {}).cemento || 'Cemento sin identificar') : p.ganador) : 'Sin capturar';
+    PG.set(g, (PG.get(g) || 0) + v); const m = p.motivo_perdida || 'Sin motivo'; MOT.set(m, (MOT.get(m) || 0) + v); });
+  const pgL = [...PG.entries()].sort((a, b) => b[1] - a[1]), motL = [...MOT.entries()].sort((a, b) => b[1] - a[1]), pgMax = Math.max(1, ...pgL.map(x => x[1]));
+  // oportunidad: obras donde ya estamos con la mayor parte en manos de la competencia
+  const opo = obras.map(p => ({ p, r: pdmReparto(p) })).filter(x => x.r && x.r.tot - x.r.cx > 0.5).map(x => ({ ...x, f: x.r.tot - x.r.cx, top: x.r.comp.slice().sort((a, b) => b[1] - a[1])[0] })).sort((a, b) => b.f - a.f).slice(0, 8);
+  if (!conDato) {
+    body.innerHTML = `<div class="rs-vacio"><b>Falta el volumen total de las obras</b><p>La PDM se mide con el volumen total de cada obra y quién más la surte (concretera y su cemento). De ${obras.length} obras contratadas, en ejecución o terminadas este año, ninguna lo tiene capturado todavía.</p>
+      <button type="button" class="btn btn-primary" style="margin-top:14px" data-pdmp-cmp>✎ Completar obras</button></div>`;
+    body.querySelector('[data-pdmp-cmp]').onclick = () => abrirCompletar();
+    return;
+  }
+  const kpi = (t, v, s, c) => `<div class="rs-kpi" style="box-shadow: inset 4px 0 0 ${c}"><span>${t}</span><b>${v}</b><p>${s}</p></div>`;
+  const P = v => v == null ? '—' : Math.round(v * 100) + '%';
+  body.innerHTML = `<div class="rs pdmp">
+    <div class="rs-kpis">
+      ${kpi('Mercado mapeado', cnK(V) + '<small>k m³</small>', `${conDato} de ${obras.length} obras con volumen total`, '#14173d')}
+      ${kpi('PDM concreto', P(pdmConc), 'lo que surte CEMEX', '#1414B8')}
+      ${kpi('PDM cemento', P(pdmCem), pdmCem != null && pdmConc != null ? `<strong>${pdmCem > pdmConc ? '+' : ''}${Math.round((pdmCem - pdmConc) * 100)} pts</strong> por concreteras con cemento CEMEX` : '—', '#3d5afe')}
+      ${kpi('En manos de la competencia', cnK(V - CX) + '<small>k m³</small>', 'en obras donde ya estamos · oportunidad', '#e0565b')}
+      ${kpi('Cemento identificado', comps.length ? Math.round(conCem / comps.length * 100) + '%' : '—', `${conCem} de ${comps.length} competidores con su marca`, conCem / Math.max(1, comps.length) >= .7 ? '#2a9d5c' : '#f2a13a')}
+    </div>
+    <div class="rs-g2 pdmp-g">
+      <div class="rs-card"><div class="rs-ch"><b>Reparto del mercado</b><small>${cem ? 'por marca de cemento' : 'por concretera'} · k m³ de obras contratadas, en ejecución y terminadas ${y}</small></div>
+        <div class="pdmp-dona"><div class="pdmp-dcv"><canvas id="pdmp-dona"></canvas><div class="pdmp-dc"><b>${P(V ? CX / V : null)}</b><span>CEMEX</span></div></div>
+          <div class="pdmp-ley">${compL.map(([k, v]) => `<div><i style="background:${PDM_COL(k)}"></i><span>${esc(k)}</span><b>${cnK(v)}</b><em>${V ? Math.round(v / V * 100) : 0}%</em></div>`).join('')}</div></div></div>
+      <div class="rs-card"><div class="rs-ch"><b>Mapa de oportunidad por ${cnEsCN() ? 'holding' : 'cliente'}</b><small>tamaño de la obra contra la PDM · burbuja = volumen en manos de la competencia</small></div><div class="pdmp-cv"><canvas id="pdmp-bub"></canvas></div></div>
+    </div>
+    <div class="rs-g2 pdmp-g">
+      <div class="rs-card"><div class="rs-ch"><b>PDM por segmento</b><small>${cem ? 'marca de cemento' : 'concretera'} · % del volumen de las obras</small></div>
+        <div class="pdmp-segs">${segL.map(o => `<div class="pdmp-seg"><span><b>${esc(o.s)}</b><small>${cnK(o.v)}k m³</small></span><div class="pdmp-bar">${[...o.m.entries()].sort((a, b) => (a[0] === 'CEMEX' ? -1 : b[0] === 'CEMEX' ? 1 : b[1] - a[1])).map(([k, v]) => v > 0 ? `<i style="flex:${v};background:${PDM_COL(k)}" title="${esc(k)} ${Math.round(v / o.v * 100)}%">${v / o.v > .1 ? Math.round(v / o.v * 100) + '%' : ''}</i>` : '').join('')}</div></div>`).join('') || '<p class="rs-c0">Sin obras con volumen total</p>'}</div></div>
+      <div class="rs-card"><div class="rs-ch"><b>Quién nos gana en ${y}</b><small>${cem ? 'marca de cemento de quien ganó' : 'concretera que ganó'} · k m³ perdidos</small></div>
+        <div class="pdmp-perd">${pgL.map(([k, v]) => `<div class="cn-hb"><span>${esc(k)}</span><div><i style="width:${v / pgMax * 100}%;background:${PDM_COL(k)}"></i></div><b>${cnK(v)}</b></div>`).join('') || '<p class="rs-c0">Sin obras perdidas este año</p>'}</div>
+        ${motL.length ? `<div class="pdmp-mot"><span>Por qué</span>${motL.map(([k, v]) => `<em>${esc(k)} <b>${cnK(v)}</b></em>`).join('')}</div>` : ''}</div>
+    </div>
+    <div class="rs-card"><div class="rs-ch"><b>Dónde está la oportunidad</b><small>obras donde ya estamos y la competencia trae más volumen · doble clic para abrir</small></div>
+      <table class="rs-t"><thead><tr><th>Obra</th><th>${cnEsCN() ? 'Holding' : 'Cliente'}</th><th class="n">Volumen obra</th><th>PDM CEMEX</th><th>Competidor principal</th><th class="n">En competencia</th></tr></thead><tbody>
+      ${opo.map(x => `<tr data-id="${esc(x.p.id)}"><td><b>${esc(x.p.proyecto)}</b><small>${esc(statusShortName(x.p.estatus))} · ${esc(x.p.plaza || x.p.estado || '')}</small></td><td>${esc(cnHold(x.p))}</td><td class="n">${cnK(x.r.tot)}</td>
+        <td><div class="pdmp-mini"><i style="width:${x.r.cx / x.r.tot * 100}%"></i></div><small>${Math.round(x.r.cx / x.r.tot * 100)}%</small></td>
+        <td>${x.top ? `<span class="pdmp-tag" style="--c:${PDM_COL(x.top[0])}">${esc(x.top[0])}</span>` : '—'}</td><td class="n"><b>${cnK(x.f)}</b></td></tr>`).join('') || '<tr><td colspan="6" class="rs-c0">Sin datos de competencia</td></tr>'}
+      </tbody></table></div>
+  </div>`;
+  body.querySelectorAll('tr[data-id]').forEach(tr => tr.ondblclick = () => openModal(tr.dataset.id));
+  if (typeof Chart === 'undefined') return;
+  const fuente = { family: 'Outfit', size: 11 };
+  PDMP.charts.push(new Chart(document.getElementById('pdmp-dona'), { type: 'doughnut', data: { labels: compL.map(x => x[0]), datasets: [{ data: compL.map(x => x[1]), backgroundColor: compL.map(x => PDM_COL(x[0])), borderWidth: 2, borderColor: '#fff' }] },
+    options: { maintainAspectRatio: false, cutout: '68%', animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.label}: ${cnK(c.raw)}k m³ · ${V ? Math.round(c.raw / V * 100) : 0}%` } } } } }));
+  const bub = filas.map(o => ({ x: o.vol, y: Math.round(o.cx / o.vol * 100), r: Math.max(4, Math.sqrt(o.fuga) * 2.2), h: o.h, f: o.fuga }));
+  PDMP.charts.push(new Chart(document.getElementById('pdmp-bub'), { type: 'bubble', data: { datasets: [{ data: bub, backgroundColor: bub.map(b => b.y >= 90 ? 'rgba(42,157,92,.55)' : b.y >= 65 ? 'rgba(242,161,58,.6)' : 'rgba(224,86,91,.6)'), borderColor: '#fff', borderWidth: 1 }] },
+    options: { maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${c.raw.h}: ${cnK(c.raw.x)}k m³ · PDM ${c.raw.y}% · ${cnK(c.raw.f)}k con la competencia` } } },
+      scales: { x: { type: 'logarithmic', title: { display: true, text: 'Volumen de las obras (k m³)', font: fuente }, grid: { color: '#eef0f8' }, ticks: { font: fuente, callback: v => [1, 2, 5, 10, 20, 50, 100, 200, 500, 1000, 2000].includes(v) ? v : '' } },
+        y: { min: 0, max: 105, title: { display: true, text: 'PDM CEMEX %', font: fuente }, grid: { color: '#eef0f8' }, ticks: { font: fuente, callback: v => v <= 100 ? v + '%' : '' } } } },
+    plugins: [{ id: 'nom', afterDatasetsDraw(ch) { const c = ch.ctx, m = ch.getDatasetMeta(0); c.save(); c.font = '500 10.5px Outfit'; c.fillStyle = '#2c3060'; c.textAlign = 'center';
+      bub.slice().map((b, i) => ({ b, i })).sort((a, z) => z.b.f - a.b.f).slice(0, 8).forEach(({ b, i }) => { const e = m.data[i]; c.fillText(b.h.length > 16 ? b.h.slice(0, 15) + '…' : b.h, e.x, e.y - b.r - 4); }); c.restore(); } },
+      { id: 'meta', beforeDatasetsDraw(ch) { const c = ch.ctx, yS = ch.scales.y, a = ch.chartArea; c.save(); c.strokeStyle = '#2a9d5c'; c.setLineDash([4, 4]); c.beginPath(); c.moveTo(a.left, yS.getPixelForValue(90)); c.lineTo(a.right, yS.getPixelForValue(90)); c.stroke();
+        c.strokeStyle = '#f2a13a'; c.beginPath(); c.moveTo(a.left, yS.getPixelForValue(65)); c.lineTo(a.right, yS.getPixelForValue(65)); c.stroke(); c.restore(); } }] }));
 }
 
 </script>
