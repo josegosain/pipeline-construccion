@@ -17115,7 +17115,8 @@ function cnEtapa(p) {
   return { '03': 'neg', '02': 'lic', '01': 'pro' }[n] || null;
 }
 function cnGer(p) {
-  if (cnEsCN()) return p.direccion === 'Infraestructura Pesada' ? CN_CDI : (nombreCorto(gerenteComercialDe(p) || '') || 'Sin gerente');
+  // 15-dic: la ejecución ya no se separa entre filial y CDI: las obras de Contratista General que surte CN van con el gerente comercial de su cliente
+  if (cnEsCN()) return nombreCorto(gerenteComercialDe(p) || '') || 'Sin gerente';
   return nombreCorto(p.gerente || '') || 'Sin gerente';
 }
 // Plantilla de gerentes: aparecen todos aunque todavía no tengan volumen mensualizado
@@ -17210,7 +17211,7 @@ async function renderCN() {
         <button data-cn-acc="ligar"><b>Ligar obras con la BO</b><span>Para que los meses cerrados tomen lo vendido</span></button>
         <label><b>Cargar BO</b><span>Archivo bo_mensual.json</span><input type="file" accept=".json" hidden data-cn-bo></label>
         <button data-cn-acc="excel"><b>Exportar a Excel</b><span>Pronóstico mensual por obra, gerente y holding</span></button>
-        ${cnEsCN() ? `<hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir obras de Contratista General</b><span>Obras de CDI que surte Cuentas Nacionales; van aparte de los gerentes</span></button>` : ''}</div></div>
+        ${cnEsCN() ? `<hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir obras de Contratista General</b><span>Las que surte Cuentas Nacionales cuentan como ejecución del gerente de su cliente</span></button>` : ''}</div></div>
     </div>
     <div id="cn-body"></div></div>`;
   cont.querySelectorAll('[data-cn-v]').forEach(b => b.onclick = () => { CN.vista = b.dataset.cnV; renderCN(); });
