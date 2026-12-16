@@ -17098,14 +17098,14 @@ initApp();
 // CDI = obras de la Dirección de Construcción de Infraestructura; Filial = obras
 // de clientes de Cuentas Nacionales (como en el "Detalle de pronóstico").
 // Dic-2026: el mismo módulo sirve a los dos pipelines (Cuentas Nacionales y
-// Contratista General) como espejo; lo que solo aplica a CN se marca con cnEsCN().
+// Constructor General) como espejo; lo que solo aplica a CN se marca con cnEsCN().
 // Solo volumen: sin indicadores de venta ni EBITDA.
 // ==========================================================================
 const cnDir = () => (typeof DIRECCION_FIJA !== 'undefined' && DIRECCION_FIJA) || 'Cuentas Nacionales';
 const cnEsCN = () => cnDir() === 'Cuentas Nacionales';
-const cnNomDir = () => cnEsCN() ? 'Cuentas Nacionales' : 'Contratista General';
+const cnNomDir = () => cnEsCN() ? 'Cuentas Nacionales' : 'Constructor General';
 const cnPptoK = () => cnEsCN() ? 'ppto_cn' : 'ppto_vol';
-const CN_CDI = 'Contratista General (CDI)';
+const CN_CDI = 'Constructor General (CDI)';
 // Solo cuenta lo que se mide en m³: el acero (ton) o pavimentos (m²) no se suman al BE de concreto
 const cnEnM3 = p => !p.unidad || /m3|m³/i.test(p.unidad);
 // El buscador y los filtros de arriba aplican también aquí (menos estatus y dirección, que ya vienen dados)
@@ -17143,7 +17143,7 @@ function cnEtapa(p) {
   return { '03': 'neg', '02': 'lic', '01': 'pro' }[n] || null;
 }
 function cnGer(p) {
-  // 15-dic: la ejecución ya no se separa entre filial y CDI: las obras de Contratista General que surte CN van con el gerente comercial de su cliente
+  // 15-dic: la ejecución ya no se separa entre filial y CDI: las obras de Constructor General que surte CN van con el gerente comercial de su cliente
   if (cnEsCN()) return nombreCorto(gerenteComercialDe(p) || '') || 'Sin gerente';
   return nombreCorto(p.gerente || '') || 'Sin gerente';
 }
@@ -17239,7 +17239,7 @@ async function renderCN() {
         <button data-cn-acc="ligar"><b>Ligar obras con la BO</b><span>Para que los meses cerrados tomen lo vendido</span></button>
         <label><b>Cargar BO</b><span>Archivo bo_mensual.json</span><input type="file" accept=".json" hidden data-cn-bo></label>
         <button data-cn-acc="excel"><b>Exportar a Excel</b><span>Pronóstico mensual por obra, gerente y holding</span></button>
-        ${cnEsCN() ? `<hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir obras de Contratista General</b><span>Las que surte Cuentas Nacionales cuentan como ejecución del gerente de su cliente</span></button>` : ''}</div></div>
+        ${cnEsCN() ? `<hr><button data-cn-acc="cdi"><b>${CN.cdi ? '✓ ' : ''}Incluir obras de Constructor General</b><span>Las que surte Cuentas Nacionales cuentan como ejecución del gerente de su cliente</span></button>` : ''}</div></div>
     </div>
     <div id="cn-body"></div></div>`;
   cont.querySelectorAll('[data-cn-v]').forEach(b => b.onclick = () => { CN.vista = b.dataset.cnV; renderCN(); });
@@ -17307,7 +17307,7 @@ function cnResumen(body) {
     <div class="cn-main">
       <div class="cn-card cn-graf"><div class="cn-leyenda">${leyenda}<span class="cn-u">${U}</span></div><div class="cn-charts"><div><canvas id="cnMes"></canvas></div><div class="cn-anual"><canvas id="cnAnual"></canvas></div></div></div>
       <div class="cn-card cn-gers"><h3>Por gerente <small>BE inicial → hoy · clic para filtrar</small></h3>
-        <div class="cn-gers-l">${gl.map(o => `${o.g === CN_CDI ? `<div class="cn-g-sep">Obras de Contratista General que surte ${cnNomDir()}</div>` : ''}<div class="cn-g ${CN.ger === o.g ? 'on' : ''} ${o.g === CN_CDI ? 'cdi' : ''}" data-cn-g="${esc(o.g)}"><div class="cn-g-n"><b>${esc(o.g)}</b><span>${cnF(o.be, met)}${o.ini ? ` <em class="${o.be - o.ini > 500 ? 'sube' : o.be - o.ini < -500 ? 'baja' : ''}">${o.be - o.ini > 500 ? '▲' : o.be - o.ini < -500 ? '▼' : '='} ${cnF(Math.abs(o.be - o.ini), 'vol')}</em>` : ''}</span></div>
+        <div class="cn-gers-l">${gl.map(o => `${o.g === CN_CDI ? `<div class="cn-g-sep">Obras de Constructor General que surte ${cnNomDir()}</div>` : ''}<div class="cn-g ${CN.ger === o.g ? 'on' : ''} ${o.g === CN_CDI ? 'cdi' : ''}" data-cn-g="${esc(o.g)}"><div class="cn-g-n"><b>${esc(o.g)}</b><span>${cnF(o.be, met)}${o.ini ? ` <em class="${o.be - o.ini > 500 ? 'sube' : o.be - o.ini < -500 ? 'baja' : ''}">${o.be - o.ini > 500 ? '▲' : o.be - o.ini < -500 ? '▼' : '='} ${cnF(Math.abs(o.be - o.ini), 'vol')}</em>` : ''}</span></div>
           <div class="cn-g-b"><i style="width:${o.aseg / mxG * 100}%;background:#9ed27e"></i><i style="width:${o.xc / mxG * 100}%;background:#ffb469"></i>${CN.pros ? `<i style="width:${o.pro / mxG * 100}%;background:#2b45e0"></i>` : ''}${o.ini ? `<s style="left:${o.ini / mxG * 100}%" title="BE inicial ${cnF(o.ini, 'vol')}"></s>` : ''}</div>
           <div class="cn-g-d">${o.d.n} obras${o.d.sin ? ` · <b class="${o.d.sin / Math.max(1, o.d.n) > 0.5 ? 'baja' : ''}">${o.d.sin} sin volumen por mes</b>` : ' · todas mensualizadas'}${cnEsCN() && o.g !== CN_CDI && o.d.n ? ` · ${Math.round(o.d.act / o.d.n * 100)}% actualizado` : ''}${o.d.sin && o.g !== CN_CDI ? ` <button type="button" class="cn-g-ir" data-cn-comp="${esc(o.g)}">completar</button>` : ''}</div></div>`).join('') || '<p class="cn-nada">Sin pronóstico todavía.</p>'}</div>
         <p class="cn-nota"><i style="background:#9ed27e"></i>asegurado <i style="background:#ffb469"></i>por cerrar <s></s> BE inicial${fIni ? ` · foto del ${new Date(fIni.semana + 'T12:00').toLocaleDateString('es-MX', { day: 'numeric', month: 'short' })}` : ''}${totSin ? ` · <b>${totSin} de ${totN} obras</b> no suman al BE porque no tienen arranque, duración o volumen` : ''}</p></div>
@@ -17622,7 +17622,7 @@ async function cnExcel() {
 
 // En el Pipeline de Cuentas Nacionales, el Mensualizado es este
 const renderMensualizadoGeneral = renderMensualizado;
-// Los dos pipelines (Cuentas Nacionales y Contratista General) usan el mismo mensualizado, como espejo
+// Los dos pipelines (Cuentas Nacionales y Constructor General) usan el mismo mensualizado, como espejo
 renderMensualizado = function () { if (typeof DIRECCION_FIJA !== 'undefined' && ['Cuentas Nacionales', 'Infraestructura Pesada'].includes(DIRECCION_FIJA)) return renderCN(); return renderMensualizadoGeneral(); };
 window.addEventListener('resize', () => { if (document.getElementById('cn')) { clearTimeout(window._cnRz); window._cnRz = setTimeout(() => CN.charts.forEach(c => c.resize()), 150); } });
 const switchViewGeneral = switchView;
@@ -17998,7 +17998,7 @@ function cnHoldings(body) {
 }
 
 // ==========================================================================
-// 15-dic · Cuentas Nacionales y Contratista General
+// 15-dic · Cuentas Nacionales y Constructor General
 // Plaza → estado y región, unidad de medida, importador de RADAR al día
 // ==========================================================================
 // Plazas de Cuentas Nacionales (las de la presentación mensual) y su estado.
