@@ -5519,7 +5519,12 @@ function refrescarVistas() {
   if (activa('view-map')) seguro('el Mapa', renderMap);
 }
 
-const DIRECCION_FIJA = (() => { try { const d = new URLSearchParams(location.search).get('direccion'); return d && DIRECCIONES.includes(d) ? d : null; } catch (e) { return null; } })();
+const DIRECCION_FIJA = (() => { try { const d = new URLSearchParams(location.search).get('direccion');
+  // Quien en NUBE solo tiene el Pipeline de un negocio, ve solo ese aunque abra la liga general
+  try { const per = JSON.parse(localStorage.getItem('tableros_cyc_permisos_v1') || sessionStorage.getItem('tableros_cyc_permisos_v1') || 'null');
+    const so = per && !per.admin && !per.editaTodo && !per.verTodo && per.pipeSolo;
+    if (so === 'reporte') return 'Infraestructura Pesada'; if (so === 'cn') return 'Cuentas Nacionales'; } catch (e) { /* sin NUBE */ }
+  return d && DIRECCIONES.includes(d) ? d : null; } catch (e) { return null; } })();
 // Las obras viejas que aún dicen Construcción cuentan como Infraestructura Pesada
 const deLaDireccion = p => !DIRECCION_FIJA || (p.direccion === 'Construcción' ? 'Infraestructura Pesada' : (p.direccion || 'Infraestructura Pesada')) === DIRECCION_FIJA;
 // Todo lo que dice la obra (estado, plaza, gerente, competidores, notas…), sin acentos, para el buscador
